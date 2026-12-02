@@ -249,7 +249,11 @@
       var mid = window.innerHeight * 0.3, cur = -1;
       targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= mid) cur = i; });
       links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-      if (current) current.textContent = cur >= 0 ? links[cur].textContent : 'Разделы лекции';
+      if (current) {
+        var label = 'Разделы лекции';
+        if (cur >= 0) { var c = links[cur].cloneNode(true); var n = c.querySelector('span'); if (n) n.remove(); label = c.textContent.trim(); }
+        current.textContent = label;
+      }
       if (bar && cover) bar.classList.toggle('is-shown', cover.getBoundingClientRect().bottom < 0);
       var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
       if (bar) bar.style.setProperty('--p', max > 0 ? (h.scrollTop / max * 100).toFixed(1) + '%' : '0%');
