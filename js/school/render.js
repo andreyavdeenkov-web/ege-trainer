@@ -234,23 +234,38 @@
 
   /* ---------- Компоненты лекции ---------- */
 
+  /**
+   * Видео: превью-«фасад», плеер загружается по нажатию (js/school/lecture.js).
+   * Если платформ несколько — переключатель «Смотреть на: YouTube | VK Видео | RuTube»;
+   * без JavaScript остаются обычные ссылки на ролик на каждой платформе.
+   */
   render.video = function (lecture, ctx) {
     var video = lecture.video;
     if (!video) return '';
-    var watch = 'https://www.youtube.com/watch?v=' + video.youtube;
-    var poster = video.poster ? esc(video.poster) : 'https://i.ytimg.com/vi/' + video.youtube + '/hqdefault.jpg';
+    var sources = SCH.videoSources(video);
+    var first = sources[0];
     var title = plain(lecture.title);
+    var poster = video.poster ? esc(video.poster) : esc(first.poster || '');
+    var label = function (s) { return 'Смотреть видеолекцию «' + title + '» — ' + s.title; };
+    var switcher = sources.length < 2 ? '' :
+      '<div class="video-sources" role="group" aria-label="Платформа для просмотра" data-video-sources>' +
+      '<span class="video-sources__label" aria-hidden="true">Смотреть на:</span>' +
+      sources.map(function (s, i) {
+        return '<button type="button" class="video-source" data-video-source="' + s.id + '" data-embed="' + esc(s.embed) +
+          '" data-watch="' + esc(s.watch) + '" data-label="' + esc(label(s)) + '" aria-pressed="' + (i === 0) + '">' + esc(s.title) + '</button>';
+      }).join('') + '</div>';
     return '<section class="video-block" aria-label="Видеолекция">' +
-      '<div class="video" data-video data-youtube="' + esc(video.youtube) + '" data-title="' + esc(title) + '">' +
-      '<a class="video__facade" href="' + watch + '" data-video-play aria-label="Смотреть видеолекцию «' + esc(title) + '»">' +
-      '<img class="video__poster" src="' + poster + '" width="1280" height="720" alt="" decoding="async" fetchpriority="high">' +
+      '<div class="video" data-video data-title="' + esc(title) + '" data-provider="' + first.id + '" data-embed="' + esc(first.embed) + '">' +
+      '<a class="video__facade" href="' + esc(first.watch) + '" data-video-play aria-label="' + esc(label(first)) + '">' +
+      (poster ? '<img class="video__poster" src="' + poster + '" width="1280" height="720" alt="" decoding="async" fetchpriority="high">' : '') +
       '<span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
       '</a></div>' +
-      '<p class="video-block__links">' +
-      '<a href="' + watch + '" target="_blank" rel="noopener">Открыть на YouTube</a>' +
-      (video.vk ? ' · <a href="' + esc(video.vk) + '" target="_blank" rel="noopener">Смотреть в VK Видео</a>' : '') +
-      (ctx.hasLabs ? '<span class="video-block__hint">Когда в видео появится «' + esc(ctx.course.labTitle) + '», остановите его и решите задачу ниже.</span>' : '') +
-      '</p></section>';
+      '<div class="video-block__bar">' + switcher +
+      '<p class="video-block__links">' + sources.map(function (s) {
+        return '<a href="' + esc(s.watch) + '" target="_blank" rel="noopener" data-video-link="' + s.id + '">Открыть на ' + esc(s.title) + '</a>';
+      }).join('<span aria-hidden="true">·</span>') + '</p></div>' +
+      (ctx.hasLabs ? '<p class="video-block__hint">Когда в видео появится «' + esc(ctx.course.labTitle) + '», остановите его и решите задачу ниже.</p>' : '') +
+      '</section>';
   };
 
   render.outcomes = function (lecture) {

@@ -1,9 +1,10 @@
 /**
  * Школа: поведение страницы лекции в браузере.
  *
- *  - Видео: до нажатия показывается превью (страница не загружает плеер
- *    YouTube заранее); по нажатию — встроенный плеер youtube-nocookie.com.
- *    Без JavaScript превью остаётся ссылкой на ролик.
+ *  - Видео: до нажатия показывается превью (плеер заранее не загружается);
+ *    по нажатию — встроенный плеер выбранной платформы (YouTube через
+ *    youtube-nocookie.com, VK Видео, RuTube). Выбор платформы запоминается
+ *    (sch:v1:video-provider). Без JavaScript превью — ссылка на ролик.
  *  - Лаборатория: ответ сохраняется в localStorage этого браузера
  *    (ключи sch:v1:lab:<ID задания>); авторский разбор открывается после
  *    ответа или по кнопке «Ответ записан в тетради». Без JavaScript разбор
@@ -51,23 +52,62 @@
 
   /* ---------- Видео ---------- */
 
-  function initVideo(box) {
+  var PROVIDER_KEY = PREFIX + 'video-provider';
+
+  function makeFrame(src, title) {
+    var iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; screen-wake-lock; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'video__frame';
+    return iframe;
+  }
+
+  function initVideo(box, store) {
+    var block = box.parentNode;
     var link = box.querySelector('[data-video-play]');
-    if (!link) return;
+    var buttons = block.querySelectorAll('[data-video-source]');
+    var title = 'Видеолекция: ' + box.getAttribute('data-title');
+
+    function play() {
+      var current = box.querySelector('iframe');
+      var frame = makeFrame(box.getAttribute('data-embed'), title);
+      if (current) box.replaceChild(frame, current);
+      else box.replaceChild(frame, link);
+      box.classList.add('is-playing');
+      frame.focus();
+    }
+
+    function select(button, remember) {
+      Array.prototype.forEach.call(buttons, function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      box.setAttribute('data-provider', button.getAttribute('data-video-source'));
+      box.setAttribute('data-embed', button.getAttribute('data-embed'));
+      link.href = button.getAttribute('data-watch');
+      link.setAttribute('aria-label', button.getAttribute('data-label'));
+      if (remember && store) {
+        try { store.setItem(PROVIDER_KEY, button.getAttribute('data-video-source')); } catch (e) { /* не сохранили — не страшно */ }
+      }
+      if (box.classList.contains('is-playing')) play();
+    }
+
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener('click', function () {
+        if (button.getAttribute('aria-pressed') !== 'true') select(button, true);
+      });
+    });
+
+    var saved = null;
+    try { saved = store && store.getItem(PROVIDER_KEY); } catch (e) { saved = null; }
+    Array.prototype.forEach.call(buttons, function (b) {
+      if (b.getAttribute('data-video-source') === saved) select(b, false);
+    });
+
     link.addEventListener('click', function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
       event.preventDefault();
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.getAttribute('data-youtube')) +
-        '?autoplay=1&rel=0&modestbranding=1';
-      iframe.title = 'Видеолекция: ' + box.getAttribute('data-title');
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.className = 'video__frame';
-      box.replaceChild(iframe, link);
-      box.classList.add('is-playing');
-      iframe.focus();
+      play();
     });
   }
 
@@ -141,7 +181,7 @@
 
   function init() {
     var store = storage();
-    Array.prototype.forEach.call(document.querySelectorAll('[data-video]'), initVideo);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-video]'), function (box) { initVideo(box, store); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-lab]'), function (lab) { initLab(lab, store); });
   }
 

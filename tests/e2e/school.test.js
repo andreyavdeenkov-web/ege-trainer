@@ -101,6 +101,7 @@ test('видео: плеер загружается только по нажат
   await page.locator('[data-video-play]').click();
   const src = await page.locator('.video iframe').getAttribute('src');
   assert.match(src, /^https:\/\/www\.youtube-nocookie\.com\/embed\/L2auzTZSPM8\?autoplay=1/);
+  assert.equal(await page.locator('[data-video-sources]').count(), 0, 'одна платформа — без переключателя');
   assert.match(await page.locator('.video iframe').getAttribute('title'), /Почему гражданское право называется гражданским/);
   await context.close();
 });
@@ -142,9 +143,48 @@ test('переходы: школа → направление → курс → �
   await context.close();
 });
 
-test('материалы: PDF слайдов и превью отдаются сервером', async () => {
-  for (const file of ['slides-1-1.pdf', 'preview.webp']) {
-    const res = await fetch(lectureUrl + file);
-    assert.equal(res.status, 200, file);
-  }
+test('превью видео отдаётся сервером, PDF слайдов не опубликован', async () => {
+  assert.equal((await fetch(lectureUrl + 'preview.webp')).status, 200);
+  assert.equal((await fetch(lectureUrl + 'slides-1-1.pdf')).status, 404);
+});
+
+test('несколько платформ: переключение YouTube → VK Видео → RuTube, выбор запоминается', async () => {
+  // Тестовая лекция с тремя платформами (адрес не существует на сайте — страница подставляется).
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { loadSchool } = require('../../scripts/build-school.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sch-e2e-'));
+  const rutubeId = '0123456789abcdef0123456789abcdef';
+  fs.writeFileSync(path.join(dir, 'a.js'), `
+    SCH.defineSchool({ title: 'Школа' });
+    SCH.defineDirection({ id: 'social', title: 'Социальные науки' });
+    SCH.defineCourse({ id: 'TST', slug: 'video-test', direction: 'social', title: 'Тест', labTitle: 'Лаборатория' });
+    SCH.addLecture({ id: 'TST-1-1', course: 'TST', number: '1.1', status: 'published', title: 'Три платформы',
+      video: { youtube: 'L2auzTZSPM8', vk: 'https://vkvideo.ru/video-1_2', rutube: 'https://rutube.ru/video/${rutubeId}/' } });`);
+  const SCH = loadSchool([path.join(dir, 'a.js')]);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const html = SCH.render.lecturePage(SCH.lecture('TST-1-1'), { files: {} });
+  const url = base + 'school/social/video-test/1-1/';
+
+  const { context, page, errors } = await openPage();
+  await page.route(url, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
+  await page.goto(url);
+  const pressed = () => page.locator('[data-video-source][aria-pressed="true"]').textContent();
+  assert.equal(await pressed(), 'YouTube');
+
+  await page.locator('[data-video-source="vk"]').click();
+  assert.equal(await pressed(), 'VK Видео');
+  assert.equal(await page.locator('[data-video-play]').getAttribute('href'), 'https://vkvideo.ru/video-1_2');
+  await page.locator('[data-video-play]').click();
+  assert.match(await page.locator('.video iframe').getAttribute('src'), /^https:\/\/vkvideo\.ru\/video_ext\.php\?oid=-1&id=2/);
+
+  await page.locator('[data-video-source="rutube"]').click();
+  assert.equal(await page.locator('.video iframe').count(), 1, 'плеер заменяется, а не добавляется');
+  assert.equal(await page.locator('.video iframe').getAttribute('src'), `https://rutube.ru/play/embed/${rutubeId}/?autoplay=1`);
+
+  await page.reload();
+  assert.equal(await pressed(), 'RuTube', 'выбранная платформа запоминается');
+  assert.equal(await page.evaluate(() => localStorage.getItem('sch:v1:video-provider')), 'rutube');
+  assert.deepEqual(errors, []);
+  await context.close();
 });

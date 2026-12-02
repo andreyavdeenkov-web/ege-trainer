@@ -38,7 +38,6 @@
   SCH.LECTURE_ID_PATTERN = /^[A-Z]{3,4}-\d{1,2}(-\d{1,2})?$/;
   /** ID задания лаборатории: ID-ЛЕКЦИИ-LAB-номер, например CVL-1-1-LAB-1. */
   SCH.LAB_ID_PATTERN = /^[A-Z]{3,4}-\d{1,2}(-\d{1,2})?-LAB-\d{1,2}$/;
-  SCH.YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
   SCH.LECTURE_STATUSES = ['published', 'draft'];
   /** Виды учебных материалов лекции. */
@@ -105,6 +104,78 @@
     });
   }
 
+  /**
+   * Видеоплатформы лекции в порядке показа. В данных — ссылка на ролик
+   * (для YouTube можно id); адреса встраивания строятся здесь.
+   *   youtube: 'L2auzTZSPM8' или https://www.youtube.com/watch?v=… / https://youtu.be/…
+   *   vk:      https://vkvideo.ru/video-123_456 (или vk.com/video…, или ссылка video_ext.php из «Поделиться → Код для вставки»)
+   *   rutube:  https://rutube.ru/video/<id>/ (для закрытых — с ?p=<ключ>)
+   */
+  SCH.VIDEO_PROVIDERS = [
+    { id: 'youtube', title: 'YouTube' },
+    { id: 'vk', title: 'VK Видео' },
+    { id: 'rutube', title: 'RuTube' }
+  ];
+
+  var VIDEO_PARSERS = {
+    youtube: function (value) {
+      var m = /^([A-Za-z0-9_-]{11})$/.exec(value) ||
+        /^https:\/\/(?:www\.|m\.)?youtube\.com\/watch\?(?:.*&)?v=([A-Za-z0-9_-]{11})/.exec(value) ||
+        /^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})/.exec(value);
+      if (!m) return null;
+      return {
+        watch: 'https://www.youtube.com/watch?v=' + m[1],
+        embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0',
+        poster: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg'
+      };
+    },
+    vk: function (value) {
+      var ext = /^https:\/\/(?:vk\.com|vkvideo\.ru)\/video_ext\.php\?(.*)$/.exec(value);
+      if (ext) {
+        var q = {};
+        ext[1].split('&').forEach(function (pair) { var kv = pair.split('='); q[kv[0]] = kv[1]; });
+        if (!/^-?\d+$/.test(q.oid || '') || !/^\d+$/.test(q.id || '')) return null;
+        return {
+          watch: 'https://vkvideo.ru/video' + q.oid + '_' + q.id,
+          embed: 'https://vkvideo.ru/video_ext.php?oid=' + q.oid + '&id=' + q.id + (q.hash ? '&hash=' + q.hash : '') + '&hd=2&autoplay=1'
+        };
+      }
+      var m = /^https:\/\/(?:vk\.com|vkvideo\.ru)\/(?:.*[?&]z=)?video(-?\d+)_(\d+)/.exec(value);
+      if (!m) return null;
+      return {
+        watch: 'https://vkvideo.ru/video' + m[1] + '_' + m[2],
+        embed: 'https://vkvideo.ru/video_ext.php?oid=' + m[1] + '&id=' + m[2] + '&hd=2&autoplay=1'
+      };
+    },
+    rutube: function (value) {
+      var m = /^https:\/\/rutube\.ru\/(?:video\/(?:private\/)?|play\/embed\/)([0-9a-f]{32})\/?(?:\?(?:.*&)?p=([A-Za-z0-9_-]+))?/.exec(value);
+      if (!m) return null;
+      var key = m[2] ? '?p=' + m[2] : '';
+      return {
+        watch: 'https://rutube.ru/video/' + (m[2] ? 'private/' : '') + m[1] + '/' + key,
+        embed: 'https://rutube.ru/play/embed/' + m[1] + '/' + (key ? key + '&' : '?') + 'autoplay=1'
+      };
+    }
+  };
+
+  /** [{ id, title, watch, embed, poster? }]; первая — платформа по умолчанию (video.default). */
+  SCH.videoSources = function (video) {
+    var list = [];
+    SCH.VIDEO_PROVIDERS.forEach(function (p) {
+      var value = video[p.id];
+      if (value === undefined || value === null || value === '') return;
+      var parsed = typeof value === 'string' ? VIDEO_PARSERS[p.id](value.trim()) : null;
+      if (!parsed) throw new Error('video.' + p.id + ': не удалось распознать ссылку «' + value + '»');
+      parsed.id = p.id;
+      parsed.title = p.title;
+      list.push(parsed);
+    });
+    if (video.default) {
+      list.sort(function (a, b) { return (b.id === video.default) - (a.id === video.default); });
+    }
+    return list;
+  };
+
   SCH.defineSchool = function (school) {
     requireText('школа', school, 'title');
     paragraphs('школа.lead', school.lead);
@@ -144,7 +215,12 @@
     paragraphs(where + '.lead', lecture.lead);
 
     if (lecture.video !== undefined) {
-      if (!SCH.YOUTUBE_ID_PATTERN.test(lecture.video.youtube || '')) fail(where, 'video.youtube — id ролика из 11 символов');
+      try {
+        if (SCH.videoSources(lecture.video).length === 0) fail(where, 'video: укажите youtube, vk или rutube');
+      } catch (e) {
+        fail(where, e.message);
+      }
+      if (lecture.video.default && !lecture.video[lecture.video.default]) fail(where, 'video.default — одна из указанных платформ');
     }
     optionalArray(where, lecture, 'outcomes');
     (lecture.outcomes || []).forEach(function (o) { if (!isText(o)) fail(where, 'пустой результат обучения'); });
