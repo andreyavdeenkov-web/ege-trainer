@@ -1,0 +1,1225 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "course",
+    "number",
+    "status",
+    "title",
+    "blocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "enum": [
+        2
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3,4}-\\d{1,2}(-\\d{1,2})?$"
+    },
+    "course": {
+      "type": "string",
+      "pattern": "^[A-Z]{3,4}$"
+    },
+    "number": {
+      "type": "string",
+      "pattern": "^\\d{1,2}(\\.\\d{1,2})?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "lead": {
+      "type": "string",
+      "format": "markdown"
+    },
+    "cover": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "id изображения из медиатеки (media.json)"
+    },
+    "byline": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "title": "Видеолекция",
+            "type": "object",
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "video"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "youtube": {
+                "type": "string"
+              },
+              "vk": {
+                "type": "string"
+              },
+              "rutube": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string",
+                "enum": [
+                  "youtube",
+                  "vk",
+                  "rutube"
+                ]
+              },
+              "poster": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "description": "id изображения из медиатеки (media.json)"
+              },
+              "hint": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Образовательные результаты",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "items"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "outcomes"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "lead": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "markdown"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Собственная гипотеза",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "question",
+              "evidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "hypothesis"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "question": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "placeholder": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "evidenceTitle": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "table",
+                        "note"
+                      ]
+                    },
+                    "body": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "caption": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "cells"
+                        ],
+                        "properties": {
+                          "cells": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "markdown"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "grid": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "text"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "after": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "reflect": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Анализ первоисточника",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "original",
+              "translation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "source"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "author": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "work": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "ref": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "date": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "original": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "text"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "format": "markdown"
+                  }
+                }
+              },
+              "translation": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "format": "markdown"
+                  },
+                  "note": {
+                    "type": "string",
+                    "format": "markdown"
+                  }
+                }
+              },
+              "verified": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "glossary": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "term",
+                    "meaning"
+                  ],
+                  "properties": {
+                    "term": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "meaning": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "definition": {
+                "type": "object",
+                "properties": {
+                  "term": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "format": "markdown"
+                  }
+                }
+              },
+              "task": {
+                "type": "object",
+                "required": [
+                  "question",
+                  "answer"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "format": "markdown"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "format": "markdown"
+                  },
+                  "answerNote": {
+                    "type": "string",
+                    "format": "markdown"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Историческая хронология",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "events"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "timeline"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "lead": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "events": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "text"
+                  ],
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "media": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$",
+                      "description": "id изображения из медиатеки (media.json)"
+                    }
+                  }
+                }
+              },
+              "conclusion": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "body": {
+                    "type": "string",
+                    "format": "markdown"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Сравнительный анализ",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "sides"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "comparison"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "lead": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "sides": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "sub": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "summary": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "values"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "markdown"
+                      }
+                    }
+                  }
+                }
+              },
+              "after": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Карта понятий",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "nodes",
+              "edges"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "concept-map"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "lead": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "nodes": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "key",
+                        "now",
+                        "plain"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "media": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$",
+                      "description": "id изображения из медиатеки (media.json)"
+                    }
+                  }
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "link",
+                        "contrast"
+                      ]
+                    }
+                  }
+                }
+              },
+              "start": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Лаборатория (юридическая, социологическая…)",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "taskId",
+              "situation",
+              "task",
+              "analysis"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "lab"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "taskId": {
+                "type": "string",
+                "pattern": "^[A-Z]{3,4}-\\d{1,2}(-\\d{1,2})?-LAB-\\d{1,2}$"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "number": {
+                "type": "number"
+              },
+              "duration": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "situation": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "specimens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "task": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "answer": {
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "journal"
+                    ]
+                  },
+                  "columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "rows": {
+                    "type": "number"
+                  },
+                  "optionalFrom": {
+                    "type": "number"
+                  },
+                  "placeholders": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  }
+                }
+              },
+              "analysis": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "table",
+                        "note"
+                      ]
+                    },
+                    "body": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "caption": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "cells"
+                        ],
+                        "properties": {
+                          "cells": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "markdown"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Мысленный эксперимент",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "scenario",
+              "question",
+              "positions",
+              "commentary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "thought-experiment"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "scenario": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "variations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "text"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "question": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "positions": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "argument"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "argument": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "thinker": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  }
+                }
+              },
+              "commentary": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "table",
+                        "note"
+                      ]
+                    },
+                    "body": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "caption": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "cells"
+                        ],
+                        "properties": {
+                          "cells": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "markdown"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Ключевые понятия (глоссарий)",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "items"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "concepts"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "term",
+                    "definition"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "term": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "original": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "definition": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "note": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Тезисы для конспекта",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "items"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "takeaways"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "markdown"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Самопроверка результатов",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "outcomes",
+              "scale"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "self-check"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "outcomes": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "scale": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "revisit": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "outcome",
+                    "block"
+                  ],
+                  "properties": {
+                    "outcome": {
+                      "type": "number"
+                    },
+                    "block": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Текст",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "body"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "kicker": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "body": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "aside": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Лекция Школы философии и социальных наук (schemaVersion 2)"
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Собрано prototypes/school/hybrid/build.js из content/*.json. Прототип: не редактируйте вручную. -->
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Компоненты · Intellectual Lab Design System</title>
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');try{var t=localStorage.getItem('sch-proto:hybrid:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hybrid.css">
+</head>
+<body data-lecture="CVL-1-1">
+<div class="proto-bar"><div class="wrap"><span>Гибридный прототип A + B · Intellectual Lab Design System</span><a href="lecture-1-1.html">Лекция 1.1</a><a href="lecture-1-1-platforms.html">Демо: три платформы</a><a href="components.html" aria-current="page">Компоненты</a><a href="../lecture-1-1/index.html">Концепции A · B · C</a></div></div>
+<header class="masthead"><div class="wrap">
+  <nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>
+  <a class="masthead__logo" href="#">Школа философии и&nbsp;социальных наук<small>Андрей Авдеенков</small></a>
+  <div class="masthead__tools"><button class="theme-btn" type="button" data-theme-toggle aria-label="Тёмная тема">Тема ◐</button></div>
+</div></header>
+<main>
+<section class="cover"><div class="wrap"><div class="cover__text" style="grid-column:1/-1">
+  <p class="kicker"><span class="num">ILDS</span>Intellectual Lab Design System</p>
+  <h1>Компоненты <em>образовательной</em> страницы</h1>
+  <div class="standfirst"><p>Каждый тип блока описан один раз: педагогическая функция, визуальный формат, доступная альтернатива, поведение на телефоне, что сохраняется у ученика и какие поля редактирует автор. Схемы полей выгружены в <a href="schema/lecture.schema.json">schema/lecture.schema.json</a> — их сможет использовать любая CMS.</p></div>
+</div></div></section>
+<div class="blocks">
+<section class="block" id="type-video" aria-labelledby="type-video-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">01</span><code>video</code></p><h2 class="block__title" id="type-video-t">Видеолекция</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Основной источник знаний занятия; задаёт точки остановки для практики.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Кинокадр на всю ширину с фирменным превью; плеер грузится по нажатию; переключатель платформ.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript превью — ссылка на ролик; ссылки на все платформы под видео.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Кадр во всю ширину экрана, кнопки платформ переносятся.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Выбранная платформа (sch:v1:video-provider).</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>youtube</code>, <code>vk</code>, <code>rutube</code>, <code>default</code>, <code>poster</code>, <code>hint</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#video">video</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-outcomes" aria-labelledby="type-outcomes-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">02</span><code>outcomes</code></p><h2 class="block__title" id="type-outcomes-t">Образовательные результаты</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Ставит цель занятия: что ученик сможет сделать после лекции.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Оглавление номера: крупные порядковые номера, две колонки.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычный нумерованный список.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Одна колонка.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#outcomes">outcomes</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-hypothesis" aria-labelledby="type-hypothesis-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">03</span><code>hypothesis</code></p><h2 class="block__title" id="type-hypothesis-t">Собственная гипотеза</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Ученик формулирует свою интерпретацию до изучения материала, затем сверяет её с данными источника.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Лист исследователя: вопрос крупным шрифтом, поле гипотезы, затем «данные» и вопрос для сопоставления.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript данные показаны сразу под вопросом.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Поле во всю ширину; сетка данных в одну колонку.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Текст гипотезы и факт открытия данных.</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>question</code>*, <code>placeholder</code>, <code>evidenceTitle</code>, <code>evidence</code>*, <code>grid</code>, <code>after</code>, <code>reflect</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#hypothesis">hypothesis</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-source" aria-labelledby="type-source-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">04</span><code>source</code></p><h2 class="block__title" id="type-source-t">Анализ первоисточника</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Работа с подлинным текстом: оригинал и перевод рядом, разбор ключевых слов, вопрос к тексту.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Параллельный текст: оригинал курсивом на «пергаменте», перевод рядом, глоссы на полях.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Оригинал и перевод показаны подряд; переключатель на телефоне — обычные кнопки.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Переключатель «Перевод / Оригинал».</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Ответ на вопрос к тексту.</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>author</code>, <code>work</code>, <code>ref</code>, <code>date</code>, <code>original</code>*, <code>translation</code>*, <code>verified</code>, <code>glossary</code>, <code>definition</code>, <code>task</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#source-gaius">source-gaius</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-timeline" aria-labelledby="type-timeline-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">05</span><code>timeline</code></p><h2 class="block__title" id="type-timeline-t">Историческая хронология</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Показывает развитие понятия во времени; используется только там, где есть содержательная последовательность.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Хроника: крупные даты на полях, текст, подлинные документы как музейные экспонаты с подписью и правами.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычный упорядоченный список; изображения с альтернативным текстом.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Дата над текстом, изображения во всю ширину.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>events</code>*, <code>conclusion</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#chronicle">chronicle</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-comparison" aria-labelledby="type-comparison-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">06</span><code>comparison</code></p><h2 class="block__title" id="type-comparison-t">Сравнительный анализ</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Сопоставление двух (или более) понятий, ситуаций или позиций по общим критериям.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Диптих: колонки-«створки» с общим критерием посередине строки.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Таблица с заголовками строк и столбцов.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Каждый критерий — отдельная карточка с подписями сторон.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>sides</code>*, <code>criteria</code>, <code>after</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#civile-gentium">civile-gentium</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-concept-map" aria-labelledby="type-concept-map-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">07</span><code>concept-map</code></p><h2 class="block__title" id="type-concept-map-t">Карта понятий</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Показывает связи понятий лекции; применяется, когда связи сами по себе — предмет понимания.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Схема на «бумаге»: узлы-подписи, тонкие связи; выбранный узел открывает словарную статью.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Кнопка «Показать списком» — те же связи текстом; без JavaScript — только список.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Список связей вместо схемы.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>nodes</code>*, <code>edges</code>*, <code>start</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#map">map</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-lab" aria-labelledby="type-lab-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">08</span><code>lab</code></p><h2 class="block__title" id="type-lab-t">Лаборатория (юридическая, социологическая…)</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Применение понятий к ситуации: ученик останавливает видео, решает задачу, сохраняет ответ и сверяет его с авторским разбором.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Бланк задания на бумаге с полями: «образцы» для сравнения, журнал ответа «различие → вопрос», разбор под чертой.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript — разбор под заданием; журнал — обычные поля формы с подписями.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Образцы друг под другом; строки журнала — пары полей; таблица разбора — карточки.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Все поля журнала, факт открытия разбора и способ (ответ / тетрадь).</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>taskId</code>*, <code>label</code>, <code>number</code>, <code>duration</code>, <code>situation</code>*, <code>specimens</code>, <code>task</code>*, <code>answer</code>, <code>analysis</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#lab-1">lab-1</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-thought-experiment" aria-labelledby="type-thought-experiment-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">09</span><code>thought-experiment</code></p><h2 class="block__title" id="type-thought-experiment-t">Мысленный эксперимент</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Философская проблема через вымышленный сценарий: условия → вопрос → позиция ученика → аргументы позиций → комментарий автора.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Сцена-допущение («Представьте, что…») с изменяемыми условиями; позиции как реплики спорящих, а не карточки.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Все условия и позиции показаны подряд; выбор позиции — обычные переключатели.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Условия — пошаговая лента; позиции друг под другом.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Выбранная позиция, обоснование, факт открытия комментария.</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>scenario</code>*, <code>variations</code>, <code>question</code>*, <code>positions</code>*, <code>commentary</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-concepts" aria-labelledby="type-concepts-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">10</span><code>concepts</code></p><h2 class="block__title" id="type-concepts-t">Ключевые понятия (глоссарий)</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Точные формулировки для конспекта и повторения.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Словарные статьи в две колонки: термин, оригинал курсивом, определение, источник на полях.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Список определений (dl).</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Одна колонка.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#concepts">concepts</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-takeaways" aria-labelledby="type-takeaways-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">11</span><code>takeaways</code></p><h2 class="block__title" id="type-takeaways-t">Тезисы для конспекта</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Фиксация главных выводов занятия.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Нумерованные тезисы со знаком § крупным шрифтом с засечками.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Нумерованный список.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Знак над текстом.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#takeaways">takeaways</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-self-check" aria-labelledby="type-self-check-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">12</span><code>self-check</code></p><h2 class="block__title" id="type-self-check-t">Самопроверка результатов</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Рефлексия после занятия: ученик оценивает каждый результат по шкале и видит, к чему вернуться.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Шкала из трёх делений у каждого результата; итог — какие разделы стоит перечитать.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычные переключатели (radio) с подписями.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Шкала под формулировкой.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Оценка по каждому результату.</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>outcomes</code>*, <code>scale</code>*, <code>revisit</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#self-check">self-check</a></dd></div>
+  </dl>
+</div></section>
+<section class="block" id="type-text" aria-labelledby="type-text-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">13</span><code>text</code></p><h2 class="block__title" id="type-text-t">Текст</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Объяснение, связка между блоками.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Колонка для чтения 60–70 знаков, выноски на полях.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>—</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Выноски под текстом.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>kicker</code>, <code>body</code>*, <code>aside</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
+  </dl>
+</div></section>
+<section class="block" aria-labelledby="te-demo"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">∗</span>Схема</p><h2 class="block__title" id="te-demo">Мысленный эксперимент: как выглядит компонент</h2></header>
+  <p class="block__lead">Пример построен на подстановочных полях ‹…›: учебного содержания для философии пока нет, поэтому компонент показан без него.</p>
+</div></section>
+<section class="block block--thought-experiment" id="te-scheme" data-block="te-scheme" data-block-type="thought-experiment" aria-labelledby="te-scheme-title"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Мысленный эксперимент</p><h2 class="block__title" id="te-scheme-title">‹Название проблемы›</h2></header><div class="thought" data-lab="te-scheme"><div class="thought__scene"><p>Представьте, что… ‹условие мысленного эксперимента из материалов лекции›</p></div><ol class="thought__vars"><li><b>Изменим условие</b><p>‹вариант условия›</p></li></ol><div class="thought__q"><p>‹Философский вопрос к ученику›</p></div><fieldset class="thought__pos"><legend class="label">Ваша позиция</legend><label><input type="radio" name="te-scheme-pos" value="p1" data-answer-choice> ‹Позиция A›</label><label><input type="radio" name="te-scheme-pos" value="p2" data-answer-choice> ‹Позиция B›</label></fieldset><div class="workspace"><label class="label" for="te-scheme-w">Обоснование</label><textarea class="ruled" id="te-scheme-w" data-answer rows="4"></textarea><p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p><div class="actions"><button class="btn btn--ink" type="button" data-reveal disabled>Сравнить с позициями</button><button class="btn" type="button" data-reveal-paper>Обсудили устно — показать</button></div></div><div class="thought__debate" data-analysis tabindex="-1"><blockquote class="voice"><p class="voice__who">‹Позиция A› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><blockquote class="voice"><p class="voice__who">‹Позиция B› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><div class="prose"><p>‹комментарий автора лекции›</p></div><button class="btn btn--quiet" type="button" data-hide>Скрыть</button></div></div></div></section>
+</div>
+</main>
+<script src="blocks/behaviors.js" defer></script>
+</body>
+</html>

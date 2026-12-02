@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Изображение медиатеки",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "file",
+    "status"
+  ],
+  "properties": {
+    "file": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string",
+      "format": "markdown"
+    },
+    "credit": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "licenseUrl": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "unverified"
+      ]
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

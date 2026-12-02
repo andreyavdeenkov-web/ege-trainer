@@ -1,0 +1,67 @@
+{
+  "preview": {
+    "file": "preview.webp",
+    "alt": "",
+    "caption": "Превью видеолекции 1.1",
+    "credit": "Андрей Авдеенков",
+    "license": "Материалы автора",
+    "status": "verified",
+    "width": 1280,
+    "height": 720
+  },
+  "code-civil-gallica": {
+    "file": "code-civil-gallica.jpg",
+    "width": 720,
+    "height": 863,
+    "alt": "Первая страница текста Code civil des Français: Titre préliminaire, Article 1",
+    "caption": "*Code civil des Français*, 1804: начало текста кодекса (Титул предварительный, статья 1).",
+    "credit": "Imprimerie nationale; скан Gallica (BnF)",
+    "license": "Общественное достояние",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Code_Civil_1804.png",
+    "status": "verified"
+  },
+  "justinian-mosaic": {
+    "file": "justinian-mosaic.jpg",
+    "width": 800,
+    "height": 1065,
+    "alt": "Император Юстиниан, фрагмент мозаики базилики Сан-Витале в Равенне",
+    "caption": "Император Юстиниан. Мозаика базилики Сан-Витале, Равенна, VI в.",
+    "credit": "Фото: Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_(Ravenna).jpg",
+    "status": "verified"
+  },
+  "svod-1832": {
+    "file": "svod-1832-title.jpg",
+    "width": 720,
+    "height": 1073,
+    "alt": "Титульный лист: Свод законов гражданских и межевых. Часть первая. Законы гражданские. Санкт-Петербург, 1832",
+    "caption": "«Свод законов гражданских и межевых. Часть первая. Законы гражданские». Санкт-Петербург, 1832. Титульный лист.",
+    "credit": "Австрийская национальная библиотека / Google Books",
+    "license": "Общественное достояние",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%BE%D0%B4_%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8._%D0%A2%D0%BE%D0%BC_X_(1832).pdf",
+    "status": "verified"
+  },
+  "code-civil-photo": {
+    "file": "../../assets/code-civil-1804.jpg",
+    "alt": "Разворот Code civil des Français, 1804",
+    "caption": "Подлинник: Code civil, Париж, 1804 (из презентации).",
+    "status": "unverified",
+    "note": "Фото из презентации лекции; автор снимка и условия использования не подтверждены. Заменено сканом Gallica."
+  },
+  "twelve-tables": {
+    "file": "../../assets/twelve-tables.jpg",
+    "alt": "Художественная реконструкция: запись Законов XII таблиц",
+    "caption": "Художественная реконструкция (из презентации).",
+    "status": "unverified",
+    "note": "Происхождение реконструкции (автор, способ создания, права) не подтверждено."
+  },
+  "roman-market": {
+    "file": "../../assets/roman-market.jpg",
+    "alt": "Художественная реконструкция римского рынка",
+    "caption": "Художественная реконструкция (из презентации).",
+    "status": "unverified",
+    "note": "Происхождение реконструкции не подтверждено."
+  }
+}
