@@ -15,15 +15,25 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.pdf': 'application/pdf',
   '.ico': 'image/x-icon'
 };
 
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  const file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
+  let file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
   if (!file.startsWith(root + path.sep)) {
     res.writeHead(403).end('Forbidden');
     return;
+  }
+  // Папка → её index.html (страницы школы: /school/social/); без «/» на конце — перенаправление.
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    if (!urlPath.endsWith('/')) {
+      res.writeHead(301, { Location: encodeURI(urlPath + '/') }).end();
+      return;
+    }
+    file = path.join(file, 'index.html');
   }
   fs.readFile(file, (err, data) => {
     if (err) {
