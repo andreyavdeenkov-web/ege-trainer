@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru" data-proto="c" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>C · Intellectual Journey — Лекция 1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Intellectual Journey: токены (тёмная тема — основная) ============ */
+:root {
+  --night: #0d0b1c;
+  --night-2: #151230;
+  --night-3: #1d1940;
+  --stone: #f1ece2;
+  --stone-2: #c9c2d8;
+  --muted: #9a93b5;
+  --line: rgba(241, 236, 226, .14);
+  --violet: #8f7bff;
+  --violet-deep: #6046e0;
+  --gold: #ffd84d;
+  --card: #18152f;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .9);
+  --display: "Forum", "Cormorant Garamond", Georgia, serif;
+  --text: "Golos Text", "Onest", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --night: #f4efe4; --night-2: #ebe4d4; --night-3: #e2d9c5; --stone: #1b1731; --stone-2: #3f3a58; --muted: #6a6480;
+    --line: rgba(27, 23, 49, .14); --violet: #5a3fdc; --card: #fffaf0; --shadow: 0 30px 60px -32px rgba(40, 30, 80, .45); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --night: #f4efe4; --night-2: #ebe4d4; --night-3: #e2d9c5; --stone: #1b1731; --stone-2: #3f3a58; --muted: #6a6480;
+  --line: rgba(27, 23, 49, .14); --violet: #5a3fdc; --card: #fffaf0; --shadow: 0 30px 60px -32px rgba(40, 30, 80, .45); color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--night); color: var(--stone); font-family: var(--text); font-size: 18px; line-height: 1.65; }
+img { display: block; max-width: 100%; }
+a { color: var(--violet); }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.eyebrow { font: 600 12px var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+
+/* Полоса прототипа */
+.proto-bar { position: relative; z-index: 30; font: 600 12px/1 var(--text); background: #000; color: #fff; }
+.proto-bar .in { display: flex; gap: 18px; align-items: center; min-height: 34px; flex-wrap: wrap; padding: 0 24px; }
+.proto-bar a { color: inherit; opacity: .7; text-decoration: none; }
+.proto-bar a[aria-current] { opacity: 1; text-decoration: underline; }
+
+/* ============ Рельс маршрута ============ */
+.rail { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; z-index: 20; padding: 64px 0 24px 28px; display: flex; flex-direction: column; gap: 22px; }
+.rail__brand { font: 600 13px/1.3 var(--text); color: var(--stone); text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.rail__brand i { width: 34px; height: 34px; border-radius: 10px; background: var(--violet-deep); color: #fff; display: grid; place-items: center; font: 700 12px var(--text); font-style: normal; flex: none; }
+.stations { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.stations::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.stations::after { content: ""; position: absolute; left: 5px; top: 8px; width: 2px; height: calc((100% - 16px) * var(--route, 0)); background: var(--gold); transition: height .4s; }
+.stations a { position: relative; display: block; padding: 7px 0 7px 18px; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.3; }
+.stations a::before { content: ""; position: absolute; left: -18px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--night); border: 2px solid var(--muted); transition: all .3s; }
+.stations a span { display: block; font: 400 12px var(--display); letter-spacing: .16em; color: var(--muted); }
+.stations a.is-passed::before { background: var(--gold); border-color: var(--gold); }
+.stations a.is-current { color: var(--stone); font-weight: 600; }
+.stations a.is-current::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 25%, transparent); }
+.rail__tools { display: flex; gap: 8px; }
+.chip-btn { font: 600 13px var(--text); color: var(--stone); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.chip-btn:hover { border-color: var(--stone-2); }
+.mobile-route { display: none; }
+
+main { margin-left: 248px; }
+.station { position: relative; padding: 120px 64px; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+.station__no { font-family: var(--display); font-size: 15px; letter-spacing: .3em; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+.station__no::after { content: ""; height: 1px; width: 80px; background: var(--line); }
+.station h2 { font-family: var(--display); font-size: clamp(40px, 5.4vw, 84px); line-height: .98; letter-spacing: .01em; margin: 18px 0 28px; text-transform: uppercase; }
+.narrow { max-width: 760px; }
+.lead { font-size: 21px; color: var(--stone-2); line-height: 1.6; }
+
+/* ============ Пролог ============ */
+.prologue { min-height: calc(100vh - 34px); padding: 72px 64px 64px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; overflow: hidden; border-top: 0;
+  background: radial-gradient(900px 600px at 80% 30%, color-mix(in srgb, var(--violet-deep) 40%, transparent), transparent 70%), var(--night); }
+.prologue__crumbs { font-size: 14px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.prologue__crumbs a { color: var(--muted); text-decoration: none; }
+.prologue__crumbs a:hover { color: var(--stone); }
+.prologue h1 { font-family: var(--display); font-size: clamp(48px, 6.4vw, 108px); line-height: .92; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 30px; text-wrap: balance; }
+.prologue h1 em { font-style: normal; color: var(--gold); }
+.prologue .lead p + p { margin-top: 12px; }
+.start { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; font: 600 16px var(--text); color: var(--night); background: var(--gold); text-decoration: none; padding: 14px 22px; border-radius: 999px; }
+.start i { font-style: normal; display: inline-block; animation: bob 2.2s infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+.relic { position: relative; justify-self: center; width: min(100%, 420px); }
+.relic img { width: 100%; border-radius: 200px 200px 18px 18px; box-shadow: var(--shadow); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; }
+.relic figcaption { margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.relic figcaption b { color: var(--stone); font-weight: 600; }
+.relic::before { content: ""; position: absolute; inset: -18px -18px 60px; border: 1px solid var(--line); border-radius: 220px 220px 26px 26px; }
+
+/* ============ Видео и план маршрута ============ */
+.screen { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+.video [data-play] { position: absolute; inset: 0; }
+.video img { width: 100%; height: 100%; object-fit: cover; }
+.video__play { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; background: var(--gold); color: #1b1731; display: grid; place-items: center; font-size: 30px; box-shadow: 0 0 0 14px rgba(255, 216, 77, .22); transition: transform .25s; }
+.video [data-play]:hover .video__play { transform: scale(1.07); }
+.video-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-note { margin-top: 14px; font-size: 14px; color: var(--muted); display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.plan h3 { font: 600 13px var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.plan ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.plan li { counter-increment: p; display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.5; color: var(--stone-2); }
+.plan li::before { content: counter(p, upper-roman); font-family: var(--display); font-size: 20px; color: var(--violet); }
+
+/* ============ Первая догадка ============ */
+.guess { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; max-width: 900px; }
+.guess button { text-align: left; font: 500 18px/1.45 var(--text); color: var(--stone); background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 24px; cursor: pointer; transition: transform .2s, border-color .2s; }
+.guess button:hover { transform: translateY(-3px); border-color: var(--violet); }
+.guess button small { display: block; font: 600 12px var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.guess button[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.check { margin-top: 30px; max-width: 900px; }
+.js .check:not(.is-open) { display: none; }
+.check__feedback { font-size: 19px; color: var(--stone-2); margin-bottom: 22px; }
+.gk-shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.volume { padding: 22px 18px 20px; border-radius: 16px 16px 6px 6px; background: linear-gradient(180deg, var(--night-3), var(--card)); border: 1px solid var(--line); min-height: 190px; display: flex; flex-direction: column; gap: 10px; animation: shelf .6s both; }
+.volume:nth-child(2) { animation-delay: .1s; } .volume:nth-child(3) { animation-delay: .2s; } .volume:nth-child(4) { animation-delay: .3s; }
+@keyframes shelf { from { opacity: 0; transform: translateY(20px); } }
+.volume b { font-family: var(--display); font-size: 30px; color: var(--gold); line-height: 1; }
+.volume span { font-size: 15px; color: var(--stone-2); line-height: 1.45; }
+.check__verdict { margin-top: 18px; padding: 20px 24px; border-radius: 18px; border: 1px dashed var(--gold); font-size: 17px; }
+.check__verdict b { color: var(--gold); }
+
+/* ============ Рим ============ */
+.rome { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.rome figure { margin: 0; }
+.rome figure img { border-radius: 20px; box-shadow: var(--shadow); }
+figcaption.label { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.quote { margin: 36px 0 0; padding: 0; }
+.quote p { font-family: var(--display); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.2; }
+.quote footer { margin-top: 14px; font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+.etym { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+.etym span { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; color: var(--stone-2); }
+.etym span i { font-family: var(--display); font-style: normal; font-size: 20px; color: var(--gold); margin-right: 8px; }
+.definition { margin-top: 30px; padding: 22px 26px; border-radius: 18px; background: var(--violet-deep); color: #fff; font-size: 17px; }
+.definition h3 { font: 600 12px var(--text); letter-spacing: .2em; text-transform: uppercase; opacity: .8; margin-bottom: 6px; }
+
+/* ============ Право народов ============ */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 1080px; margin-top: 10px; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
+.duo > div { padding: 32px 34px; }
+.duo > div:first-child { background: var(--card); }
+.duo > div:last-child { background: var(--night-3); }
+.duo h3 { font-family: var(--display); font-size: 40px; line-height: 1; margin-bottom: 4px; }
+.duo .who { font-size: 14px; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+.duo p { color: var(--stone-2); font-size: 17px; }
+.turn { max-width: 1080px; margin-top: 26px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); align-items: center; }
+.turn time { font-family: var(--display); font-size: 54px; color: var(--gold); line-height: 1; }
+
+/* ============ Музей документов ============ */
+.museum { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 64px 26px; margin: 0 -64px; scrollbar-color: var(--violet) transparent; }
+.exhibit { flex: 0 0 320px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; }
+.exhibit__frame { height: 400px; border-radius: 18px; background: var(--night-2); border: 1px solid var(--line); display: grid; place-items: center; padding: 18px; overflow: hidden; }
+.exhibit__frame img { max-height: 100%; width: auto; border-radius: 6px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.8); }
+.exhibit__frame--text { background: var(--violet-deep); color: #fff; place-items: end start; padding: 26px; }
+.exhibit__frame--text b { font-family: var(--display); font-size: 46px; line-height: .95; text-transform: uppercase; }
+.exhibit__label time { font-family: var(--display); font-size: 26px; color: var(--gold); display: block; line-height: 1.1; }
+.exhibit__label h3 { font-weight: 600; font-size: 17px; margin-top: 4px; }
+.exhibit__label p { font-size: 15px; color: var(--stone-2); margin-top: 6px; line-height: 1.5; }
+.museum-hint { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.lesson { margin-top: 34px; max-width: 900px; font-family: var(--display); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.2; }
+.lesson em { font-style: normal; color: var(--gold); }
+
+/* ============ Привал: лаборатория ============ */
+.camp { background: radial-gradient(700px 400px at 100% 0%, color-mix(in srgb, var(--violet-deep) 35%, transparent), transparent 70%), var(--night-2); }
+.lab { max-width: 1000px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+.lab__top { display: flex; justify-content: space-between; gap: 18px; padding: 30px 34px 0; flex-wrap: wrap; align-items: center; }
+.pause { display: inline-flex; align-items: center; gap: 10px; font: 600 14px var(--text); color: #1b1731; background: var(--gold); border-radius: 999px; padding: 8px 16px; }
+.pause::before { content: "❚❚"; font-size: 11px; letter-spacing: -1px; }
+.lab__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 26px 34px 34px; }
+.lab__title { font-family: var(--display); font-size: 52px; line-height: 1; text-transform: uppercase; }
+.lab h4 { font: 600 12px var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.lab__case p { font-size: 17px; color: var(--stone-2); }
+.lab__case p + p { margin-top: 10px; }
+.lab__case strong { color: var(--stone); font-weight: 600; }
+.lab__task { margin: 0; padding-left: 20px; font-size: 16px; color: var(--stone-2); }
+.lab__task li + li { margin-top: 6px; }
+.lab__task li::marker { color: var(--gold); }
+textarea { width: 100%; min-height: 230px; resize: vertical; border-radius: 18px; border: 1px solid var(--line); background: var(--night); color: var(--stone); padding: 18px; font: 400 16.5px/1.6 var(--text); }
+textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent); }
+.status { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.btn { font: 600 15px var(--text); border-radius: 999px; padding: 13px 20px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--stone); }
+.btn--gold { background: var(--gold); color: #1b1731; border-color: var(--gold); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.no-js .workspace, .no-js [data-hide] { display: none; }
+.js .lab:not(.is-open) [data-analysis] { display: none; }
+.answer-key { border-top: 1px solid var(--line); padding: 34px; outline: none; }
+.answer-key h3 { font-family: var(--display); font-size: 44px; text-transform: uppercase; line-height: 1; }
+.answer-key > p { margin-top: 14px; color: var(--stone-2); max-width: 60ch; }
+.crossroads { margin-top: 26px; display: grid; gap: 10px; }
+.crossroads__row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.crossroads__row > * { padding: 16px 18px; border-radius: 16px; font-size: 15.5px; line-height: 1.5; }
+.crossroads__row > :first-child { background: transparent; border: 1px solid var(--line); font-weight: 600; }
+.crossroads__row > :nth-child(2) { background: color-mix(in srgb, var(--violet-deep) 30%, var(--card)); }
+.crossroads__row > :nth-child(3) { background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+.crossroads__head > * { background: none !important; border: 0 !important; font: 600 12px var(--text) !important; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding-bottom: 0 !important; }
+.answer-key details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.answer-key summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.answer-key summary::after { content: "+"; color: var(--gold); font-size: 22px; line-height: 1; }
+.answer-key details[open] summary::after { content: "–"; }
+.answer-key details p { margin-top: 10px; color: var(--stone-2); font-size: 16.5px; }
+.facts { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.facts div { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line); font-size: 15.5px; color: var(--stone-2); }
+.facts div:last-child { border-color: var(--gold); }
+.facts h4 { margin: 0 0 6px; color: var(--gold); }
+[data-hide] { margin-top: 24px; }
+
+/* ============ Финал ============ */
+.theses { list-style: none; margin: 0; padding: 0; counter-reset: t; max-width: 980px; }
+.theses li { counter-increment: t; display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 26px 0; border-top: 1px solid var(--line); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; }
+.theses li::before { content: counter(t, upper-roman); font-family: var(--display); font-size: 48px; line-height: .9; color: var(--gold); }
+.dictionary { margin-top: 64px; max-width: 980px; }
+.dictionary h3 { font-family: var(--display); font-size: 40px; text-transform: uppercase; margin-bottom: 16px; }
+.dictionary__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dictionary details { border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 18px 22px; }
+.dictionary summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.dictionary summary b { font-family: var(--display); font-size: 25px; font-weight: 400; }
+.dictionary summary span { font-size: 13px; color: var(--muted); }
+.dictionary details p { margin-top: 10px; font-size: 16px; color: var(--stone-2); }
+.next { margin-top: 64px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 26px 30px; border-radius: 24px; border: 1px solid var(--line); max-width: 980px; }
+.next b { font-family: var(--display); font-size: 30px; color: var(--gold); }
+.next a { margin-left: auto; }
+body > footer { margin-left: 248px; padding: 30px 64px 50px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+/* Появление */
+.js [data-reveal-on-scroll] { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.js [data-reveal-on-scroll].is-in { opacity: 1; transform: none; }
+
+/* ============ Адаптивность ============ */
+@media (max-width: 1100px) {
+  .rail { display: none; }
+  main, body > footer { margin-left: 0; }
+  .mobile-route { display: flex; position: sticky; top: 0; z-index: 25; align-items: center; gap: 12px; padding: 10px 18px; background: color-mix(in srgb, var(--night) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font-size: 14px; }
+  .mobile-route b { font-family: var(--display); color: var(--gold); letter-spacing: .14em; }
+  .mobile-route span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mobile-route::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--route, 0) * 100%); background: var(--gold); }
+}
+@media (max-width: 860px) {
+  .station { padding: 80px 20px; }
+  .prologue { grid-template-columns: 1fr; padding: 40px 20px 60px; min-height: auto; gap: 36px; }
+  .relic { width: min(100%, 320px); }
+  .screen, .rome, .duo, .lab__grid, .facts, .dictionary__grid { grid-template-columns: 1fr; }
+  .guess { grid-template-columns: 1fr; }
+  .gk-shelf { grid-template-columns: 1fr 1fr; }
+  .museum { padding: 12px 20px 22px; margin: 0 -20px; }
+  .exhibit { flex-basis: 260px; }
+  .exhibit__frame { height: 320px; }
+  .turn { grid-template-columns: 1fr; gap: 8px; }
+  .lab__top, .lab__grid, .answer-key { padding-left: 20px; padding-right: 20px; }
+  .lab__title { font-size: 40px; }
+  .crossroads__row { grid-template-columns: 1fr; gap: 6px; }
+  .crossroads__head { display: none !important; }
+  .crossroads__row > :nth-child(2)::before { content: "Покупка: "; font-weight: 600; }
+  .crossroads__row > :nth-child(3)::before { content: "Налог: "; font-weight: 600; }
+  .theses li { grid-template-columns: 54px 1fr; }
+  .theses li::before { font-size: 34px; }
+  .next a { margin-left: 0; }
+  body > footer { padding: 26px 20px 40px; }
+}
+</style>
+</head>
+<body>
+<div class="proto-bar"><div class="in">
+  <span>Прототип визуальной концепции · лекция 1.1</span>
+  <a href="a-editorial.html">A · Intellectual Editorial</a>
+  <a href="b-lab.html">B · Knowledge Lab</a>
+  <a href="c-journey.html" aria-current="page">C · Intellectual Journey</a>
+  <a href="index.html">Сравнение</a>
+</div></div>
+
+<aside class="rail" aria-label="Маршрут лекции">
+  <a class="rail__brand" href="#"><i>АА</i>Школа философии<br>и социальных наук</a>
+  <ol class="stations" data-stations>
+    <li><a href="#s0"><span>ПРОЛОГ</span>Вопрос</a></li>
+    <li><a href="#s1"><span>I</span>Видеолекция</a></li>
+    <li><a href="#s2"><span>II</span>Первая догадка</a></li>
+    <li><a href="#s3"><span>III</span>Рим: ius civile</a></li>
+    <li><a href="#s4"><span>IV</span>Право народов</a></li>
+    <li><a href="#s5"><span>V</span>От Рима до ГК РФ</a></li>
+    <li><a href="#s6"><span>VI</span>Лаборатория</a></li>
+    <li><a href="#s7"><span>VII</span>Итог маршрута</a></li>
+  </ol>
+  <div class="rail__tools"><button class="chip-btn" type="button" data-theme-toggle>◐ Тема</button></div>
+</aside>
+<div class="mobile-route" aria-hidden="true"><b data-mr-no>ПРОЛОГ</b><span data-mr-name>Вопрос</span><button class="chip-btn" type="button" data-theme-toggle style="padding:6px 10px">◐</button></div>
+
+<main>
+<section class="station prologue" id="s0" data-station aria-labelledby="t0">
+  <div>
+    <nav class="prologue__crumbs" aria-label="Путь по школе"><a href="#">Школа</a>/<a href="#">Школа социальных наук</a>/<a href="#">Гражданское право</a>/<span aria-current="page">Лекция 1.1</span></nav>
+    <p class="eyebrow">Гражданское право · лекция 01.1</p>
+    <h1 id="t0">Почему гражданское право называется <em>гражданским?</em></h1>
+    <div class="lead">
+      <p>Прежде чем говорить о том, что регулирует гражданское право и как оно это делает, присмотримся к его названию. В нём уже спрятан первый вопрос, и ответ на него не так очевиден, как кажется.</p>
+      <p>Проверим первую догадку по Гражданскому кодексу, проследим путь термина от римского <i>ius civile</i> до современного ГК РФ и на истории с покупкой автомобиля увидим, почему два денежных платежа юрист относит к принципиально разным правоотношениям.</p>
+    </div>
+    <a class="start" href="#s1">Отправиться в путь <i aria-hidden="true">↓</i></a>
+  </div>
+  <figure class="relic">
+    <img src="../assets/justinian-mosaic.jpg" alt="Император Юстиниан, мозаика базилики Сан-Витале в Равенне" width="800" height="1065">
+    <figcaption><b>Император Юстиниан.</b> Мозаика Сан-Витале, Равенна, VI в. При нём составлен свод, который позже назовут Corpus iuris civilis.</figcaption>
+  </figure>
+</section>
+
+<section class="station" id="s1" data-station aria-labelledby="t1">
+  <p class="station__no">I</p>
+  <h2 id="t1">Видеолекция</h2>
+  <div class="screen">
+    <div>
+      <div class="video" data-video="L2auzTZSPM8" data-title="Почему гражданское право называется гражданским?">
+        <a href="https://www.youtube.com/watch?v=L2auzTZSPM8" data-play aria-label="Смотреть видеолекцию «Почему гражданское право называется гражданским?»">
+          <img src="../assets/preview.webp" alt="" width="1280" height="720" loading="lazy">
+          <span class="video__play" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <p class="video-note"><span>На станции VI видео нужно будет поставить на паузу.</span><a href="https://www.youtube.com/watch?v=L2auzTZSPM8">Открыть на YouTube</a></p>
+    </div>
+    <div class="plan" data-reveal-on-scroll>
+      <h3>После лекции вы сможете</h3>
+      <ol>
+        <li><span>объяснять, почему название «гражданское право» историческое и почему оно не означает «право граждан» в смысле гражданства;</span></li>
+        <li><span>показывать по структуре ГК РФ, что гражданское право не совпадает с конституционными правами и свободами;</span></li>
+        <li><span>раскрывать значение терминов <i>ius civile</i> и <i>ius gentium</i> и прослеживать путь слова «цивильный» до ГК РФ;</span></li>
+        <li><span>называть, к кому применяются нормы гражданского законодательства (п. 1 ст. 2 ГК РФ), и что означает слово «гражданин» в ГК;</span></li>
+        <li><span>сравнивать договорную и налоговую обязанность по основанию, сумме, положению участников и встречному предоставлению;</span></li>
+        <li><span>объяснять, что такое юридическая квалификация.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="s2" data-station aria-labelledby="t2">
+  <p class="station__no">II</p>
+  <h2 id="t2">Первая догадка</h2>
+  <p class="lead narrow">Что, по-вашему, регулирует гражданское право? Выберите ответ — и проверим его по Гражданскому кодексу.</p>
+  <div class="guess" role="group" aria-label="Ваша догадка" data-guess>
+    <button type="button" aria-pressed="false" data-choice="rights"><small>Вариант 1</small>Права и свободы граждан: свобода слова и совести, право на объединение, избирательные права</button>
+    <button type="button" aria-pressed="false" data-choice="property"><small>Вариант 2</small>Собственность, договоры, наследство, интеллектуальные права</button>
+  </div>
+  <div class="check" data-check aria-live="polite">
+    <p class="check__feedback" data-feedback></p>
+    <div class="gk-shelf" aria-label="Что в Гражданском кодексе РФ">
+      <div class="volume"><b>I</b><span>лица, объекты, сделки, собственность, общие правила об обязательствах</span></div>
+      <div class="volume"><b>II</b><span>договоры и обязательства: купля-продажа, аренда, заём</span></div>
+      <div class="volume"><b>III</b><span>наследование, международное частное право</span></div>
+      <div class="volume"><b>IV</b><span>интеллектуальные права: авторское право, патенты, товарные знаки</span></div>
+    </div>
+    <p class="check__verdict"><b>Где же права и свободы?</b> В Конституции РФ, глава 2, — это конституционное право. Отрасль о собственности, договорах и наследстве почему-то называется гражданской. Ответ — в истории.</p>
+  </div>
+</section>
+
+<section class="station" id="s3" data-station aria-labelledby="t3">
+  <div class="rome">
+    <div>
+      <p class="station__no">III</p>
+      <h2 id="t3">Рим: ius civile</h2>
+      <p class="lead">Русское «гражданское право» — перевод латинского <i>ius civile</i>. Римский гражданин — не просто житель Рима, а полноправный член <i>civitas</i>, гражданской общины.</p>
+      <div class="etym" aria-label="Из чего состоит термин"><span><i>ius</i>право</span><span><i>civis</i>гражданин</span><span><i>civitas</i>гражданская община</span></div>
+      <blockquote class="quote" data-reveal-on-scroll><p>«…право, которое каждый народ установил для себя сам, является его собственным и называется цивильным, как бы собственным правом государства»</p><footer>Гай · римский юрист, II в. н. э. · Институции, 1.1</footer></blockquote>
+      <div class="definition" data-reveal-on-scroll><h3>Записываем</h3><p><b>Ius civile</b> — цивильное право, собственное право римской гражданской общины (civitas), рассчитанное прежде всего на её полноправных членов — граждан (cives).</p></div>
+    </div>
+    <figure data-reveal-on-scroll>
+      <img src="../assets/twelve-tables.jpg" alt="Художественная реконструкция: запись Законов XII таблиц" width="1000" height="946" loading="lazy">
+      <figcaption class="label">Художественная реконструкция · запись Законов XII таблиц (451–450 до н. э., традиционная датировка). Текст дошёл лишь во фрагментах: нельзя утверждать, что термин ius civile впервые появился именно здесь.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="station" id="s4" data-station aria-labelledby="t4">
+  <p class="station__no">IV</p>
+  <h2 id="t4">Право народов</h2>
+  <p class="lead narrow" style="margin-bottom:28px">Рим торговал со всем Средиземноморьем, и с иностранцами — их называли перегринами — нужно было заключать сделки и разрешать споры.</p>
+  <div class="duo" data-reveal-on-scroll>
+    <div><h3><i>Ius civile</i></h3><p class="who">для граждан</p><p>Собственное право римской гражданской общины: законный римский брак, собственность «по праву квиритов», торжественные формы сделок, завещание по римским правилам.</p></div>
+    <div><h3><i>Ius gentium</i></h3><p class="who">для граждан и иностранцев</p><p>«Право народов»: более гибкие правила. Складывается с середины III в. до н. э. в практике претора по делам перегринов и юристов. Перегрин не был бесправен в обороте — он действовал по другим правилам.</p></div>
+  </div>
+  <div class="turn" data-reveal-on-scroll><time>212</time><p>Эдикт императора Каракаллы распространил римское гражданство почти на всех свободных жителей империи — и прежнее противопоставление граждан и неграждан во многом утратило смысл.</p></div>
+</section>
+
+<section class="station" id="s5" data-station aria-labelledby="t5">
+  <p class="station__no">V</p>
+  <h2 id="t5">От Рима до ГК РФ</h2>
+  <div class="museum" tabindex="0" aria-label="Экспозиция документов, прокручивается горизонтально">
+    <figure class="exhibit"><div class="exhibit__frame"><img src="../assets/justinian-mosaic.jpg" alt="Мозаика: император Юстиниан" loading="lazy"></div><figcaption class="exhibit__label"><time>VI в.</time><h3>Свод римского права при Юстиниане</h3><p>Мозаика базилики Сан-Витале, Равенна.</p></figcaption></figure>
+    <figure class="exhibit"><div class="exhibit__frame exhibit__frame--text"><b>Corpus<br>iuris<br>civilis</b></div><figcaption class="exhibit__label"><time>кон. XVI в.</time><h3>«Свод цивильного права»</h3><p>Под этим названием издают свод Юстиниана; его веками изучают в европейских университетах.</p></figcaption></figure>
+    <figure class="exhibit"><div class="exhibit__frame"><img src="../assets/code-civil-1804.jpg" alt="Первое издание Code civil des Français, 1804" loading="lazy"></div><figcaption class="exhibit__label"><time>1804</time><h3>Гражданский кодекс Франции</h3><p>Подлинник: Code civil des Français, Париж.</p></figcaption></figure>
+    <figure class="exhibit"><div class="exhibit__frame"><img src="../assets/svod-1832-title.jpg" alt="Титульный лист: Свод законов гражданских и межевых, часть первая, Законы гражданские, 1832" loading="lazy"></div><figcaption class="exhibit__label"><time>XIX в.</time><h3>«Законы гражданские»</h3><p>Первая часть тома X Свода законов Российской империи. Титульный лист, Санкт-Петербург, 1832.</p></figcaption></figure>
+    <figure class="exhibit"><div class="exhibit__frame exhibit__frame--text" style="background:var(--gold);color:#1b1731"><b>ГК<br>РФ</b></div><figcaption class="exhibit__label"><time>сегодня</time><h3>Гражданский кодекс Российской Федерации</h3><p>Применяется к иностранцам и лицам без гражданства (п. 1 ст. 2), к юридическим лицам, к РФ, субъектам и муниципальным образованиям. «Граждане» — физические лица (гл. 3).</p></figcaption></figure>
+  </div>
+  <p class="museum-hint">Листайте экспозицию вправо →</p>
+  <p class="lesson" data-reveal-on-scroll>Название «гражданское право» — <em>историческое</em>. Юридический термин живёт дольше, чем содержание, которое в него вкладывали.</p>
+</section>
+
+<section class="station camp" id="s6" data-station aria-labelledby="t6">
+  <p class="station__no">VI · привал</p>
+  <h2 id="t6">Юридическая лаборатория</h2>
+  <article class="lab" data-lab="CVL-1-1-LAB-1">
+    <div class="lab__top"><p class="eyebrow">Лаборатория № 1</p><span class="pause">Видео на паузе · 2–3 мин</span></div>
+    <div class="lab__grid">
+      <div>
+        <h3 class="lab__title">Два платежа</h3>
+        <h4>Ситуация</h4>
+        <div class="lab__case">
+          <p>Алексей купил подержанный автомобиль у частного лица. Продавец просил 850 тысяч рублей, но Алексей заметил несколько недостатков, предложил снизить цену, и в итоге сошлись на 800 тысячах. Они заключили договор купли-продажи, Алексей передал деньги и получил автомобиль. Через некоторое время он поставил машину на учёт и получил уведомление из налоговой: нужно уплатить транспортный налог.</p>
+          <p><strong>Алексей платит 800 тысяч рублей продавцу и транспортный налог государству.</strong></p>
+        </div>
+        <h4>Задание</h4>
+        <ul class="lab__task">
+          <li>Найдите не меньше трёх различий между этими обязанностями.</li>
+          <li>Не используйте слова «частное» и «публичное» — их мы ещё не определили.</li>
+          <li>Для каждого различия сформулируйте вопрос, который вы задаёте ситуации. Например: «Откуда взялась обязанность?»</li>
+        </ul>
+      </div>
+      <div class="workspace">
+        <h4 style="margin-top:0"><label for="answer-c">Ваш ответ</label></h4>
+        <textarea id="answer-c" data-answer placeholder="Различие — и вопрос, который вы задаёте ситуации"></textarea>
+        <p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p>
+        <div class="actions">
+          <button class="btn btn--gold" type="button" data-reveal disabled>Сравнить с авторским разбором</button>
+          <button class="btn" type="button" data-reveal-paper>Ответ в тетради</button>
+        </div>
+      </div>
+    </div>
+    <section class="answer-key" data-analysis tabindex="-1" aria-labelledby="ak">
+      <h3 id="ak">Авторский разбор</h3>
+      <p>Сравните свои ответы с таблицей. Я выделил четыре различия, а вопросы, которые вы задавали ситуации, — это и есть критерии, которыми пользуется юрист.</p>
+      <div class="crossroads" role="table" aria-label="Две обязанности Алексея">
+        <div class="crossroads__row crossroads__head" role="row"><span role="columnheader">Критерий</span><span role="columnheader">Покупка автомобиля</span><span role="columnheader">Транспортный налог</span></div>
+        <div class="crossroads__row" role="row"><span role="rowheader">Основание обязанности</span><span role="cell">Договор</span><span role="cell">Закон: НК РФ и закон субъекта РФ</span></div>
+        <div class="crossroads__row" role="row"><span role="rowheader">Кто определил сумму</span><span role="cell">Стороны по соглашению</span><span role="cell">Закон (база и ставка); для граждан сумму исчисляет налоговый орган</span></div>
+        <div class="crossroads__row" role="row"><span role="rowheader">Положение участников</span><span role="cell">Юридическое равенство</span><span role="cell">Властное подчинение</span></div>
+        <div class="crossroads__row" role="row"><span role="rowheader">Встречное предоставление</span><span role="cell">Автомобиль за деньги</span><span role="cell">Нет индивидуального встречного предоставления</span></div>
+      </div>
+      <details><summary>1. Откуда взялась обязанность</summary><p>Обязанность заплатить 800 тысяч возникла потому, что Алексей добровольно вступил в договор и согласился на его условия. Налоговая обязанность возникает не из договора с государством, а потому, что закон связывает её с определёнными обстоятельствами — для транспортного налога, по общему правилу, с регистрацией транспортного средства за налогоплательщиком. Согласие Алексея не требуется.</p></details>
+      <details><summary>2. Как определяется сумма</summary><p>Цену машины Алексей мог обсуждать: предложил 800 вместо 850, продавец согласился. Налоговую базу и ставку определяет закон: транспортный налог региональный, ставки устанавливают законы субъектов в пределах, заданных Налоговым кодексом. Для граждан сумму исчисляет сам налоговый орган.</p></details>
+      <details><summary>3. Положение участников</summary><p>Продавец не обладает над Алексеем публичной властью: не может приказать ему купить машину или изменить согласованную цену. Если возникнет спор, продавцу придётся, как и Алексею, обращаться в суд. Налоговый орган действует как носитель публичных полномочий.</p></details>
+      <details><summary>4. Встречное предоставление</summary><p>Заплатив 800 тысяч, Алексей получил автомобиль. Уплата налога не означает, что государство обязуется оказать ему услугу ровно на эту сумму: по статье 8 НК РФ налог — обязательный, индивидуально безвозмездный платёж.</p></details>
+      <div class="facts">
+        <div><h4>Два юридических факта</h4><p>Регистрация в Госавтоинспекции — учёт транспортного средства, а не регистрация права собственности. Собственником Алексей стал, получив автомобиль по договору (ст. 223 ГК РФ), плательщиком налога — в связи с регистрацией (ст. 357 НК РФ).</p></div>
+        <div><h4>Вывод</h4><p>Первое отношение гражданско-правовое — частное право. Второе — налоговое — публичное право. Юридическая природа отношения определяется не только его объектом.</p></div>
+      </div>
+      <button class="btn" type="button" data-hide>Скрыть разбор</button>
+    </section>
+  </article>
+</section>
+
+<section class="station" id="s7" data-station aria-labelledby="t7">
+  <p class="station__no">VII</p>
+  <h2 id="t7">Итог маршрута</h2>
+  <ol class="theses">
+    <li data-reveal-on-scroll>Название «гражданское право» — историческое: оно восходит к римскому ius civile — праву гражданской общины, содержание которого само менялось на протяжении римской истории.</li>
+    <li data-reveal-on-scroll>Современное гражданское право — не право граждан в смысле гражданства и не совокупность конституционных прав и свобод. Его нормы применяются к физическим лицам независимо от гражданства, к юридическим лицам и к публично-правовым образованиям.</li>
+    <li data-reveal-on-scroll>Юридический термин живёт дольше, чем исходное содержание, которое в него вкладывали.</li>
+    <li data-reveal-on-scroll>Юридическая природа отношения определяется не только его объектом, но и положением участников, основанием возникновения прав и обязанностей и характером правового регулирования.</li>
+  </ol>
+  <div class="dictionary">
+    <h3>Словарь путешественника</h3>
+    <div class="dictionary__grid">
+      <details><summary><b>Ius civile</b><span>цивильное право</span></summary><p>Право римской гражданской общины (civitas), рассчитанное прежде всего на её полноправных членов — римских граждан (cives).</p></details>
+      <details><summary><b>Civis, civitas</b><span>гражданин, община</span></summary><p><i>civis</i> — гражданин; <i>civitas</i> — гражданская община, государство как союз граждан, гражданство.</p></details>
+      <details><summary><b>Ius gentium</b><span>право народов</span></summary><p>Более гибкие правила, доступные и гражданам, и иностранцам. Складывается в практике претора по делам перегринов и в практике юристов.</p></details>
+      <details><summary><b>Перегрины</b><span>иностранцы</span></summary><p>Иностранцы в Древнем Риме. Перегрин не был бесправен в обороте — он действовал по другим правилам.</p></details>
+      <details><summary><b>Corpus iuris civilis</b><span>Свод цивильного права</span></summary><p>Название, под которым к концу XVI века стали издавать свод римского права, составленный в VI веке при императоре Юстиниане.</p></details>
+      <details><summary><b>Гражданин в ГК РФ</b><span>физическое лицо</span></summary><p>Человек как участник правовых отношений. Глава 3 ГК РФ называется «Граждане (физические лица)».</p></details>
+      <details><summary><b>Налог</b><span>ст. 8 НК РФ</span></summary><p>Обязательный, индивидуально безвозмездный платёж.</p></details>
+      <details><summary><b>Юридическая квалификация</b><span>метод</span></summary><p>Установление юридической природы фактов или отношений и определение правовых норм, подлежащих применению.</p></details>
+    </div>
+  </div>
+  <nav class="next" aria-label="Лекции курса"><b>01.1</b><span>Курс «Гражданское право» · вы прошли первую лекцию</span><a href="#">Все лекции курса →</a></nav>
+</section>
+</main>
+<footer>Андрей Авдеенков · Школа философии и социальных наук · Изображения: реконструкции и Code civil — из материалов лекции; мозаика Сан-Витале и Свод законов 1832 — Wikimedia Commons</footer>
+
+<script src="../shared/proto.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Первая догадка */
+  var check = document.querySelector('[data-check]');
+  var fb = document.querySelector('[data-feedback]');
+  var TEXT = {
+    rights: 'Логика понятна: раз право гражданское, значит, это право граждан. Проверим догадку — откроем Гражданский кодекс.',
+    property: 'Верно — и именно это странно: почему тогда отрасль о собственности и договорах называется «гражданской»?'
+  };
+  document.querySelectorAll('[data-choice]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-choice]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      fb.textContent = TEXT[b.getAttribute('data-choice')];
+      check.classList.add('is-open');
+    });
+  });
+
+  /* Маршрут: текущая станция и пройденная часть */
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-stations] a'));
+  var stations = Array.prototype.slice.call(document.querySelectorAll('[data-station]'));
+  var rail = document.querySelector('[data-stations]');
+  var mr = document.querySelector('.mobile-route');
+  var mrNo = document.querySelector('[data-mr-no]'), mrName = document.querySelector('[data-mr-name]');
+  function update() {
+    var mid = window.innerHeight * 0.4, cur = 0;
+    stations.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('is-current', i === cur); a.classList.toggle('is-passed', i < cur); if (i === cur) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    rail.style.setProperty('--route', (cur / (stations.length - 1)).toFixed(3));
+    mr.style.setProperty('--route', p.toFixed(3));
+    var a = links[cur];
+    mrNo.textContent = a.querySelector('span').textContent;
+    mrName.textContent = a.lastChild.textContent;
+  }
+  document.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
