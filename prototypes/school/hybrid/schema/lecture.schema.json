@@ -81,6 +81,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "youtube": {
                 "type": "string"
               },
@@ -134,6 +177,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "lead": {
                 "type": "string",
                 "maxLength": 200
@@ -173,6 +259,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "question": {
                 "type": "string",
@@ -214,6 +343,10 @@
                     "caption": {
                       "type": "string",
                       "maxLength": 200
+                    },
+                    "numbered": {
+                      "type": "boolean",
+                      "description": "Нумеровать строки (связь с пунктами разбора)"
                     },
                     "columns": {
                       "type": "array",
@@ -298,6 +431,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "author": {
                 "type": "string",
@@ -455,6 +631,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "lead": {
                 "type": "string",
                 "format": "markdown"
@@ -528,6 +747,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "lead": {
                 "type": "string",
@@ -612,6 +874,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "lead": {
                 "type": "string",
@@ -732,6 +1037,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "taskId": {
                 "type": "string",
                 "pattern": "^[A-Z]{3,4}-\\d{1,2}(-\\d{1,2})?-LAB-\\d{1,2}$"
@@ -843,6 +1191,10 @@
                       "type": "string",
                       "maxLength": 200
                     },
+                    "numbered": {
+                      "type": "boolean",
+                      "description": "Нумеровать строки (связь с пунктами разбора)"
+                    },
                     "columns": {
                       "type": "array",
                       "items": {
@@ -900,6 +1252,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "scenario": {
                 "type": "string",
@@ -989,6 +1384,10 @@
                       "type": "string",
                       "maxLength": 200
                     },
+                    "numbered": {
+                      "type": "boolean",
+                      "description": "Нумеровать строки (связь с пунктами разбора)"
+                    },
                     "columns": {
                       "type": "array",
                       "items": {
@@ -1043,6 +1442,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "items": {
                 "type": "array",
@@ -1105,6 +1547,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "items": {
                 "type": "array",
                 "minItems": 1,
@@ -1140,6 +1625,49 @@
               "title": {
                 "type": "string",
                 "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
               },
               "outcomes": {
                 "type": "string",
@@ -1201,6 +1729,49 @@
                 "type": "string",
                 "maxLength": 200
               },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "kicker": {
                 "type": "string",
                 "maxLength": 200
@@ -1212,6 +1783,524 @@
               "aside": {
                 "type": "string",
                 "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Часть лекции (разворот)",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "part"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "numeral": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "summary": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Нормативный источник",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "act",
+              "article",
+              "clauses"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "norm"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "act": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "article": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "edition": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "url": {
+                "type": "string"
+              },
+              "clauses": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "n": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    }
+                  }
+                }
+              },
+              "questions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "markdown"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "График и модель",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "x",
+              "y",
+              "series"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "model"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "lead": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "demo": {
+                "type": "boolean",
+                "description": "Демонстрационные данные"
+              },
+              "x": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "from": {
+                    "type": "number"
+                  },
+                  "to": {
+                    "type": "number"
+                  },
+                  "step": {
+                    "type": "number"
+                  }
+                }
+              },
+              "y": {
+                "type": "object",
+                "required": [
+                  "label"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                }
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "min",
+                    "max",
+                    "value"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z]$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number"
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "series": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "formula"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "formula": {
+                      "type": "string",
+                      "pattern": "^[0-9a-z+\\-*/(). ]+$"
+                    }
+                  }
+                }
+              },
+              "question": {
+                "type": "string",
+                "format": "markdown"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "Интеллектуальная ловушка",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "claim",
+              "verdict",
+              "explanation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "trap"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "claim": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false",
+                  "partly"
+                ]
+              },
+              "explanation": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "table",
+                        "note"
+                      ]
+                    },
+                    "body": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "caption": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "numbered": {
+                      "type": "boolean",
+                      "description": "Нумеровать строки (связь с пунктами разбора)"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "cells"
+                        ],
+                        "properties": {
+                          "cells": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "markdown"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               }
             },
             "additionalProperties": false

@@ -236,6 +236,61 @@
     update();
   });
 
+
+  /* ---------- Закреплённое оглавление ---------- */
+  var toc = document.querySelector('[data-toc-nav]');
+  if (toc) {
+    var current = toc.querySelector('[data-toc-current]');
+    var links = all('a[href^="#"]', toc);
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var bar = document.querySelector('[data-toc-bar]');
+    var cover = document.querySelector('.cover');
+    function onScroll() {
+      var mid = window.innerHeight * 0.3, cur = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= mid) cur = i; });
+      links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      if (current) current.textContent = cur >= 0 ? links[cur].textContent : 'Разделы лекции';
+      if (bar && cover) bar.classList.toggle('is-shown', cover.getBoundingClientRect().bottom < 0);
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.style.setProperty('--p', max > 0 ? (h.scrollTop / max * 100).toFixed(1) + '%' : '0%');
+    }
+    links.forEach(function (a) { a.addEventListener('click', function () { toc.removeAttribute('open'); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toc.hasAttribute('open')) { toc.removeAttribute('open'); toc.querySelector('summary').focus(); } });
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Модель ---------- */
+  all('[data-model]').forEach(function (m) {
+    if (!window.ILDS) return;
+    var d = JSON.parse(m.getAttribute('data-model'));
+    var plot = m.querySelector('[data-model-plot]');
+    var table = m.querySelector('[data-model-table]');
+    function draw() {
+      var v = {};
+      all('[data-param]', m).forEach(function (r) { v[r.getAttribute('data-param')] = Number(r.value); m.querySelector('[data-out="' + r.getAttribute('data-param') + '"]').textContent = r.value; });
+      plot.innerHTML = window.ILDS.modelSVG(d, v);
+      table.innerHTML = window.ILDS.modelTable(d, v);
+    }
+    m.addEventListener('input', function (e) { if (e.target.hasAttribute('data-param')) draw(); });
+  });
+
+  /* ---------- Режим согласования формулировок ---------- */
+  var REVIEW_KEY = PREFIX + 'review';
+  function setReview(on) { root.classList.toggle('review-on', on); set(REVIEW_KEY, on ? '1' : ''); all('[data-review-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); }); }
+  all('[data-review-toggle]').forEach(function (b) { b.addEventListener('click', function () { setReview(!root.classList.contains('review-on')); }); });
+  setReview(get(REVIEW_KEY) === '1' || /[?&]review/.test(location.search));
+
+
+  /* ---------- Макет наполнения (главная, направление, курс) ---------- */
+  all('[data-scale-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = !root.classList.contains('scale-on');
+      root.classList.toggle('scale-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  });
+
   /* ---------- Появление при прокрутке ---------- */
   var reveals = all('[data-rise]');
   if (!('IntersectionObserver' in window) || reduce) reveals.forEach(function (n) { n.classList.add('is-in'); });

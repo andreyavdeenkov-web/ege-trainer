@@ -77,25 +77,69 @@
         body: S.md,
         title: S.line,
         caption: S.line,
+        numbered: { type: 'boolean', description: 'Нумеровать строки (связь с пунктами разбора)' },
         columns: { type: 'array', items: S.line },
         rows: { type: 'array', items: { type: 'object', required: ['cells'], properties: { cells: { type: 'array', items: S.md } } } }
       }
     }
   };
 
+  /** Вариант оформления блока, который выбирает автор (широкий, на подложке…). */
+  var VARIANT = { type: 'string', enum: ['default', 'wide', 'band', 'quiet'], description: 'Вариант оформления' };
+  /**
+   * Контроль изменений: откуда текст блока.
+   *   approved — утверждено автором; verbatim — дословно из авторских материалов;
+   *   adapted — адаптировано из материалов (указать source); proposed — новая формулировка, ждёт утверждения.
+   * fields — какие поля блока имеет в виду статус.
+   */
+  var REVIEW = {
+    type: 'array',
+    items: { type: 'object', required: ['status', 'fields'], properties: {
+      status: { type: 'string', enum: ['approved', 'verbatim', 'adapted', 'proposed'] },
+      fields: { type: 'array', items: { type: 'string' } },
+      source: { type: 'string' }, note: { type: 'string' }
+    } }
+  };
+  var REVIEW_LABEL = { verbatim: 'дословно из материалов', adapted: 'адаптировано', proposed: 'новая формулировка — на утверждении', approved: 'утверждено' };
+
   function block(type, props, required) {
-    var p = { id: S.id, type: { type: 'string', enum: [type] }, title: S.line };
+    var p = { id: S.id, type: { type: 'string', enum: [type] }, title: S.line, variant: VARIANT, review: REVIEW };
     Object.keys(props).forEach(function (k) { p[k] = props[k]; });
     return { type: 'object', required: ['id', 'type'].concat(required || []), properties: p, additionalProperties: false };
   }
 
   /* ================= Отрисовка вложенного содержания ================= */
 
-  function renderRich(items) {
-    return (items || []).map(function (it) {
-      if (it.kind === 'text') return '<div class="prose">' + md(it.body) + '</div>';
-      if (it.kind === 'note') return '<aside class="note">' + (it.title ? '<p class="note__title">' + inline(it.title) + '</p>' : '') + md(it.body) + '</aside>';
-      if (it.kind === 'table') return renderTable(it);
+  /** Абзац, начинающийся с «**N. Заголовок.**», — подраздел разбора (текст не меняется). */
+  var POINT = /^\*\*(\d+)\.\s+([^*]+?)\.?\*\*\s*([\s\S]*)$/;
+
+  function richIndex(items) {
+    var out = [];
+    (items || []).forEach(function (it, i) {
+      var m = it.kind === 'text' && POINT.exec(String(it.body).trim());
+      if (m) out.push({ i: i, n: m[1], title: m[2] });
+      else if (it.kind === 'table' && it.caption) out.push({ i: i, title: it.caption });
+      else if (it.kind === 'note' && it.title) out.push({ i: i, title: it.title });
+    });
+    return out;
+  }
+
+  function renderRich(items, anchor, ctx) {
+    var d = ctx && ctx.deco ? ctx.deco : function () { return ''; };
+    return (items || []).map(function (it, i) {
+      var aid = anchor ? ' id="' + anchor + '-' + i + '"' : '';
+      if (it.kind === 'text') {
+        var m = POINT.exec(String(it.body).trim());
+        if (m) {
+          return '<section class="point"' + aid + '><h4 class="point__title"><span class="point__n">' + esc(m[1]) + '</span>' + inline(m[2]) + '</h4><div class="prose">' + md(m[3]) + '</div></section>';
+        }
+        return '<div class="prose"' + aid + '>' + md(it.body) + '</div>';
+      }
+      if (it.kind === 'note') {
+        var nd = d('note', null, it.title || '');
+        return '<aside class="note' + (nd ? ' has-deco' : '') + '"' + aid + '>' + (nd ? '<span class="note__deco" aria-hidden="true">' + nd + '</span>' : '') + (it.title ? '<p class="note__title">' + inline(it.title) + '</p>' : '') + md(it.body) + '</aside>';
+      }
+      if (it.kind === 'table') return '<div' + aid + '>' + renderTable(it) + '</div>';
       return '';
     }).join('');
   }
@@ -105,9 +149,9 @@
     return '<div class="table" role="region" aria-label="' + esc(plain(t.caption || 'Таблица')) + '" tabindex="0"><table>' +
       (t.caption ? '<caption>' + inline(t.caption) + '</caption>' : '') +
       '<thead><tr>' + cols.map(function (c) { return '<th scope="col">' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      t.rows.map(function (r) {
+      t.rows.map(function (r, ri) {
         return '<tr>' + r.cells.map(function (c, i) {
-          return i === 0 ? '<th scope="row">' + inline(c) + '</th>' : '<td data-label="' + esc(plain(cols[i] || '')) + '">' + inline(c) + '</td>';
+          return i === 0 ? '<th scope="row">' + (t.numbered ? '<span class="rown">' + (ri + 1) + '</span>' : '') + inline(c) + '</th>' : '<td data-label="' + esc(plain(cols[i] || '')) + '">' + inline(c) + '</td>';
         }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -128,13 +172,27 @@
   /** Заголовок блока: номер раздела (сквозной), подпись функции и название. */
   function head(b, ctx, kicker) {
     var n = ctx.counter();
-    return '<header class="block__head"><p class="block__kicker"><span class="block__n">' + (n < 10 ? '0' + n : n) + '</span>' + esc(kicker) + '</p>' +
-      (b.title ? '<h2 class="block__title" id="' + domId(b.id) + '-title">' + inline(b.title) + '</h2>' : '') + '</header>';
+    var d = ctx.deco || function () { return ''; };
+    var aside = d('head-aside', b);
+    return '<header class="block__head' + (aside ? ' has-aside' : '') + '"><p class="block__kicker"><span class="block__n">' + (n < 10 ? '0' + n : n) + '</span>' + d('kicker', b) + esc(kicker) + '</p>' +
+      (b.title ? '<h2 class="block__title" id="' + domId(b.id) + '-title">' + inline(b.title) + '</h2>' : '') + (aside ? '<div class="block__aside" aria-hidden="true">' + aside + '</div>' : '') + '</header>';
   }
 
+  /** Пометки «режима согласования»: какие поля блока — новые или адаптированные формулировки. */
+  function reviewFlags(b) {
+    var items = (b.review || []).filter(function (r) { return r.status === 'proposed' || r.status === 'adapted'; });
+    if (!items.length) return '';
+    return '<ul class="review" aria-label="Происхождение текста">' + items.map(function (r) {
+      return '<li class="review--' + r.status + '"><b>' + esc(REVIEW_LABEL[r.status]) + '</b>: ' + r.fields.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') +
+        (r.source ? ' · ' + esc(r.source) : '') + (r.note ? ' · ' + esc(r.note) : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function variantClass(b) { return b.variant && b.variant !== 'default' ? ' block--v-' + b.variant : ''; }
+
   function section(b, ctx, kicker, inner, extra) {
-    return '<section class="block block--' + b.type + (extra ? ' ' + extra : '') + '" id="' + domId(b.id) + '" data-block="' + esc(b.id) + '" data-block-type="' + b.type + '"' +
-      (b.title ? ' aria-labelledby="' + domId(b.id) + '-title"' : ' aria-label="' + esc(kicker) + '"') + '><div class="wrap">' + head(b, ctx, kicker) + inner + '</div></section>';
+    return '<section class="block block--' + b.type + variantClass(b) + (extra ? ' ' + extra : '') + '" id="' + domId(b.id) + '" data-block="' + esc(b.id) + '" data-block-type="' + b.type + '"' +
+      (b.title ? ' aria-labelledby="' + domId(b.id) + '-title"' : ' aria-label="' + esc(kicker) + '"') + '><div class="wrap">' + head(b, ctx, kicker) + reviewFlags(b) + inner + '</div></section>';
   }
 
   /** Кнопки «показать разбор»: после ответа или «ответ в тетради». */
@@ -156,7 +214,8 @@
       format: 'Кинокадр на всю ширину с фирменным превью; плеер грузится по нажатию; переключатель платформ.',
       fallback: 'Без JavaScript превью — ссылка на ролик; ссылки на все платформы под видео.',
       mobile: 'Кадр во всю ширину экрана, кнопки платформ переносятся.',
-      saves: 'Выбранная платформа (sch:v1:video-provider).'
+      saves: 'Выбранная платформа (sch:v1:video-provider).',
+      disciplines: ['all']
     },
     schema: block('video', {
       youtube: { type: 'string' }, vk: { type: 'string' }, rutube: { type: 'string' },
@@ -179,7 +238,7 @@
         '<a class="video__facade" href="' + esc(first.watch) + '" data-play aria-label="' + esc(label(first)) + '">' +
         (poster ? '<img src="' + esc(ctx.mediaBase + poster.file) + '" alt="" width="1280" height="720">' : '') +
         '<span class="video__btn"><i aria-hidden="true">▶</i>Смотреть лекцию</span></a></div>' +
-        '<div class="video__bar">' + switcher + '<p class="video__links">' + sources.map(function (s) {
+        '<div class="video__bar">' + (ctx.deco ? '<span class="video__pause" aria-hidden="true">' + ctx.deco('video', b) + '</span>' : '') + switcher + '<p class="video__links">' + sources.map(function (s) {
           return '<a href="' + esc(s.watch) + '" target="_blank" rel="noopener">Открыть на ' + esc(s.title) + '</a>';
         }).join('<span aria-hidden="true"> · </span>') + '</p></div>' +
         (b.hint ? '<div class="video__hint">' + md(b.hint) + '</div>' : '') + '</div></section>';
@@ -215,7 +274,8 @@
       format: 'Оглавление номера: крупные порядковые номера, две колонки.',
       fallback: 'Обычный нумерованный список.',
       mobile: 'Одна колонка.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['all']
     },
     schema: block('outcomes', { lead: S.line, items: { type: 'array', minItems: 1, items: S.md } }, ['items']),
     render: function (b, ctx) {
@@ -232,7 +292,8 @@
       format: 'Лист исследователя: вопрос крупным шрифтом, поле гипотезы, затем «данные» и вопрос для сопоставления.',
       fallback: 'Без JavaScript данные показаны сразу под вопросом.',
       mobile: 'Поле во всю ширину; сетка данных в одну колонку.',
-      saves: 'Текст гипотезы и факт открытия данных.'
+      saves: 'Текст гипотезы и факт открытия данных.',
+      disciplines: ['all']
     },
     schema: block('hypothesis', {
       question: S.md, placeholder: S.line,
@@ -264,7 +325,8 @@
       format: 'Параллельный текст: оригинал курсивом на «пергаменте», перевод рядом, глоссы на полях.',
       fallback: 'Оригинал и перевод показаны подряд; переключатель на телефоне — обычные кнопки.',
       mobile: 'Переключатель «Перевод / Оригинал».',
-      saves: 'Ответ на вопрос к тексту.'
+      saves: 'Ответ на вопрос к тексту.',
+      disciplines: ['philosophy', 'law', 'politics']
     },
     schema: block('source', {
       author: S.line, work: S.line, ref: S.line, date: S.line,
@@ -306,7 +368,8 @@
       format: 'Хроника: крупные даты на полях, текст, подлинные документы как музейные экспонаты с подписью и правами.',
       fallback: 'Обычный упорядоченный список; изображения с альтернативным текстом.',
       mobile: 'Дата над текстом, изображения во всю ширину.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['law', 'politics', 'philosophy']
     },
     schema: block('timeline', {
       lead: S.md,
@@ -333,7 +396,8 @@
       format: 'Диптих: колонки-«створки» с общим критерием посередине строки.',
       fallback: 'Таблица с заголовками строк и столбцов.',
       mobile: 'Каждый критерий — отдельная карточка с подписями сторон.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['all']
     },
     schema: block('comparison', {
       lead: S.md,
@@ -362,7 +426,8 @@
       format: 'Схема на «бумаге»: узлы-подписи, тонкие связи; выбранный узел открывает словарную статью.',
       fallback: 'Кнопка «Показать списком» — те же связи текстом; без JavaScript — только список.',
       mobile: 'Список связей вместо схемы.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['all']
     },
     schema: block('concept-map', {
       lead: S.md,
@@ -396,7 +461,8 @@
       format: 'Бланк задания на бумаге с полями: «образцы» для сравнения, журнал ответа «различие → вопрос», разбор под чертой.',
       fallback: 'Без JavaScript — разбор под заданием; журнал — обычные поля формы с подписями.',
       mobile: 'Образцы друг под другом; строки журнала — пары полей; таблица разбора — карточки.',
-      saves: 'Все поля журнала, факт открытия разбора и способ (ответ / тетрадь).'
+      saves: 'Все поля журнала, факт открытия разбора и способ (ответ / тетрадь).',
+      disciplines: ['law', 'sociology']
     },
     schema: block('lab', {
       taskId: { type: 'string', pattern: '^[A-Z]{3,4}-\\d{1,2}(-\\d{1,2})?-LAB-\\d{1,2}$' },
@@ -426,10 +492,11 @@
         work = '<label class="label" for="' + id + '-a">Ваш ответ</label><textarea class="ruled" id="' + id + '-a" data-answer rows="6"></textarea>';
       }
       var label = (b.label || ctx.course.labTitle) + (b.number ? ' № ' + b.number : '');
-      return '<section class="block block--lab" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="lab" aria-labelledby="' + id + '-title"><div class="wrap">' +
+      return '<section class="block block--lab' + variantClass(b) + '" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="lab" aria-labelledby="' + id + '-title"><div class="wrap">' + reviewFlags(b) +
         '<article class="lab" data-lab="' + esc(b.taskId) + '">' +
         '<header class="lab__head"><div><p class="lab__eyebrow">' + esc(label) + '</p><h2 class="lab__title" id="' + id + '-title">' + inline(b.title) + '</h2></div>' +
-        (b.duration ? '<p class="stamp">Остановите видео · <b>' + esc(b.duration) + '</b></p>' : '') + '</header>' +
+        (b.duration ? '<p class="stamp">Остановите видео · <b>' + esc(b.duration) + '</b></p>' : '') +
+        (ctx.deco ? '<span class="lab__seal" aria-hidden="true">' + ctx.deco('lab-seal', b) + '</span>' : '') + '</header>' +
         '<div class="lab__body">' +
         '<div><p class="label">Ситуация</p><div class="prose case">' + md(b.situation) + '</div></div>' +
         (b.specimens ? '<div class="specimens">' + b.specimens.map(function (s, i) {
@@ -438,7 +505,14 @@
         '<div><p class="label">Задание</p><div class="prose task">' + md(b.task) + '</div></div>' +
         '<div class="workspace">' + work + revealControls('Сравнить с авторским разбором', 'Ответ в тетради — показать разбор') + '</div>' +
         '</div>' +
-        '<section class="analysis" data-analysis tabindex="-1" aria-labelledby="' + id + '-an"><h3 id="' + id + '-an">Авторский <em>разбор</em></h3>' + renderRich(b.analysis) +
+        '<section class="analysis" data-analysis tabindex="-1" aria-labelledby="' + id + '-an"><h3 id="' + id + '-an">Авторский <em>разбор</em></h3>' +
+        (function () {
+          var idx = richIndex(b.analysis);
+          return idx.length > 2 ? '<nav class="an-index" aria-label="Структура разбора"><span class="label">В разборе</span><ol>' + idx.map(function (x) {
+            return '<li><a href="#' + id + '-an-' + x.i + '">' + (x.n ? '<b>' + esc(x.n) + '</b> ' : '') + inline(x.title) + '</a></li>';
+          }).join('') + '</ol></nav>' : '';
+        })() +
+        renderRich(b.analysis, id + '-an', ctx) +
         '<button class="btn" type="button" data-hide>Скрыть разбор</button></section>' +
         '</article></div></section>';
     }
@@ -452,7 +526,8 @@
       format: 'Сцена-допущение («Представьте, что…») с изменяемыми условиями; позиции как реплики спорящих, а не карточки.',
       fallback: 'Все условия и позиции показаны подряд; выбор позиции — обычные переключатели.',
       mobile: 'Условия — пошаговая лента; позиции друг под другом.',
-      saves: 'Выбранная позиция, обоснование, факт открытия комментария.'
+      saves: 'Выбранная позиция, обоснование, факт открытия комментария.',
+      disciplines: ['philosophy']
     },
     schema: block('thought-experiment', {
       scenario: S.md,
@@ -486,7 +561,8 @@
       format: 'Словарные статьи в две колонки: термин, оригинал курсивом, определение, источник на полях.',
       fallback: 'Список определений (dl).',
       mobile: 'Одна колонка.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['all']
     },
     schema: block('concepts', { items: { type: 'array', minItems: 1, items: { type: 'object', required: ['term', 'definition'], properties: { id: S.id, term: S.line, original: S.line, definition: S.md, note: S.md } } } }, ['items']),
     render: function (b, ctx) {
@@ -505,7 +581,8 @@
       format: 'Нумерованные тезисы со знаком § крупным шрифтом с засечками.',
       fallback: 'Нумерованный список.',
       mobile: 'Знак над текстом.',
-      saves: '—'
+      saves: '—',
+      disciplines: ['all']
     },
     schema: block('takeaways', { items: { type: 'array', minItems: 1, items: S.md } }, ['items']),
     render: function (b, ctx) {
@@ -521,7 +598,8 @@
       format: 'Шкала из трёх делений у каждого результата; итог — какие разделы стоит перечитать.',
       fallback: 'Обычные переключатели (radio) с подписями.',
       mobile: 'Шкала под формулировкой.',
-      saves: 'Оценка по каждому результату.'
+      saves: 'Оценка по каждому результату.',
+      disciplines: ['all']
     },
     schema: block('self-check', {
       outcomes: S.id,
@@ -546,12 +624,199 @@
   /* --- Свободный текст --- */
   TYPES.text = {
     title: 'Текст',
-    meta: { function: 'Объяснение, связка между блоками.', format: 'Колонка для чтения 60–70 знаков, выноски на полях.', fallback: '—', mobile: 'Выноски под текстом.', saves: '—' },
+    meta: { function: 'Объяснение, связка между блоками.', format: 'Колонка для чтения 60–70 знаков, выноски на полях.', fallback: '—', mobile: 'Выноски под текстом.', saves: '—', disciplines: ['all'] },
     schema: block('text', { kicker: S.line, body: S.md, aside: S.md }, ['body']),
     render: function (b, ctx) {
       return section(b, ctx, b.kicker || 'Текст', '<div class="textcol"><div class="prose">' + md(b.body) + '</div>' + (b.aside ? '<aside class="margin">' + md(b.aside) + '</aside>' : '') + '</div>');
     }
   };
+
+
+  /* --- Часть лекции (разворот) --- */
+  TYPES.part = {
+    title: 'Часть лекции (разворот)',
+    meta: {
+      function: 'Делит лекцию на смысловые части и задаёт ритм: вопрос → исследование → практика → итоги.',
+      format: 'Журнальный разворот: римская цифра, название части крупным шрифтом, короткое пояснение.',
+      fallback: 'Обычный заголовок второго уровня.',
+      mobile: 'Цифра над названием, уменьшенный кегль.',
+      saves: '—',
+      disciplines: ['all']
+    },
+    schema: block('part', { numeral: S.line, summary: S.md }, ['title']),
+    render: function (b, ctx) {
+      var pi = ctx.part(b);
+      var d = ctx.deco || function () { return ''; };
+      var vig = d('part', b, pi);
+      return '<section class="part' + (vig ? ' has-vignette' : '') + variantClass(b) + '" id="' + domId(b.id) + '" data-block="' + esc(b.id) + '" data-block-type="part" data-toc="part" data-rise aria-labelledby="' + domId(b.id) + '-title"><div class="wrap">' +
+        reviewFlags(b) +
+        '<p class="part__numeral" aria-hidden="true">' + esc(b.numeral || '') + '</p>' +
+        '<h2 class="part__title" id="' + domId(b.id) + '-title"><span class="part__t">' + inline(b.title) + d('title-underline', b) + '</span></h2>' +
+        (b.summary ? '<div class="part__summary">' + md(b.summary) + '</div>' : '') +
+        (vig ? '<div class="part__vignette" aria-hidden="true">' + vig + '</div>' : '') + '</div></section>';
+    }
+  };
+
+  /* --- Нормативный источник (право) --- */
+  TYPES.norm = {
+    title: 'Нормативный источник',
+    meta: {
+      function: 'Работа с текстом нормы: ученик читает статью, находит элементы нормы и применяет её к казусу.',
+      format: 'Выписка из кодекса: реквизиты акта на полях, текст статьи с нумерацией пунктов, выделения автора — маркером, вопросы к норме.',
+      fallback: 'Текст статьи и вопросы подряд.',
+      mobile: 'Реквизиты над текстом.',
+      saves: 'Ответы на вопросы к норме.',
+      disciplines: ['law']
+    },
+    schema: block('norm', {
+      act: S.line, article: S.line, edition: S.line, url: { type: 'string' },
+      clauses: { type: 'array', minItems: 1, items: { type: 'object', required: ['text'], properties: { n: S.line, text: S.md } } },
+      questions: { type: 'array', items: S.md }
+    }, ['act', 'article', 'clauses']),
+    render: function (b, ctx) {
+      return section(b, ctx, 'Норма', '<div class="norm"><div class="norm__req"><p class="norm__act">' + inline(b.act) + '</p><p class="norm__art">' + inline(b.article) + '</p>' +
+        (b.edition ? '<p class="small">' + inline(b.edition) + '</p>' : '') + (b.url ? '<p class="small"><a href="' + esc(b.url) + '">Текст акта</a></p>' : '') + '</div>' +
+        '<ol class="norm__text">' + b.clauses.map(function (c) { return '<li>' + (c.n ? '<span class="norm__n">' + esc(c.n) + '</span>' : '') + md(c.text) + '</li>'; }).join('') + '</ol>' +
+        (b.questions ? '<div class="norm__q"><p class="label">Вопросы к норме</p><ol>' + b.questions.map(function (q) { return '<li>' + inline(q) + '</li>'; }).join('') + '</ol></div>' : '') + '</div>');
+    }
+  };
+
+  /* --- График / модель (экономика, социология) --- */
+  TYPES.model = {
+    title: 'График и модель',
+    meta: {
+      function: 'Наглядная модель или данные: ученик меняет параметры и наблюдает, как меняется результат; формулирует закономерность.',
+      format: 'Лист «миллиметровки»: график, параметры-ползунки на полях, значения моноширинными цифрами, вопрос-наблюдение.',
+      fallback: 'Таблица значений под графиком; параметры — числовые поля.',
+      mobile: 'График во всю ширину, ползунки под ним.',
+      saves: 'Последние значения параметров и вывод ученика.',
+      disciplines: ['economics', 'sociology', 'politics']
+    },
+    schema: block('model', {
+      lead: S.md, demo: { type: 'boolean', description: 'Демонстрационные данные' },
+      x: { type: 'object', required: ['label', 'from', 'to'], properties: { label: S.line, from: { type: 'number' }, to: { type: 'number' }, step: { type: 'number' } } },
+      y: { type: 'object', required: ['label'], properties: { label: S.line, min: { type: 'number' }, max: { type: 'number' } } },
+      params: { type: 'array', items: { type: 'object', required: ['id', 'label', 'min', 'max', 'value'], properties: { id: { type: 'string', pattern: '^[a-z]$' }, label: S.line, min: { type: 'number' }, max: { type: 'number' }, step: { type: 'number' }, value: { type: 'number' } } } },
+      series: { type: 'array', minItems: 1, items: { type: 'object', required: ['label', 'formula'], properties: { label: S.line, formula: { type: 'string', pattern: '^[0-9a-z+\\-*/(). ]+$' } } } },
+      question: S.md
+    }, ['x', 'y', 'series']),
+    render: function (b, ctx) {
+      var id = domId(b.id);
+      var data = esc(JSON.stringify({ x: b.x, y: b.y, params: b.params || [], series: b.series }));
+      return section(b, ctx, 'Модель', (b.lead ? '<div class="block__lead prose">' + md(b.lead) + '</div>' : '') +
+        '<div class="model" data-model="' + data + '" data-lab="' + esc(b.id) + '">' + (b.demo ? '<p class="demo-tag">Демонстрационные данные — не учебное содержание</p>' : '') +
+        '<div class="model__plot" data-model-plot role="img" aria-label="' + esc(plain(b.y.label) + ' в зависимости от ' + plain(b.x.label)) + '">' + modelSVG(b, initial(b)) + '</div>' +
+        '<div class="model__params">' + (b.params || []).map(function (p) {
+          return '<label class="model__param"><span>' + inline(p.label) + ' <output data-out="' + esc(p.id) + '">' + p.value + '</output></span><input type="range" data-param="' + esc(p.id) + '" min="' + p.min + '" max="' + p.max + '" step="' + (p.step || 1) + '" value="' + p.value + '"></label>';
+        }).join('') + '</div>' +
+        '<details class="model__table"><summary>Таблица значений</summary><div data-model-table>' + modelTable(b, initial(b)) + '</div></details>' +
+        (b.question ? '<div class="workspace"><label class="label" for="' + id + '-a">' + 'Что вы заметили?' + '</label><div class="prose">' + md(b.question) + '</div><textarea class="ruled" id="' + id + '-a" data-answer rows="3"></textarea></div>' : '') + '</div>');
+    }
+  };
+
+
+  /* ---------- Модель: вычисление и график (общие для сборки и браузера) ---------- */
+  function evalFormula(formula, vars) {
+    if (!/^[0-9a-z+\-*/(). ]+$/.test(formula)) throw new Error('Недопустимая формула: ' + formula);
+    var names = Object.keys(vars);
+    names.forEach(function (n) { if (!/^[a-z]$/.test(n)) throw new Error('Недопустимая переменная: ' + n); });
+    if (/[a-z]{2,}/.test(formula)) throw new Error('В формуле допустимы только однобуквенные переменные: ' + formula);
+    /* eslint-disable-next-line no-new-func */
+    return Function.apply(null, names.concat('return (' + formula + ');')).apply(null, names.map(function (n) { return vars[n]; }));
+  }
+
+  function modelPoints(d, values) {
+    var step = d.x.step || (d.x.to - d.x.from) / 10;
+    var out = d.series.map(function () { return []; });
+    for (var x = d.x.from; x <= d.x.to + 1e-9; x += step) {
+      var vars = { x: Math.round(x * 1000) / 1000 };
+      (d.params || []).forEach(function (p) { vars[p.id] = values[p.id]; });
+      d.series.forEach(function (s, i) { out[i].push([vars.x, evalFormula(s.formula, vars)]); });
+    }
+    return out;
+  }
+
+  function modelSVG(d, values) {
+    var pts = modelPoints(d, values);
+    var W = 600, H = 340, L = 54, B = 40, T = 16, R = 16;
+    var ymin = d.y.min !== undefined ? d.y.min : Math.min.apply(null, [].concat.apply([], pts).map(function (p) { return p[1]; }));
+    var ymax = d.y.max !== undefined ? d.y.max : Math.max.apply(null, [].concat.apply([], pts).map(function (p) { return p[1]; }));
+    var sx = function (x) { return L + (x - d.x.from) / (d.x.to - d.x.from) * (W - L - R); };
+    var sy = function (y) { return H - B - (y - ymin) / ((ymax - ymin) || 1) * (H - B - T); };
+    var grid = '';
+    for (var i = 0; i <= 5; i++) {
+      var gy = T + i * (H - B - T) / 5, gx = L + i * (W - L - R) / 5;
+      var vy = ymax - i * (ymax - ymin) / 5, vx = d.x.from + i * (d.x.to - d.x.from) / 5;
+      grid += '<line class="g" x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '"/><text class="t" x="' + (L - 8) + '" y="' + (gy + 4) + '" text-anchor="end">' + Math.round(vy * 10) / 10 + '</text>' +
+        '<line class="g" y1="' + T + '" y2="' + (H - B) + '" x1="' + gx + '" x2="' + gx + '"/><text class="t" y="' + (H - B + 18) + '" x="' + gx + '" text-anchor="middle">' + Math.round(vx * 10) / 10 + '</text>';
+    }
+    var lines = pts.map(function (ser, si) {
+      return '<polyline class="s s' + si + '" points="' + ser.map(function (p) { return sx(p[0]).toFixed(1) + ',' + sy(Math.max(ymin, Math.min(ymax, p[1]))).toFixed(1); }).join(' ') + '"/>';
+    }).join('');
+    var legend = d.series.map(function (s, si) { return '<span class="lg lg' + si + '">' + esc(s.label) + '</span>'; }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + grid +
+      '<text class="ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(d.x.label) + '</text><text class="ax" x="' + (L) + '" y="' + (T - 4) + '">' + esc(d.y.label) + '</text>' + lines + '</svg><p class="model__legend">' + legend + '</p>';
+  }
+
+  function modelTable(d, values) {
+    var pts = modelPoints(d, values);
+    return '<table><caption>Значения</caption><thead><tr><th scope="col">' + esc(d.x.label) + '</th>' + d.series.map(function (s) { return '<th scope="col">' + esc(s.label) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      pts[0].map(function (p, i) { return '<tr><th scope="row">' + p[0] + '</th>' + pts.map(function (ser) { return '<td>' + Math.round(ser[i][1] * 100) / 100 + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+
+  function initial(b) { var v = {}; (b.params || []).forEach(function (p) { v[p.id] = p.value; }); return v; }
+
+  /* --- Интеллектуальная ловушка --- */
+  TYPES.trap = {
+    title: 'Интеллектуальная ловушка',
+    meta: {
+      function: 'Правдоподобное, но неверное утверждение: ученик решает «верно / неверно» и обосновывает, затем видит разбор.',
+      format: 'Утверждение крупно, в кавычках и с пометкой «проверьте»; после ответа — вердикт штампом и объяснение.',
+      fallback: 'Утверждение, вердикт и объяснение подряд.',
+      mobile: 'Кнопки «верно / неверно» во всю ширину.',
+      saves: 'Выбор ученика, обоснование.',
+      disciplines: ['all']
+    },
+    schema: block('trap', { claim: S.md, verdict: { type: 'string', enum: ['true', 'false', 'partly'] }, explanation: RICH }, ['claim', 'verdict', 'explanation']),
+    render: function (b, ctx) {
+      var id = domId(b.id);
+      var V = { 'true': 'Верно', 'false': 'Неверно', partly: 'Отчасти верно' };
+      return section(b, ctx, 'Ловушка', '<div class="trap" data-lab="' + esc(b.id) + '"><blockquote class="trap__claim">' + md(b.claim) + '</blockquote>' +
+        '<fieldset class="trap__choice"><legend class="label">Ваше решение</legend>' + ['true', 'false', 'partly'].map(function (v) {
+          return '<label><input type="radio" name="' + id + '-v" value="' + v + '" data-answer-choice><span>' + V[v] + '</span></label>';
+        }).join('') + '</fieldset>' +
+        '<div class="workspace"><label class="label" for="' + id + '-w">Почему</label><textarea class="ruled" id="' + id + '-w" data-answer rows="3"></textarea>' +
+        revealControls('Проверить', 'Решил(а) устно — проверить') + '</div>' +
+        '<div class="trap__answer" data-analysis tabindex="-1"><p class="trap__stamp trap__stamp--' + b.verdict + '">' + V[b.verdict] + '</p>' + renderRich(b.explanation) +
+        '<button class="btn btn--quiet" type="button" data-hide>Скрыть</button></div></div>');
+    }
+  };
+
+  /* ================= Дисциплины и сценарии занятий ================= */
+
+  /**
+   * Профили дисциплин: общая идентичность школы + собственный акцент, знак и
+   * «характерные» компоненты. Профиль задаётся курсом (course.discipline) и
+   * влияет только на оформление и подсказки автору, но не ограничивает выбор блоков.
+   */
+  var DISCIPLINES = {
+    law: { title: 'Право', mark: '§', accent: '#6046e0', motif: 'бланк с полями, параграфы, нормы', signature: ['lab', 'norm', 'comparison', 'trap'] },
+    philosophy: { title: 'Философия', mark: '?', accent: '#2f4bb3', motif: 'диалог голосов, курсив, проблемный вопрос', signature: ['thought-experiment', 'source', 'comparison', 'hypothesis'] },
+    economics: { title: 'Экономика', mark: '∂', accent: '#1f7a5a', motif: 'миллиметровка, графики, моноширинные цифры', signature: ['model', 'comparison', 'trap', 'self-check'] },
+    sociology: { title: 'Социология', mark: '%', accent: '#a04a7a', motif: 'выборка, анкета, распределения', signature: ['model', 'hypothesis', 'source', 'comparison'] },
+    politics: { title: 'Политология', mark: '⚖', accent: '#b4532a', motif: 'позиции акторов, институты, документы', signature: ['source', 'comparison', 'timeline', 'concept-map'] }
+  };
+
+  /**
+   * Рекомендованные сценарии занятия: подсказка автору в CMS, а не обязательный шаблон.
+   * Автор может удалить, переставить или заменить любой шаг.
+   */
+  var PATTERNS = [
+    { id: 'case', title: 'Казус и квалификация', disciplines: ['law'], steps: ['video', 'hypothesis', 'norm', 'lab', 'trap', 'concepts', 'self-check'] },
+    { id: 'term-history', title: 'История понятия', disciplines: ['law', 'politics', 'philosophy'], steps: ['video', 'hypothesis', 'source', 'timeline', 'concept-map', 'takeaways'] },
+    { id: 'problem', title: 'Философская проблема', disciplines: ['philosophy'], steps: ['part', 'hypothesis', 'thought-experiment', 'source', 'comparison', 'self-check'] },
+    { id: 'model', title: 'Модель и данные', disciplines: ['economics', 'sociology'], steps: ['video', 'hypothesis', 'model', 'trap', 'concepts', 'self-check'] }
+  ];
 
   /* ================= Лекция ================= */
 
@@ -640,6 +905,7 @@
 
   function context(lecture, media, opts) {
     var n = 0;
+    var parts = 0;
     var blocks = {};
     lecture.blocks.forEach(function (b) { blocks[b.id] = b; });
     return {
@@ -647,6 +913,8 @@
       course: opts.course,
       mediaBase: opts.mediaBase || '',
       counter: function () { return ++n; },
+      part: function () { return parts++; },
+      deco: opts.deco || null,
       block: function (id) { return blocks[id]; },
       media: function (id) {
         var m = id && media[id];
@@ -663,6 +931,12 @@
   return {
     STORAGE_PREFIX: STORAGE_PREFIX,
     TYPES: TYPES,
+    DISCIPLINES: DISCIPLINES,
+    PATTERNS: PATTERNS,
+    REVIEW_LABEL: REVIEW_LABEL,
+    richIndex: richIndex,
+    modelSVG: modelSVG,
+    modelTable: modelTable,
     LECTURE_SCHEMA: LECTURE_SCHEMA,
     MEDIA_SCHEMA: MEDIA_SCHEMA,
     validate: validate,

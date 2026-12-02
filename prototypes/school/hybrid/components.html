@@ -7,23 +7,35 @@
 <meta name="robots" content="noindex">
 <title>Компоненты · Intellectual Lab Design System</title>
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');try{var t=localStorage.getItem('sch-proto:hybrid:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hybrid.css">
+<link rel="stylesheet" href="details.css">
 </head>
-<body data-lecture="CVL-1-1">
-<div class="proto-bar"><div class="wrap"><span>Гибридный прототип A + B · Intellectual Lab Design System</span><a href="lecture-1-1.html">Лекция 1.1</a><a href="lecture-1-1-platforms.html">Демо: три платформы</a><a href="components.html" aria-current="page">Компоненты</a><a href="../lecture-1-1/index.html">Концепции A · B · C</a></div></div>
+<body data-lecture="CVL-1-1" data-discipline="law">
+<div class="proto-bar"><div class="wrap"><span>Intellectual Lab Design System · прототип</span><a href="home.html">Главная</a><a href="direction.html">Направление</a><a href="course.html">Курс</a><a href="lecture-1-1.html">Лекция 1.1</a><a href="details.html">Детали</a><a href="components.html" aria-current="page">Компоненты</a><a href="approvals.html">На утверждение</a><a href="lecture-1-1-platforms.html">Демо: платформы</a></div></div>
 <header class="masthead"><div class="wrap">
   <nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>
   <a class="masthead__logo" href="#">Школа философии и&nbsp;социальных наук<small>Андрей Авдеенков</small></a>
   <div class="masthead__tools"><button class="theme-btn" type="button" data-theme-toggle aria-label="Тёмная тема">Тема ◐</button></div>
 </div></header>
+<svg class="ildx-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><pattern id="ildx-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="currentColor" stroke-width=".9"/></pattern><pattern id="ildx-hatch-fine" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><line x1="0" y1="0" x2="0" y2="2.2" stroke="currentColor" stroke-width=".55"/></pattern><pattern id="ildx-cross" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v3.4M0 0h3.4" stroke="currentColor" stroke-width=".55"/></pattern><filter id="ildx-ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 .85 1 1"/></feComponentTransfer></filter><filter id="ildx-pen"><feTurbulence type="turbulence" baseFrequency=".035" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter></defs></svg>
+
 <main>
 <section class="cover"><div class="wrap"><div class="cover__text" style="grid-column:1/-1">
   <p class="kicker"><span class="num">ILDS</span>Intellectual Lab Design System</p>
   <h1>Компоненты <em>образовательной</em> страницы</h1>
-  <div class="standfirst"><p>Каждый тип блока описан один раз: педагогическая функция, визуальный формат, доступная альтернатива, поведение на телефоне, что сохраняется у ученика и какие поля редактирует автор. Схемы полей выгружены в <a href="schema/lecture.schema.json">schema/lecture.schema.json</a> — их сможет использовать любая CMS.</p></div>
+  <div class="standfirst"><p>Каждый тип блока описан один раз: педагогическая функция, визуальный формат, доступная альтернатива, поведение на телефоне, что сохраняется у ученика и какие поля редактирует автор. Набор и порядок блоков в лекции выбирает автор; сценарии ниже — подсказки, а не шаблоны. Схемы полей: <a href="schema/lecture.schema.json">schema/lecture.schema.json</a>.</p></div>
 </div></div></section>
 <div class="blocks">
+<section class="block block--v-band" aria-labelledby="disc-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">§?∂</span>Дисциплины</p><h2 class="block__title" id="disc-t">Общая идентичность — собственный характер</h2></header>
+  <ul class="disc-grid"><li><span class="mark" style="color:#6046e0">§</span><b>Право</b><p>Мотив: бланк с полями, параграфы, нормы. Характерные компоненты: <a href="#type-lab">лаборатория (юридическая, социологическая…)</a>, <a href="#type-norm">нормативный источник</a>, <a href="#type-comparison">сравнительный анализ</a>, <a href="#type-trap">интеллектуальная ловушка</a>. Акцент <code>#6046e0</code> (фирменный цвет).</p></li><li><span class="mark" style="color:#2f4bb3">?</span><b>Философия</b><p>Мотив: диалог голосов, курсив, проблемный вопрос. Характерные компоненты: <a href="#type-thought-experiment">мысленный эксперимент</a>, <a href="#type-source">анализ первоисточника</a>, <a href="#type-comparison">сравнительный анализ</a>, <a href="#type-hypothesis">собственная гипотеза</a>. Акцент <code>#2f4bb3</code>.</p></li><li><span class="mark" style="color:#1f7a5a">∂</span><b>Экономика</b><p>Мотив: миллиметровка, графики, моноширинные цифры. Характерные компоненты: <a href="#type-model">график и модель</a>, <a href="#type-comparison">сравнительный анализ</a>, <a href="#type-trap">интеллектуальная ловушка</a>, <a href="#type-self-check">самопроверка результатов</a>. Акцент <code>#1f7a5a</code>.</p></li><li><span class="mark" style="color:#a04a7a">%</span><b>Социология</b><p>Мотив: выборка, анкета, распределения. Характерные компоненты: <a href="#type-model">график и модель</a>, <a href="#type-hypothesis">собственная гипотеза</a>, <a href="#type-source">анализ первоисточника</a>, <a href="#type-comparison">сравнительный анализ</a>. Акцент <code>#a04a7a</code>.</p></li><li><span class="mark" style="color:#b4532a">⚖</span><b>Политология</b><p>Мотив: позиции акторов, институты, документы. Характерные компоненты: <a href="#type-source">анализ первоисточника</a>, <a href="#type-comparison">сравнительный анализ</a>, <a href="#type-timeline">историческая хронология</a>, <a href="#type-concept-map">карта понятий</a>. Акцент <code>#b4532a</code>.</p></li></ul>
+</div></section>
+<section class="block" aria-labelledby="pat-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">→</span>Сценарии</p><h2 class="block__title" id="pat-t">Рекомендованные сценарии занятия</h2></header>
+  <p class="block__lead">Подсказка автору при создании лекции. Любой шаг можно удалить, переставить или заменить; лекция 1.1 построена по собственному замыслу.</p>
+  <ul class="patterns"><li><b>Казус и квалификация</b> <span class="small">· право</span><ol><li>Видеолекция</li><li>Собственная гипотеза</li><li>Нормативный источник</li><li>Лаборатория (юридическая, социологическая…)</li><li>Интеллектуальная ловушка</li><li>Ключевые понятия (глоссарий)</li><li>Самопроверка результатов</li></ol></li><li><b>История понятия</b> <span class="small">· право, политология, философия</span><ol><li>Видеолекция</li><li>Собственная гипотеза</li><li>Анализ первоисточника</li><li>Историческая хронология</li><li>Карта понятий</li><li>Тезисы для конспекта</li></ol></li><li><b>Философская проблема</b> <span class="small">· философия</span><ol><li>Часть лекции (разворот)</li><li>Собственная гипотеза</li><li>Мысленный эксперимент</li><li>Анализ первоисточника</li><li>Сравнительный анализ</li><li>Самопроверка результатов</li></ol></li><li><b>Модель и данные</b> <span class="small">· экономика, социология</span><ol><li>Видеолекция</li><li>Собственная гипотеза</li><li>График и модель</li><li>Интеллектуальная ловушка</li><li>Ключевые понятия (глоссарий)</li><li>Самопроверка результатов</li></ol></li></ul>
+</div></section>
 <section class="block" id="type-video" aria-labelledby="type-video-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">01</span><code>video</code></p><h2 class="block__title" id="type-video-t">Видеолекция</h2></header>
   <dl class="glossary">
@@ -32,9 +44,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript превью — ссылка на ролик; ссылки на все платформы под видео.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Кадр во всю ширину экрана, кнопки платформ переносятся.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Выбранная платформа (sch:v1:video-provider).</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>youtube</code>, <code>vk</code>, <code>rutube</code>, <code>default</code>, <code>poster</code>, <code>hint</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>youtube</code>, <code>vk</code>, <code>rutube</code>, <code>default</code>, <code>poster</code>, <code>hint</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#video">video</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-outcomes" aria-labelledby="type-outcomes-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">02</span><code>outcomes</code></p><h2 class="block__title" id="type-outcomes-t">Образовательные результаты</h2></header>
@@ -44,9 +58,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычный нумерованный список.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Одна колонка.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>items</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#outcomes">outcomes</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-hypothesis" aria-labelledby="type-hypothesis-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">03</span><code>hypothesis</code></p><h2 class="block__title" id="type-hypothesis-t">Собственная гипотеза</h2></header>
@@ -56,9 +72,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript данные показаны сразу под вопросом.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Поле во всю ширину; сетка данных в одну колонку.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Текст гипотезы и факт открытия данных.</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>question</code>*, <code>placeholder</code>, <code>evidenceTitle</code>, <code>evidence</code>*, <code>grid</code>, <code>after</code>, <code>reflect</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>question</code>*, <code>placeholder</code>, <code>evidenceTitle</code>, <code>evidence</code>*, <code>grid</code>, <code>after</code>, <code>reflect</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#hypothesis">hypothesis</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-source" aria-labelledby="type-source-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">04</span><code>source</code></p><h2 class="block__title" id="type-source-t">Анализ первоисточника</h2></header>
@@ -68,9 +86,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Оригинал и перевод показаны подряд; переключатель на телефоне — обычные кнопки.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Переключатель «Перевод / Оригинал».</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Ответ на вопрос к тексту.</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>author</code>, <code>work</code>, <code>ref</code>, <code>date</code>, <code>original</code>*, <code>translation</code>*, <code>verified</code>, <code>glossary</code>, <code>definition</code>, <code>task</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>философия, право, политология</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>author</code>, <code>work</code>, <code>ref</code>, <code>date</code>, <code>original</code>*, <code>translation</code>*, <code>verified</code>, <code>glossary</code>, <code>definition</code>, <code>task</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#source-gaius">source-gaius</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-timeline" aria-labelledby="type-timeline-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">05</span><code>timeline</code></p><h2 class="block__title" id="type-timeline-t">Историческая хронология</h2></header>
@@ -80,9 +100,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычный упорядоченный список; изображения с альтернативным текстом.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Дата над текстом, изображения во всю ширину.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>events</code>*, <code>conclusion</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>право, политология, философия</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>events</code>*, <code>conclusion</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#chronicle">chronicle</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-comparison" aria-labelledby="type-comparison-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">06</span><code>comparison</code></p><h2 class="block__title" id="type-comparison-t">Сравнительный анализ</h2></header>
@@ -92,9 +114,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Таблица с заголовками строк и столбцов.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Каждый критерий — отдельная карточка с подписями сторон.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>sides</code>*, <code>criteria</code>, <code>after</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>sides</code>*, <code>criteria</code>, <code>after</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#civile-gentium">civile-gentium</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-concept-map" aria-labelledby="type-concept-map-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">07</span><code>concept-map</code></p><h2 class="block__title" id="type-concept-map-t">Карта понятий</h2></header>
@@ -104,9 +128,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Кнопка «Показать списком» — те же связи текстом; без JavaScript — только список.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Список связей вместо схемы.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>nodes</code>*, <code>edges</code>*, <code>start</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>nodes</code>*, <code>edges</code>*, <code>start</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#map">map</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-lab" aria-labelledby="type-lab-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">08</span><code>lab</code></p><h2 class="block__title" id="type-lab-t">Лаборатория (юридическая, социологическая…)</h2></header>
@@ -116,9 +142,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Без JavaScript — разбор под заданием; журнал — обычные поля формы с подписями.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Образцы друг под другом; строки журнала — пары полей; таблица разбора — карточки.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Все поля журнала, факт открытия разбора и способ (ответ / тетрадь).</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>taskId</code>*, <code>label</code>, <code>number</code>, <code>duration</code>, <code>situation</code>*, <code>specimens</code>, <code>task</code>*, <code>answer</code>, <code>analysis</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>право, социология</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>taskId</code>*, <code>label</code>, <code>number</code>, <code>duration</code>, <code>situation</code>*, <code>specimens</code>, <code>task</code>*, <code>answer</code>, <code>analysis</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#lab-1">lab-1</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-thought-experiment" aria-labelledby="type-thought-experiment-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">09</span><code>thought-experiment</code></p><h2 class="block__title" id="type-thought-experiment-t">Мысленный эксперимент</h2></header>
@@ -128,10 +156,12 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Все условия и позиции показаны подряд; выбор позиции — обычные переключатели.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Условия — пошаговая лента; позиции друг под другом.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Выбранная позиция, обоснование, факт открытия комментария.</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>scenario</code>*, <code>variations</code>, <code>question</code>*, <code>positions</code>*, <code>commentary</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>философия</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>scenario</code>*, <code>variations</code>, <code>question</code>*, <code>positions</code>*, <code>commentary</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
   </dl>
-</div></section>
+  <p class="label" style="margin:18px 0 0 calc(25% + 7px)">Образец компонента (подстановочные поля ‹…›)</p>
+</div></section><section class="block block--thought-experiment" id="te-scheme" data-block="te-scheme" data-block-type="thought-experiment" aria-labelledby="te-scheme-title"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Мысленный эксперимент</p><h2 class="block__title" id="te-scheme-title">‹Название проблемы›</h2></header><div class="thought" data-lab="te-scheme"><div class="thought__scene"><p>Представьте, что… ‹условие мысленного эксперимента из материалов лекции›</p></div><ol class="thought__vars"><li><b>Изменим условие</b><p>‹вариант условия›</p></li></ol><div class="thought__q"><p>‹Философский вопрос к ученику›</p></div><fieldset class="thought__pos"><legend class="label">Ваша позиция</legend><label><input type="radio" name="te-scheme-pos" value="p1" data-answer-choice> ‹Позиция A›</label><label><input type="radio" name="te-scheme-pos" value="p2" data-answer-choice> ‹Позиция B›</label></fieldset><div class="workspace"><label class="label" for="te-scheme-w">Обоснование</label><textarea class="ruled" id="te-scheme-w" data-answer rows="4"></textarea><p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p><div class="actions"><button class="btn btn--ink" type="button" data-reveal disabled>Сравнить с позициями</button><button class="btn" type="button" data-reveal-paper>Обсудили устно — показать</button></div></div><div class="thought__debate" data-analysis tabindex="-1"><blockquote class="voice"><p class="voice__who">‹Позиция A› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><blockquote class="voice"><p class="voice__who">‹Позиция B› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><div class="prose"><p>‹комментарий автора лекции›</p></div><button class="btn btn--quiet" type="button" data-hide>Скрыть</button></div></div></div></section>
 <section class="block" id="type-concepts" aria-labelledby="type-concepts-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">10</span><code>concepts</code></p><h2 class="block__title" id="type-concepts-t">Ключевые понятия (глоссарий)</h2></header>
   <dl class="glossary">
@@ -140,9 +170,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Список определений (dl).</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Одна колонка.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#concepts">concepts</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-takeaways" aria-labelledby="type-takeaways-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">11</span><code>takeaways</code></p><h2 class="block__title" id="type-takeaways-t">Тезисы для конспекта</h2></header>
@@ -152,9 +184,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Нумерованный список.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Знак над текстом.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>items</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#takeaways">takeaways</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-self-check" aria-labelledby="type-self-check-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">12</span><code>self-check</code></p><h2 class="block__title" id="type-self-check-t">Самопроверка результатов</h2></header>
@@ -164,9 +198,11 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычные переключатели (radio) с подписями.</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Шкала под формулировкой.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>Оценка по каждому результату.</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>outcomes</code>*, <code>scale</code>*, <code>revisit</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>outcomes</code>*, <code>scale</code>*, <code>revisit</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#self-check">self-check</a></dd></div>
   </dl>
+  
 </div></section>
 <section class="block" id="type-text" aria-labelledby="type-text-t"><div class="wrap">
   <header class="block__head"><p class="block__kicker"><span class="block__n">13</span><code>text</code></p><h2 class="block__title" id="type-text-t">Текст</h2></header>
@@ -176,17 +212,71 @@
     <div class="entry"><dt>Доступная альтернатива</dt><dd>—</dd></div>
     <div class="entry"><dt>Телефон</dt><dd>Выноски под текстом.</dd></div>
     <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
-    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>kicker</code>, <code>body</code>*, <code>aside</code><small>* — обязательное поле</small></dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>kicker</code>, <code>body</code>*, <code>aside</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
     <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
   </dl>
+  
 </div></section>
-<section class="block" aria-labelledby="te-demo"><div class="wrap">
-  <header class="block__head"><p class="block__kicker"><span class="block__n">∗</span>Схема</p><h2 class="block__title" id="te-demo">Мысленный эксперимент: как выглядит компонент</h2></header>
-  <p class="block__lead">Пример построен на подстановочных полях ‹…›: учебного содержания для философии пока нет, поэтому компонент показан без него.</p>
-</div></section>
-<section class="block block--thought-experiment" id="te-scheme" data-block="te-scheme" data-block-type="thought-experiment" aria-labelledby="te-scheme-title"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Мысленный эксперимент</p><h2 class="block__title" id="te-scheme-title">‹Название проблемы›</h2></header><div class="thought" data-lab="te-scheme"><div class="thought__scene"><p>Представьте, что… ‹условие мысленного эксперимента из материалов лекции›</p></div><ol class="thought__vars"><li><b>Изменим условие</b><p>‹вариант условия›</p></li></ol><div class="thought__q"><p>‹Философский вопрос к ученику›</p></div><fieldset class="thought__pos"><legend class="label">Ваша позиция</legend><label><input type="radio" name="te-scheme-pos" value="p1" data-answer-choice> ‹Позиция A›</label><label><input type="radio" name="te-scheme-pos" value="p2" data-answer-choice> ‹Позиция B›</label></fieldset><div class="workspace"><label class="label" for="te-scheme-w">Обоснование</label><textarea class="ruled" id="te-scheme-w" data-answer rows="4"></textarea><p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p><div class="actions"><button class="btn btn--ink" type="button" data-reveal disabled>Сравнить с позициями</button><button class="btn" type="button" data-reveal-paper>Обсудили устно — показать</button></div></div><div class="thought__debate" data-analysis tabindex="-1"><blockquote class="voice"><p class="voice__who">‹Позиция A› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><blockquote class="voice"><p class="voice__who">‹Позиция B› · ‹автор›</p><p>‹аргумент позиции›</p></blockquote><div class="prose"><p>‹комментарий автора лекции›</p></div><button class="btn btn--quiet" type="button" data-hide>Скрыть</button></div></div></div></section>
+<section class="block" id="type-part" aria-labelledby="type-part-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">14</span><code>part</code></p><h2 class="block__title" id="type-part-t">Часть лекции (разворот)</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Делит лекцию на смысловые части и задаёт ритм: вопрос → исследование → практика → итоги.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Журнальный разворот: римская цифра, название части крупным шрифтом, короткое пояснение.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Обычный заголовок второго уровня.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Цифра над названием, уменьшенный кегль.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>—</dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>*, <code>numeral</code>, <code>summary</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd><a href="lecture-1-1.html#part-question">part-question</a>, <a href="lecture-1-1.html#part-history">part-history</a>, <a href="lecture-1-1.html#part-practice">part-practice</a>, <a href="lecture-1-1.html#part-results">part-results</a></dd></div>
+  </dl>
+  <p class="label" style="margin:18px 0 0 calc(25% + 7px)">Образец компонента (подстановочные поля ‹…›)</p>
+</div></section><section class="part" id="sp-part" data-block="sp-part" data-block-type="part" data-toc="part" data-rise aria-labelledby="sp-part-title"><div class="wrap"><p class="part__numeral" aria-hidden="true">II</p><h2 class="part__title" id="sp-part-title"><span class="part__t">‹Название части›</span></h2><div class="part__summary"><p>‹Одна фраза о том, что исследуется в этой части›</p></div></div></section>
+<section class="block" id="type-norm" aria-labelledby="type-norm-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">15</span><code>norm</code></p><h2 class="block__title" id="type-norm-t">Нормативный источник</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Работа с текстом нормы: ученик читает статью, находит элементы нормы и применяет её к казусу.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Выписка из кодекса: реквизиты акта на полях, текст статьи с нумерацией пунктов, выделения автора — маркером, вопросы к норме.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Текст статьи и вопросы подряд.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Реквизиты над текстом.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Ответы на вопросы к норме.</dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>право</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>act</code>*, <code>article</code>*, <code>edition</code>, <code>url</code>, <code>clauses</code>*, <code>questions</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
+  </dl>
+  <p class="label" style="margin:18px 0 0 calc(25% + 7px)">Образец компонента (подстановочные поля ‹…›)</p>
+</div></section><section class="block block--norm" id="sp-norm" data-block="sp-norm" data-block-type="norm" aria-label="Норма"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Норма</p></header><div class="norm"><div class="norm__req"><p class="norm__act">‹Нормативный акт›</p><p class="norm__art">‹Статья N›</p></div><ol class="norm__text"><li><span class="norm__n">1.</span><p>‹Текст пункта 1 по официальной публикации›</p></li><li><span class="norm__n">2.</span><p>‹Текст пункта 2›</p></li></ol><div class="norm__q"><p class="label">Вопросы к норме</p><ol><li>‹Вопрос к норме: кто, при каких условиях, какое последствие?›</li></ol></div></div></div></section>
+<section class="block" id="type-model" aria-labelledby="type-model-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">16</span><code>model</code></p><h2 class="block__title" id="type-model-t">График и модель</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Наглядная модель или данные: ученик меняет параметры и наблюдает, как меняется результат; формулирует закономерность.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Лист «миллиметровки»: график, параметры-ползунки на полях, значения моноширинными цифрами, вопрос-наблюдение.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Таблица значений под графиком; параметры — числовые поля.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>График во всю ширину, ползунки под ним.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Последние значения параметров и вывод ученика.</dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>экономика, социология, политология</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>lead</code>, <code>demo</code>, <code>x</code>*, <code>y</code>*, <code>params</code>, <code>series</code>*, <code>question</code><small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
+  </dl>
+  <p class="label" style="margin:18px 0 0 calc(25% + 7px)">Образец компонента (подстановочные поля ‹…›)</p>
+</div></section><section class="block block--model" id="sp-model" data-block="sp-model" data-block-type="model" aria-labelledby="sp-model-title"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Модель</p><h2 class="block__title" id="sp-model-title">‹Название модели›</h2></header><div class="block__lead prose"><p>Пример показывает механику компонента на условной линейной зависимости; это <strong>не</strong> учебное содержание.</p></div><div class="model" data-model="{&quot;x&quot;:{&quot;label&quot;:&quot;x&quot;,&quot;from&quot;:0,&quot;to&quot;:10,&quot;step&quot;:1},&quot;y&quot;:{&quot;label&quot;:&quot;y&quot;,&quot;min&quot;:0,&quot;max&quot;:20},&quot;params&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Параметр a&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;value&quot;:12},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;Параметр b&quot;,&quot;min&quot;:0,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;value&quot;:1}],&quot;series&quot;:[{&quot;label&quot;:&quot;y₁ = a − b·x&quot;,&quot;formula&quot;:&quot;a - b * x&quot;},{&quot;label&quot;:&quot;y₂ = b·x&quot;,&quot;formula&quot;:&quot;b * x&quot;}]}" data-lab="sp-model"><p class="demo-tag">Демонстрационные данные — не учебное содержание</p><div class="model__plot" data-model-plot role="img" aria-label="y в зависимости от x"><svg viewBox="0 0 600 340" aria-hidden="true"><line class="g" x1="54" x2="584" y1="16" y2="16"/><text class="t" x="46" y="20" text-anchor="end">20</text><line class="g" y1="16" y2="300" x1="54" x2="54"/><text class="t" y="318" x="54" text-anchor="middle">0</text><line class="g" x1="54" x2="584" y1="72.8" y2="72.8"/><text class="t" x="46" y="76.8" text-anchor="end">16</text><line class="g" y1="16" y2="300" x1="160" x2="160"/><text class="t" y="318" x="160" text-anchor="middle">2</text><line class="g" x1="54" x2="584" y1="129.6" y2="129.6"/><text class="t" x="46" y="133.6" text-anchor="end">12</text><line class="g" y1="16" y2="300" x1="266" x2="266"/><text class="t" y="318" x="266" text-anchor="middle">4</text><line class="g" x1="54" x2="584" y1="186.4" y2="186.4"/><text class="t" x="46" y="190.4" text-anchor="end">8</text><line class="g" y1="16" y2="300" x1="372" x2="372"/><text class="t" y="318" x="372" text-anchor="middle">6</text><line class="g" x1="54" x2="584" y1="243.2" y2="243.2"/><text class="t" x="46" y="247.2" text-anchor="end">4</text><line class="g" y1="16" y2="300" x1="478" x2="478"/><text class="t" y="318" x="478" text-anchor="middle">8</text><line class="g" x1="54" x2="584" y1="300" y2="300"/><text class="t" x="46" y="304" text-anchor="end">0</text><line class="g" y1="16" y2="300" x1="584" x2="584"/><text class="t" y="318" x="584" text-anchor="middle">10</text><text class="ax" x="584" y="334" text-anchor="end">x</text><text class="ax" x="54" y="12">y</text><polyline class="s s0" points="54.0,129.6 107.0,143.8 160.0,158.0 213.0,172.2 266.0,186.4 319.0,200.6 372.0,214.8 425.0,229.0 478.0,243.2 531.0,257.4 584.0,271.6"/><polyline class="s s1" points="54.0,300.0 107.0,285.8 160.0,271.6 213.0,257.4 266.0,243.2 319.0,229.0 372.0,214.8 425.0,200.6 478.0,186.4 531.0,172.2 584.0,158.0"/></svg><p class="model__legend"><span class="lg lg0">y₁ = a − b·x</span><span class="lg lg1">y₂ = b·x</span></p></div><div class="model__params"><label class="model__param"><span>Параметр a <output data-out="a">12</output></span><input type="range" data-param="a" min="0" max="20" step="1" value="12"></label><label class="model__param"><span>Параметр b <output data-out="b">1</output></span><input type="range" data-param="b" min="0" max="3" step="0.1" value="1"></label></div><details class="model__table"><summary>Таблица значений</summary><div data-model-table><table><caption>Значения</caption><thead><tr><th scope="col">x</th><th scope="col">y₁ = a − b·x</th><th scope="col">y₂ = b·x</th></tr></thead><tbody><tr><th scope="row">0</th><td>12</td><td>0</td></tr><tr><th scope="row">1</th><td>11</td><td>1</td></tr><tr><th scope="row">2</th><td>10</td><td>2</td></tr><tr><th scope="row">3</th><td>9</td><td>3</td></tr><tr><th scope="row">4</th><td>8</td><td>4</td></tr><tr><th scope="row">5</th><td>7</td><td>5</td></tr><tr><th scope="row">6</th><td>6</td><td>6</td></tr><tr><th scope="row">7</th><td>5</td><td>7</td></tr><tr><th scope="row">8</th><td>4</td><td>8</td></tr><tr><th scope="row">9</th><td>3</td><td>9</td></tr><tr><th scope="row">10</th><td>2</td><td>10</td></tr></tbody></table></div></details><div class="workspace"><label class="label" for="sp-model-a">Что вы заметили?</label><div class="prose"><p>‹Вопрос-наблюдение к модели›</p></div><textarea class="ruled" id="sp-model-a" data-answer rows="3"></textarea></div></div></div></section>
+<section class="block" id="type-trap" aria-labelledby="type-trap-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">17</span><code>trap</code></p><h2 class="block__title" id="type-trap-t">Интеллектуальная ловушка</h2></header>
+  <dl class="glossary">
+    <div class="entry"><dt>Функция</dt><dd>Правдоподобное, но неверное утверждение: ученик решает «верно / неверно» и обосновывает, затем видит разбор.</dd></div>
+    <div class="entry"><dt>Визуальный формат</dt><dd>Утверждение крупно, в кавычках и с пометкой «проверьте»; после ответа — вердикт штампом и объяснение.</dd></div>
+    <div class="entry"><dt>Доступная альтернатива</dt><dd>Утверждение, вердикт и объяснение подряд.</dd></div>
+    <div class="entry"><dt>Телефон</dt><dd>Кнопки «верно / неверно» во всю ширину.</dd></div>
+    <div class="entry"><dt>Сохраняется у ученика</dt><dd>Выбор ученика, обоснование.</dd></div>
+    <div class="entry"><dt>Дисциплины</dt><dd>все дисциплины</dd></div>
+    <div class="entry"><dt>Поля для CMS</dt><dd><code>title</code>, <code>claim</code>*, <code>verdict</code>*, <code>explanation</code>*<small>* — обязательное поле; у всех блоков есть также <code>variant</code> (оформление) и <code>review</code> (происхождение текста)</small></dd></div>
+    <div class="entry"><dt>В лекции 1.1</dt><dd>в лекции 1.1 не используется</dd></div>
+  </dl>
+  <p class="label" style="margin:18px 0 0 calc(25% + 7px)">Образец компонента (подстановочные поля ‹…›)</p>
+</div></section><section class="block block--trap" id="sp-trap" data-block="sp-trap" data-block-type="trap" aria-label="Ловушка"><div class="wrap"><header class="block__head"><p class="block__kicker"><span class="block__n">01</span>Ловушка</p></header><div class="trap" data-lab="sp-trap"><blockquote class="trap__claim"><p>‹Правдоподобное, но неверное утверждение из материалов лекции›</p></blockquote><fieldset class="trap__choice"><legend class="label">Ваше решение</legend><label><input type="radio" name="sp-trap-v" value="true" data-answer-choice><span>Верно</span></label><label><input type="radio" name="sp-trap-v" value="false" data-answer-choice><span>Неверно</span></label><label><input type="radio" name="sp-trap-v" value="partly" data-answer-choice><span>Отчасти верно</span></label></fieldset><div class="workspace"><label class="label" for="sp-trap-w">Почему</label><textarea class="ruled" id="sp-trap-w" data-answer rows="3"></textarea><p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p><div class="actions"><button class="btn btn--ink" type="button" data-reveal disabled>Проверить</button><button class="btn" type="button" data-reveal-paper>Решил(а) устно — проверить</button></div></div><div class="trap__answer" data-analysis tabindex="-1"><p class="trap__stamp trap__stamp--false">Неверно</p><div class="prose"><p>‹Разбор автора: почему утверждение кажется верным и где ошибка›</p></div><button class="btn btn--quiet" type="button" data-hide>Скрыть</button></div></div></div></section>
 </div>
 </main>
+<script src="blocks/registry.js" defer></script>
 <script src="blocks/behaviors.js" defer></script>
 </body>
 </html>
