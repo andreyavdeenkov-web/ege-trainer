@@ -25,17 +25,17 @@
 <main>
 <section class="x-hero"><div class="wrap">
   <div class="x-hero__text">
-    <p class="kicker"><span class="num">01.1</span>Гражданское право · до просмотра видео</p>
+    <p class="kicker"><span class="num">Гл. 1</span><span data-t="kicker">Гражданское право · пролог главы</span></p>
     <h1>Где здесь <em>гражданское право?</em></h1>
-    <p class="x-hero__lead">Двенадцать ситуаций, с которыми каждый сталкивается почти ежедневно. Разложите их, как подсказывает интуиция, — до лекции. После видео вернитесь к своей раскладке.</p>
-    <p class="x-note" style="margin-top:14px"><span class="x-proposed">на утверждение</span> Заголовок и подводка — новые формулировки. Ситуации взяты со слайда 7 лекции.</p>
+    <p class="x-hero__lead" data-t="lead"></p>
+    <p class="x-note" style="margin-top:14px"><span class="x-proposed">на утверждение</span> Заголовок и подводка — новые формулировки. Ситуации — из материалов курса (слайд 7). Контекст компонента: <a href="?context=book" data-ctx-link="book">в учебнике</a> · <a href="?context=video" data-ctx-link="video">рядом с видеолекцией</a>.</p>
   </div>
   <div class="x-hero__aside"><span data-ildx='{"kind":"sticker","id":"hypothesis","tone":"yellow","tilt":3,"text":"Сначала — интуиция"}'></span></div>
 </div></section>
 
 <section aria-labelledby="board-title"><div class="wrap">
   <div class="sort-bar">
-    <div class="phase" role="group" aria-label="Этап"><button type="button" data-phase="before" aria-pressed="true">До видео</button><button type="button" data-phase="after" aria-pressed="false">После видео</button></div>
+    <div class="phase" role="group" aria-label="Этап"><button type="button" data-phase="before" aria-pressed="true" data-t="phaseBefore"></button><button type="button" data-phase="after" aria-pressed="false" data-t="phaseAfter"></button></div>
     <p id="board-title" data-phase-hint>Перетащите карточку в стопку. С клавиатуры: выберите карточку (Enter), затем стопку.</p>
   </div>
   <noscript><p class="x-note">Для раскладки нужен JavaScript.</p></noscript>
@@ -47,26 +47,27 @@
   </div>
   <div class="sort-bar">
     <p aria-live="polite" data-status>Ваша раскладка сохраняется только в этом браузере.</p>
-    <div class="actions" style="margin:0"><a class="btn" href="../hybrid/lecture-1-1.html#video">Смотреть видеолекцию</a><button class="btn btn--ink" type="button" data-compare hidden>Сравнить с лекцией</button><button class="btn btn--quiet" type="button" data-reset>Начать заново</button></div>
+    <div class="actions" style="margin:0"><a class="btn" href="../hybrid/lecture-1-1.html#video" data-video-link>Смотреть видеолекцию</a><button class="btn btn--ink" type="button" data-compare hidden data-t="compareBtn"></button><button class="btn btn--quiet" type="button" data-reset>Начать заново</button></div>
   </div>
 
   <section class="compare" data-compare-panel hidden aria-labelledby="cmp-title" tabindex="-1">
     <span style="position:absolute;right:26px;top:-30px" data-ildx='{"kind":"note","text":"ваша раскладка — ваша","tone":"violet","arrow":"down","tilt":3}'></span>
-    <h2 id="cmp-title">Как эти ситуации сгруппированы в лекции</h2>
-    <p class="x-note" style="margin-top:10px">Это не проверка «верно / неверно»: на слайде 7 одни ситуации приведены как примеры гражданского права, другие — для сравнения. Ваши стопки показаны рядом.</p>
+    <h2 id="cmp-title" data-t="compareTitle"></h2>
+    <p class="x-note" style="margin-top:10px" data-t="compareNote"></p>
     <div class="stats" data-stats></div>
     <div class="compare__grid">
-      <div><h3>Слайд 7 · «Каждый день»</h3><ol data-group="civil"></ol></div>
-      <div><h3>Слайд 7 · для сравнения</h3><ol data-group="contrast"></ol></div>
+      <div><h3 data-t="groupCivil"></h3><ol data-group="civil"></ol></div>
+      <div><h3 data-t="groupContrast"></h3><ol data-group="contrast"></ol></div>
     </div>
-    <blockquote class="compare__q">Почему всё это — одна отрасль права? И чем эти отношения отличаются от уплаты налогов, административной ответственности, работы по найму?<cite>Вопрос со слайда 7 лекции 1.1</cite></blockquote>
+    <blockquote class="compare__q">Почему всё это — одна отрасль права? И чем эти отношения отличаются от уплаты налогов, административной ответственности, работы по найму?<cite data-t="questionCite"></cite></blockquote>
   </section>
 </div></section>
 
 <section class="after-cover"><div class="wrap">
   <h2>Как это работает в выпуске</h2>
   <ul>
-    <li>Раскладка стоит перед видео или рядом с ним; после видео ученик сравнивает её с собственной раскладкой «до» — пометка «передумал(а)» появляется на перемещённых карточках.</li>
+    <li><b>В учебнике</b> раскладка — первоначальная гипотеза главы: ученик возвращается к ней после исследования и теории; видео не требуется.</li>
+    <li><b>Рядом с видеолекцией</b> тот же компонент работает как «до / после видео» (<code>?context=video</code>). Механизм один, контекст задаёт автор.</li>
     <li>Сравнение с лекцией нейтрально: показывает, как ситуации сгруппированы в материалах, и переводит к вопросу автора.</li>
     <li>Компонент <code>sort</code> переиспользуется: стопки и карточки задаёт автор (позиции философов, типы экономических благ, методы исследования).</li>
     <li>Доступность: перетаскивание мышью и пальцем, выбор нажатием или с клавиатуры, третья стопка «Пока не знаю» — честный ответ без угадывания.</li>
@@ -94,7 +95,25 @@
     { id: 'admin', t: 'Административная ответственность', g: 'contrast', src: 'для сравнения' },
     { id: 'job', t: 'Работа по найму', g: 'contrast', src: 'для сравнения' }
   ];
-  var KEY = 'sch-proto:n1:CVL-1-1';
+  var CTX = /[?&]context=video/.test(location.search) ? 'video' : 'book';
+  var T = {
+    book: { kicker: 'Гражданское право · пролог главы', lead: 'Двенадцать ситуаций, с которыми каждый сталкивается почти ежедневно. Разложите их так, как подсказывает интуиция, — это ваша первоначальная гипотеза. В конце главы вы вернётесь к ней.',
+      phaseBefore: 'Моя гипотеза', phaseAfter: 'После исследования', compareBtn: 'Сопоставить с главой', compareTitle: 'Как эти ситуации разобраны в главе',
+      compareNote: 'Это не проверка «верно / неверно»: в материалах курса одни ситуации приведены как примеры гражданского права, другие — для сравнения. Ваши стопки показаны рядом.',
+      groupCivil: 'Примеры гражданского права', groupContrast: 'Для сравнения', questionCite: 'Вопрос, к которому ведёт глава 1',
+      hintBefore: 'Перетащите карточку в стопку. С клавиатуры: выберите карточку (Enter), затем стопку.', hintAfter: 'Карточки лежат там, где вы оставили их в начале главы. Переложите те, о которых теперь думаете иначе.',
+      doneBefore: 'Гипотеза записана. Перейдите к исследованию главы — и вернитесь сюда в конце.', doneAfter: 'Готово. Можно сопоставить с главой.' },
+    video: { kicker: 'Гражданское право · рядом с видеолекцией 1.1', lead: 'Двенадцать ситуаций, с которыми каждый сталкивается почти ежедневно. Разложите их, как подсказывает интуиция, — до лекции. После видео вернитесь к своей раскладке.',
+      phaseBefore: 'До видео', phaseAfter: 'После видео', compareBtn: 'Сравнить с лекцией', compareTitle: 'Как эти ситуации сгруппированы в лекции',
+      compareNote: 'Это не проверка «верно / неверно»: на слайде 7 одни ситуации приведены как примеры гражданского права, другие — для сравнения. Ваши стопки показаны рядом.',
+      groupCivil: 'Слайд 7 · «Каждый день»', groupContrast: 'Слайд 7 · для сравнения', questionCite: 'Вопрос со слайда 7 лекции 1.1',
+      hintBefore: 'Перетащите карточку в стопку. С клавиатуры: выберите карточку (Enter), затем стопку.', hintAfter: 'Карточки лежат там, где вы их оставили до видео. Переложите те, о которых теперь думаете иначе.',
+      doneBefore: 'Готово. Посмотрите видео и переключитесь на «После видео».', doneAfter: 'Готово. Можно сравнить со слайдом 7.' }
+  }[CTX];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+  document.querySelector('[data-video-link]').hidden = CTX !== 'video';
+  document.querySelector('[data-phase-hint]').textContent = T.hintBefore;
+  var KEY = 'sch-proto:n1:CVL-1-1:' + CTX;
   var state = { phase: 'before', before: {}, after: {} };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) state = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -120,7 +139,7 @@
       b.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + c.t + '</span>';
       var moved = state.phase === 'after' && state.before[c.id] && state.after[c.id] && state.before[c.id] !== state.after[c.id];
       if (moved && window.ILDX) b.insertAdjacentHTML('beforeend', '<span class="moved" aria-hidden="true">' + window.ILDX.note('передумал(а)', { tilt: 6, tone: 'pencil' }) + '</span>');
-      if (moved) b.setAttribute('aria-description', 'перемещено после видео');
+      if (moved) b.setAttribute('aria-description', CTX === 'video' ? 'перемещено после видео' : 'перемещено после исследования');
       li.appendChild(b);
       piles[pileOf(c.id)].querySelector('.pile__list').appendChild(li);
     });
@@ -134,7 +153,7 @@
     board.classList.toggle('has-held', !!held);
     document.querySelectorAll('[data-phase]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-phase') === state.phase)); });
     status.textContent = left ? 'Осталось разложить: ' + left + '. Раскладка сохраняется только в этом браузере.'
-      : (state.phase === 'before' ? 'Готово. Посмотрите видео и переключитесь на «После видео».' : 'Готово. Можно сравнить со слайдом 7.');
+      : (state.phase === 'before' ? T.doneBefore : T.doneAfter);
   }
 
   function place(id, pile) {
@@ -187,9 +206,7 @@
       if (ph === 'after' && !Object.keys(state.after).length) state.after = JSON.parse(JSON.stringify(state.before));
       state.phase = ph; held = null; save(); render();
       document.querySelector('[data-compare-panel]').hidden = true;
-      document.querySelector('[data-phase-hint]').textContent = ph === 'before'
-        ? 'Перетащите карточку в стопку. С клавиатуры: выберите карточку (Enter), затем стопку.'
-        : 'Карточки лежат там, где вы их оставили до видео. Переложите те, о которых теперь думаете иначе.';
+      document.querySelector('[data-phase-hint]').textContent = ph === 'before' ? T.hintBefore : T.hintAfter;
     });
   });
   document.querySelector('[data-reset]').addEventListener('click', function () { state = { phase: 'before', before: {}, after: {} }; held = null; save(); render(); document.querySelector('[data-compare-panel]').hidden = true; });
