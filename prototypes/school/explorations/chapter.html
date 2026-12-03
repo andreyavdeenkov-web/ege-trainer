@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Глава 1 учебника «Гражданское право» — концепция</title>
+<script>document.documentElement.className = 'js';try{var t=localStorage.getItem('sch-proto:hybrid:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hybrid/hybrid.css">
+<link rel="stylesheet" href="../hybrid/details.css">
+<link rel="stylesheet" href="explorations.css">
+<style>
+.spaces { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.spaces > div { padding: 22px 24px 26px 0; }
+.spaces > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+.spaces b { display: block; font: 600 44px/1 var(--display); color: var(--violet-ink); }
+.spaces h3 { font: 600 26px/1.1 var(--display); margin: 8px 0 8px; }
+.spaces p { font: 400 16px/1.6 var(--text); color: var(--ink-2); }
+.spaces small { display: block; margin-top: 10px; font: 600 12.5px/1.5 var(--ui); color: var(--ink-3); }
+.vs-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.vs-table th, .vs-table td { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-top: 1px solid var(--rule); }
+.vs-table thead th { font: 600 22px var(--display); border-top: 2px solid var(--ink); }
+.vs-table tbody th { font: 700 12px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); width: 16%; }
+.acts { list-style: none; margin: 0; padding: 0; }
+.act { display: grid; grid-template-columns: 120px minmax(0, 1fr) 260px; gap: 0 28px; padding: 28px 0; border-top: 1px solid var(--ink); }
+.act__n { font: 500 72px/.8 var(--display); color: var(--disc); }
+.act h3 { font: 600 32px/1.05 var(--display); }
+.act h3 small { display: block; font: 700 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+.act p { margin-top: 10px; font: 400 17px/1.65 var(--text); max-width: 38em; }
+.act p b { font-weight: 600; }
+.act__side { border-left: 1px solid var(--rule); padding-left: 18px; font: 500 13.5px/1.55 var(--ui); color: var(--ink-2); display: grid; gap: 10px; align-content: start; }
+.act__side .status { display: inline-block; font: 700 11px var(--ui); letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; }
+.st-ready { background: var(--violet-wash); color: var(--violet-ink); }
+.st-sketch { background: var(--paper-2); color: var(--ink-2); }
+.st-review { border: 1px dashed #c58b00; color: #9a5b00; }
+.sim { background: var(--sheet); border-radius: 8px; box-shadow: var(--lift); padding: 28px 30px; position: relative; }
+.sim__axes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sim__axes p { font: 700 12px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg span { font: 600 13.5px var(--ui); border: 1px solid var(--rule); border-radius: 999px; padding: 7px 13px; color: var(--ink-2); }
+.seg span.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sim__cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.case-card { border-top: 3px solid var(--ink); padding-top: 14px; }
+.case-card .who { font: 700 12px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--violet-ink); }
+.case-card h4 { font: 600 22px/1.15 var(--display); margin: 6px 0 8px; }
+.case-card blockquote { margin: 0; font: italic 400 15.5px/1.55 var(--text); color: var(--ink-2); }
+.case-card cite { display: block; margin-top: 8px; font: 600 12px var(--ui); font-style: normal; color: var(--ink-3); }
+.route { display: grid; grid-template-columns: 160px repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.route > * { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); font: 500 14.5px/1.5 var(--ui); }
+.route > .h { font: 700 12px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.route > .unit { font: 600 20px/1.1 var(--display); }
+.take { columns: 2; column-gap: 40px; margin: 0; padding-left: 20px; font: 400 17px/1.6 var(--text); }
+.take li { break-inside: avoid; margin-bottom: 10px; }
+@media (max-width: 1000px) {
+  .spaces, .sim__cases { grid-template-columns: 1fr; } .spaces > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .act { grid-template-columns: 70px minmax(0, 1fr); } .act__side { grid-column: 2; border-left: 0; padding-left: 0; margin-top: 14px; } .act__n { font-size: 48px; }
+  .route { grid-template-columns: 1fr; } .route > .h { display: none; } .take { columns: 1; }
+  .vs-table thead { display: none; } .vs-table, .vs-table tbody, .vs-table tr, .vs-table th, .vs-table td { display: block; width: auto; } .vs-table tr { border-top: 2px solid var(--ink); padding: 8px 0; } .vs-table td { border: 0; padding: 4px 0; } .vs-table td::before { content: attr(data-l) ": "; font: 600 13px var(--ui); color: var(--ink-3); }
+  .sim__axes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-discipline="law">
+<div class="proto-bar"><div class="wrap"><span>Исследовательские прототипы · Н1 · Н2 · Н6</span>
+  <a href="index.html">Обзор</a><a href="n1-sort.html">Н1 Сначала попробуй</a><a href="n2-document.html">Н2 Документ под лупой</a>
+  <a href="n6-archive.html">Н6 Архив</a><a href="n6-collage.html">Н6 Коллаж</a><a href="n6-type.html">Н6 Типографика</a><a href="chapter.html" aria-current="page">Глава 1: концепция</a><a href="brief.html">Бриф главы</a></div></div>
+<header class="masthead"><div class="wrap">
+  <nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>
+  <a class="masthead__logo" href="index.html">Школа философии и&nbsp;социальных наук<small>Андрей Авдеенков</small></a>
+  <div class="masthead__tools"><button class="theme-btn" type="button" data-theme-toggle>Тема ◐</button></div>
+</div></header>
+
+<main>
+<section class="x-hero"><div class="wrap">
+  <div class="x-hero__text">
+    <p class="kicker"><span class="num">Гл. 1</span>Интерактивный учебник «Гражданское право» · концепция главы</p>
+    <h1>Чьё это <em>право?</em></h1>
+    <p class="x-hero__lead">Самостоятельная глава учебника, а не страница видеолекции 1.1. Та же тема и те же понятия — но своя драматургия: ученик не слушает рассказ о слове «гражданский», а расследует его сам — по своему дню, по подлинным документам и по симуляции эпох.</p>
+    <p class="x-note" style="margin-top:14px"><span class="x-proposed">на согласование</span> Название, драматургия, вопросы и логика симуляции — предложения. Содержательная опора — сценарий и слайды 2–7 лекции 1.1.</p>
+  </div>
+  <div class="x-hero__aside"><span data-ildx='{"kind":"stamp","id":"challenge","ring":"· ДОСЬЕ ОДНОГО СЛОВА · ГЛАВА 1 · ","center":"?","centerY":78,"tilt":-8}'></span></div>
+</div></section>
+
+<section class="block" aria-labelledby="sp-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">3</span>Пространства</p><h2 class="block__title" id="sp-t">Одна программа — три способа учиться</h2></header>
+  <div class="spaces">
+    <div><b>▶</b><h3>Видеокурс</h3><p>Живое объяснение: теория по порядку, аргументация, исторический контекст, разбор сложных вопросов голосом автора.</p><small>Лекция 1.1 · страница видео с оглавлением по тайм-кодам</small></div>
+    <div><b>§</b><h3>Интерактивный учебник</h3><p>Самостоятельное произведение: авторский текст, первоисточники, исследования, симуляции. Читается без видео; ссылается на его фрагменты.</p><small>Глава 1 «Чьё это право?» · своя драматургия и находка</small></div>
+    <div><b>✓</b><h3>Практикум</h3><p>Закрепление, систематизация, применение и оценивание: задания с баллами, повторение ошибок, итоговые работы.</p><small>Практикум 1 · на основе существующего тренажёра</small></div>
+  </div>
+</div></section>
+
+<section class="block block--v-band" aria-labelledby="vs-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">≠</span>Не пересказ</p><h2 class="block__title" id="vs-t">Чем глава отличается от видеолекции</h2></header>
+  <table class="vs-table">
+    <thead><tr><th scope="col"></th><th scope="col">Видеолекция 1.1</th><th scope="col">Глава 1 учебника</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Начало</th><td data-l="Видео">Распространённая догадка «право граждан» и проверка по ГК</td><td data-l="Глава">Ваш собственный день: какие из обычных дел — гражданское право?</td></tr>
+      <tr><th scope="row">Двигатель</th><td data-l="Видео">Последовательный рассказ автора: Рим → XII таблиц → ius gentium → Юстиниан → ГК РФ</td><td data-l="Глава">Расследование: несоответствие названия и содержания — улики-документы — проверка гипотезы симуляцией</td></tr>
+      <tr><th scope="row">Источники</th><td data-l="Видео">Слайды с цитатами и изображениями</td><td data-l="Глава">Подлинники под лупой, Гай в оригинале и переводе, текст нормы</td></tr>
+      <tr><th scope="row">Кульминация</th><td data-l="Видео">Вывод: «название — историческое»</td><td data-l="Глава">Ученик сам «сдвигает эпоху» и видит: круг тех, на кого распространяется право, меняется — слово остаётся</td></tr>
+      <tr><th scope="row">Понятия</th><td data-l="Видео">ius civile, ius gentium, перегрины, Corpus iuris civilis, квалификация</td><td data-l="Глава">Те же понятия — в общем глоссарии программы; повторяются, но объяснения написаны заново</td></tr>
+      <tr><th scope="row">Финал</th><td data-l="Видео">Две обязанности Алексея — переход к частному и публичному праву</td><td data-l="Глава">Мост к главе 2: та же история с машиной — вопрос, а не ответ</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="block" aria-labelledby="acts-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">6</span>Драматургия</p><h2 class="block__title" id="acts-t">Глава в шести сценах</h2></header>
+  <ol class="acts">
+    <li class="act"><span class="act__n">0</span><div><h3><small>Пролог</small>Ваш день в договорах</h3><p>Ученик раскладывает двенадцать обычных дел — покупку, аренду, перевод денег, налог, работу по найму — на «гражданское право», «другое» и «пока не знаю». <b>Он начинает со своей интуиции, а не с чужой ошибки.</b> Раскладка останется с ним до конца главы.</p></div>
+      <div class="act__side"><span class="status st-ready">прототип готов</span><a href="n1-sort.html">Н1 «Сначала попробуй»</a><span>Ситуации — слайд 7</span></div></li>
+    <li class="act"><span class="act__n">I</span><div><h3><small>Завязка</small>Подозрение</h3><p>Два оглавления рядом: части Гражданского кодекса и глава 2 Конституции. Ученик сам ищет «права и свободы граждан» — и не находит их в ГК. <b>Несоответствие названия и содержания становится вопросом главы.</b></p></div>
+      <div class="act__side"><span class="status st-sketch">эскиз</span><span>Компонент «сравнение» + поиск по оглавлению</span><span>Основа — слайд 2</span></div></li>
+    <li class="act"><span class="act__n">II</span><div><h3><small>Расследование</small>Досье одного слова</h3><p>Улики раскладываются на столе следователя: титульный лист «Законов гражданских» 1832 года, первая страница Code civil 1804 года, фрагмент Гая в оригинале. Каждую можно рассмотреть под лупой; каждая открывает следующую. <b>Ученик идёт по следу слова назад во времени.</b></p></div>
+      <div class="act__side"><span class="status st-ready">прототип готов</span><a href="n2-document.html">Н2 «Документ под лупой»</a><span>Гай — сверен по двум изданиям</span></div></li>
+    <li class="act"><span class="act__n">III</span><div><h3><small>Кульминация · находка главы</small>Кто здесь гражданин?</h3><p>Симуляция «эпоха × участник сделки»: ученик выбирает время (Рим до 212 года, после эдикта Каракаллы, Россия сегодня) и участника (римский гражданин, перегрин, иностранец) — и видит, по каким правилам этот человек участвует в обороте. <b>Сдвигая эпохи, ученик своими руками обнаруживает: круг людей меняется, слово «гражданское» остаётся.</b></p></div>
+      <div class="act__side"><span class="status st-review">логика — на согласование</span><span>Новый механизм; ответы — только по слайдам 3, 5, 6</span><span>Эскиз ниже</span></div></li>
+    <li class="act"><span class="act__n">IV</span><div><h3><small>Развязка</small>Слово сегодня</h3><p>Текст п. 1 ст. 2 ГК РФ как нормативный источник и глава 3 «Граждане (физические лица)»: ученик находит в норме ответ на вопрос пролога и возвращается к своей раскладке — что теперь он положил бы иначе?</p></div>
+      <div class="act__side"><span class="status st-sketch">эскиз</span><span>Компонент «норма» — текст по официальной публикации</span><span>Возврат к Н1</span></div></li>
+    <li class="act"><span class="act__n">V</span><div><h3><small>Эпилог</small>Одна машина — две обязанности</h3><p>Короткая история: покупка автомобиля и налог за него. Глава заканчивается не выводом, а вопросом: <b>почему юрист назовёт эти обязанности разными?</b> — и ведёт к главе 2, видео 1.1 (фрагмент) и практикуму.</p></div>
+      <div class="act__side"><span class="status st-sketch">эскиз</span><span>Мост: глава 2 · видео · практикум</span><span>Основа — слайд 10</span></div></li>
+  </ol>
+</div></section>
+
+<section class="block block--v-band" aria-labelledby="sim-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">III</span>Находка главы</p><h2 class="block__title" id="sim-t">Эскиз симуляции «Кто здесь гражданин?»</h2></header>
+  <p class="block__lead">Статичный эскиз для обсуждения логики: в рабочей версии ученик переключает эпоху и участника сам. Каждый ответ симуляции — цитата или пересказ материалов лекции со ссылкой; новых правовых утверждений нет.</p>
+  <div class="sim">
+    <span style="position:absolute;right:24px;top:-34px" data-ildx='{"kind":"sticker","id":"thought","tone":"yellow","tilt":3,"text":"Сдвиньте эпоху"}'></span>
+    <div class="sim__axes">
+      <div><p>Эпоха</p><div class="seg"><span class="on">Рим, до 212 г.</span><span>Рим, после 212 г.</span><span>Россия, сегодня</span></div></div>
+      <div><p>Участник сделки</p><div class="seg"><span class="on">римский гражданин</span><span>перегрин (иностранец)</span><span>иностранный гражданин</span></div></div>
+    </div>
+    <div class="sim__cases">
+      <article class="case-card"><p class="who">Рим · гражданин</p><h4>Ius civile</h4><blockquote>Собственное право римской гражданской общины, рассчитанное прежде всего на её полноправных членов — граждан.</blockquote><cite>слайд 3</cite></article>
+      <article class="case-card"><p class="who">Рим · перегрин</p><h4>Ius gentium</h4><blockquote>В практике претора по делам перегринов и юристов складывается «право народов» — правила, доступные и гражданам, и иностранцам. Перегрин не был бесправен в обороте — он действовал по другим правилам.</blockquote><cite>сценарий, слайд 5</cite></article>
+      <article class="case-card"><p class="who">Россия сегодня · иностранец</p><h4>Гражданский кодекс РФ</h4><blockquote>Правила гражданского законодательства применяются к отношениям с участием иностранных граждан, лиц без гражданства и иностранных юридических лиц, если иное не предусмотрено федеральным законом.</blockquote><cite>п. 1 ст. 2 ГК РФ — по сценарию, слайд 6</cite></article>
+    </div>
+    <p class="x-note" style="margin-top:20px">Вопросы к автору: какие сочетания показывать (латины, жители империи после 212 года); где граница упрощения; нужна ли эпоха «Франция, 1804». Механизм «эпоха × участник» потом переиспользуется в других главах: например, «кто считался субъектом права» в философии права.</p>
+  </div>
+</div></section>
+
+<section class="block" aria-labelledby="route-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">↔</span>Маршруты</p><h2 class="block__title" id="route-t">Ученик выбирает путь сам</h2></header>
+  <div class="route" role="table" aria-label="Тема 1 в трёх пространствах">
+    <span class="h" role="columnheader">Тема программы</span><span class="h" role="columnheader">Видеокурс</span><span class="h" role="columnheader">Учебник</span><span class="h" role="columnheader">Практикум</span>
+    <span class="unit" role="rowheader">Тема 1. Название и место гражданского права</span>
+    <span role="cell">Лекция 1.1 (и следующие части лекции 1) · оглавление по тайм-кодам · «читать главу 1»</span>
+    <span role="cell">Глава 1 «Чьё это право?» · отсылки «▶ смотреть фрагмент» в полях · «перейти к практикуму»</span>
+    <span role="cell">Практикум 1 · задания по понятиям и квалификации · ссылки на главу и фрагменты видео в разборах</span>
+  </div>
+  <ul class="take" style="margin-top:22px">
+    <li>Только видео → практикум: учебник не обязателен.</li>
+    <li>Только учебник → практикум: видео не обязательно, глава самодостаточна.</li>
+    <li>Глава с отсылками к фрагментам видео: тайм-коды открывают плеер с нужного места.</li>
+    <li>Из разбора ошибки в практикуме — назад к нужной сцене главы или фрагменту видео.</li>
+  </ul>
+</div></section>
+
+<section class="block block--v-quiet" aria-labelledby="exp-t"><div class="wrap">
+  <header class="block__head"><p class="block__kicker"><span class="block__n">★</span>Опыт ученика</p><h2 class="block__title" id="exp-t">Что ученик унесёт из главы</h2></header>
+  <ul class="take">
+    <li>Собственную раскладку «до и после» — видимое изменение своего понимания.</li>
+    <li>Опыт расследования: вопрос возник из несоответствия, которое он заметил сам.</li>
+    <li>Встречу с подлинными документами 1804 и 1832 годов и с латинским текстом Гая.</li>
+    <li>Запоминающуюся картину: «сдвинул эпоху — люди другие, слово то же».</li>
+    <li>Точную норму сегодняшнего дня и вопрос, который ведёт дальше.</li>
+  </ul>
+</div></section>
+</main>
+
+<script src="../hybrid/blocks/details.js"></script>
+<script src="x-common.js"></script>
+</body>
+</html>

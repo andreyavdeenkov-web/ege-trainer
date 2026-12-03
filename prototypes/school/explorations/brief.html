@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Бриф главы учебника — инструмент автора</title>
+<script>document.documentElement.className = 'js';try{var t=localStorage.getItem('sch-proto:hybrid:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hybrid/hybrid.css">
+<link rel="stylesheet" href="../hybrid/details.css">
+<link rel="stylesheet" href="explorations.css">
+</head>
+<body data-discipline="law">
+<div class="proto-bar"><div class="wrap"><span>Исследовательские прототипы · Н1 · Н2 · Н6</span>
+  <a href="index.html">Обзор</a><a href="n1-sort.html">Н1 Сначала попробуй</a><a href="n2-document.html">Н2 Документ под лупой</a>
+  <a href="n6-archive.html">Н6 Архив</a><a href="n6-collage.html">Н6 Коллаж</a><a href="n6-type.html">Н6 Типографика</a><a href="chapter.html">Глава 1: концепция</a><a href="brief.html" aria-current="page">Бриф главы</a></div></div>
+<header class="masthead"><div class="wrap">
+  <nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>
+  <a class="masthead__logo" href="index.html">Школа философии и&nbsp;социальных наук<small>Андрей Авдеенков</small></a>
+  <div class="masthead__tools"><button class="theme-btn" type="button" data-theme-toggle>Тема ◐</button></div>
+</div></header>
+
+<main>
+<section class="x-hero"><div class="wrap">
+  <div class="x-hero__text">
+    <p class="kicker"><span class="num">✎</span>Инструмент автора</p>
+    <h1>Бриф главы <em>учебника</em></h1>
+    <p class="x-hero__lead">Рабочий лист для замысла новой главы интерактивного учебника. Ни один раздел не обязателен: заполняйте то, что помогает думать, пропускайте остальное, возвращайтесь позже. Бриф сохраняется в браузере и выгружается в Markdown или JSON — для обсуждения, дизайнера и будущей CMS.</p>
+  </div>
+  <div class="x-hero__aside"><span data-ildx='{"kind":"sticker","id":"notes","tone":"ink","tilt":-3,"text":"Черновик замысла"}'></span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="brief">
+    <form class="brief__form" data-brief autocomplete="off">
+      <section class="bsec"><header><span class="bsec__n">1</span><h2>Главный вопрос</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Вопрос, ради которого ученик откроет главу. Драматургия строится вокруг него, а не вокруг порядка изложения в видео.</p></header>
+        <label class="bfield"><span>Вопрос главы</span><input type="text" name="question"></label>
+        <label class="bfield"><span>Рабочее название главы</span><input type="text" name="title"></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">2</span><h2>Открытие ученика</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Что ученик должен понять сам — до того, как ему скажут. Одна-две фразы.</p></header>
+        <label class="bfield"><span>Что ученик откроет</span><textarea name="discovery" rows="3"></textarea></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">3</span><h2>Находка главы</h2><span class="bsec__opt">хотя бы одна в каждой главе</span><p class="bsec__why">Запоминающееся интеллектуальное действие, вытекающее из содержания. Механизм может быть знакомым — ситуация должна быть новой.</p></header>
+        <div class="chips" role="group" aria-label="Форма находки">
+          ${chips}
+        </div>
+        <label class="bfield"><span>Как это устроено: что делает ученик, что он видит в ответ</span><textarea name="finding" rows="4"></textarea></label>
+        <label class="bfield"><span>Механизм (новый или из библиотеки) и что нужно проверить по существу</span><input type="text" name="mechanism"></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">4</span><h2>Драматургия</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Части главы в том порядке, в каком ученик их проживает: завязка, поворот, кульминация, развязка. Не обязательно совпадает с порядком видео.</p></header>
+        <label class="bfield"><span>Части главы — по одной на строку</span><textarea name="acts" rows="5"></textarea></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">5</span><h2>Связь с видео и практикумом</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Глава читается без видео. Здесь — где уместны отсылки к фрагментам видеолекции и куда ведёт практикум.</p></header>
+        <div class="chips" role="group" aria-label="Отношение к видео">
+          ${videoChips}
+        </div>
+        <label class="bfield"><span>Фрагменты видео (тайм-код — о чём)</span><textarea name="video" rows="3"></textarea></label>
+        <label class="bfield"><span>Практикум после главы</span><input type="text" name="practice"></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">6</span><h2>Источники и права</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Подлинные документы, тексты, данные. Для изображений — откуда и на каких условиях.</p></header>
+        <label class="bfield"><span>Источники главы</span><textarea name="sources" rows="4"></textarea></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">7</span><h2>Арт-дирекция</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Материал и образ главы в пределах идентичности школы и языка дисциплины.</p></header>
+        <div class="chips" role="group" aria-label="Материал главы">
+          ${artChips}
+        </div>
+        <label class="bfield"><span>Образ главы, обложка, что видит ученик первым</span><textarea name="art" rows="3"></textarea></label></section>
+
+      <section class="bsec"><header><span class="bsec__n">8</span><h2>Компоненты</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Только то, что нужно замыслу. Ни один компонент не обязателен.</p></header>
+        <div class="chips" role="group" aria-label="Компоненты">
+          ${compChips}
+        </div></section>
+
+      <section class="bsec"><header><span class="bsec__n">9</span><h2>Точность и согласование</h2><span class="bsec__opt">по желанию</span><p class="bsec__why">Что требует проверки по существу (юридическая, историческая, научная), кто проверяет, какие формулировки новые.</p></header>
+        <label class="bfield"><span>Что проверить и кому</span><textarea name="review" rows="3"></textarea></label></section>
+    </form>
+
+    <aside class="brief__aside">
+      <article class="label-card"><p class="label">Четыре уровня</p>
+        <ul class="levels"><li><b>1</b>Идентичность школы — общая для всех глав.</li><li><b>2</b>Язык дисциплины — право, философия, экономика…</li><li><b>3</b>Арт-дирекция главы — этот бриф.</li><li><b>4</b>Библиотека компонентов — по замыслу.</li></ul></article>
+      <article class="label-card"><p class="label">Бриф</p><p data-brief-status>Сохраняется в этом браузере.</p>
+        <div class="actions" style="flex-direction:column"><button class="btn btn--ink" type="button" data-example>Показать пример: глава 1</button><button class="btn" type="button" data-export="md">Скачать Markdown</button><button class="btn" type="button" data-export="json">Скачать JSON</button><button class="btn btn--quiet" type="button" data-clear>Очистить</button></div></article>
+      <span data-ildx='{"kind":"note","text":"пропускать — можно","tone":"violet","arrow":"back","tilt":-3}'></span>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<script src="../hybrid/blocks/details.js"></script>
+<script src="x-common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.querySelector('[data-brief]');
+  var chipSets = {
+    kind: ['исследование', 'эксперимент', 'симуляция', 'расследование', 'работа с документом', 'мысленный эксперимент', 'игра', 'другое'],
+    videoRel: ['читается без видео', 'отсылки к фрагментам', 'видео — после главы', 'видео — до главы'],
+    material: ['архив', 'коллаж', 'типографика', 'лаборатория', 'карта', 'сцена спора', 'данные'],
+    comps: ['раскладка (sort)', 'документ под лупой', 'первоисточник', 'хронология', 'карта понятий', 'сравнение', 'модель', 'ловушка', 'мысленный эксперимент', 'лаборатория', 'самопроверка', 'тезисы']
+  };
+  function chips(name, list) { return list.map(function (v) { return '<label><input type="checkbox" name="' + name + '" value="' + v + '"><span>' + v + '</span></label>'; }).join(''); }
+  form.innerHTML = form.innerHTML.replace('${chips}', chips('kind', chipSets.kind)).replace('${videoChips}', chips('videoRel', chipSets.videoRel))
+    .replace('${artChips}', chips('material', chipSets.material)).replace('${compChips}', chips('comps', chipSets.comps));
+
+  var KEY = 'sch-proto:brief:draft';
+  var LABELS = { question: 'Главный вопрос', title: 'Рабочее название', discovery: 'Открытие ученика', kind: 'Форма находки', finding: 'Находка главы', mechanism: 'Механизм и проверка',
+    acts: 'Драматургия', videoRel: 'Отношение к видео', video: 'Фрагменты видео', practice: 'Практикум', sources: 'Источники и права', material: 'Материал главы', art: 'Арт-дирекция', comps: 'Компоненты', review: 'Точность и согласование' };
+
+  function read() {
+    var d = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox') { d[el.name] = d[el.name] || []; if (el.checked) d[el.name].push(el.value); }
+      else d[el.name] = el.value;
+    });
+    return d;
+  }
+  function write(d) {
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox') el.checked = (d[el.name] || []).indexOf(el.value) !== -1;
+      else el.value = d[el.name] || '';
+    });
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(read())); document.querySelector('[data-brief-status]').textContent = 'Черновик сохранён в этом браузере.'; } catch (e) {} }
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) write(saved); } catch (e) {}
+  form.addEventListener('input', save); form.addEventListener('change', save);
+
+  /* Пример — концепция главы 1 «Гражданское право» (предложение на согласование) */
+  var EXAMPLE = {
+    question: 'Почему право о покупках, наследстве и авторстве называется «гражданским», хотя относится не только к гражданам?',
+    title: 'Чьё это право? (рабочее название)',
+    discovery: 'Название отрасли — историческое: слово пережило своё первоначальное содержание. Круг тех, к кому применяется «гражданское» право, менялся, а имя осталось.',
+    kind: ['расследование', 'работа с документом', 'симуляция'],
+    finding: 'Расследование слова по подлинным документам (Свод 1832, Code civil 1804, Гай) и симуляция «Кто здесь гражданин?»: ученик выбирает эпоху и участника сделки и видит, по каким правилам и кому доступен оборот — от римской общины до ГК РФ.',
+    mechanism: 'Документ под лупой (из библиотеки) + новый механизм «эпоха × участник». Логику симуляции — согласовать с автором по слайдам 3, 5, 6.',
+    acts: 'Пролог. Ваш день в договорах — раскладка ситуаций\nI. Подозрение — оглавление ГК против главы 2 Конституции\nII. Досье слова — документы под лупой, Гай в оригинале\nIII. Кто здесь гражданин? — симуляция эпох\nIV. Слово сегодня — п. 1 ст. 2 ГК, «граждане (физические лица)»\nЭпилог. Одна машина — две обязанности: мост к следующей главе',
+    videoRel: ['читается без видео', 'отсылки к фрагментам'],
+    video: 'тайм-коды — от автора после разметки видео 1.1: ius civile и Гай; ius gentium и 212 год; от Юстиниана до ГК РФ',
+    practice: 'Практикум 1.1: квалификация ситуаций, понятия ius civile / ius gentium (после согласования заданий)',
+    sources: 'Свод законов, т. X, 1832 — общественное достояние (Wikimedia Commons)\nCode civil, 1804 — Gallica, общественное достояние\nГай, Институции 1.1 — латинский текст по двум изданиям\nМозаика Юстиниана — фото Petar Milošević, CC BY-SA 4.0',
+    material: ['архив', 'карта'],
+    art: 'Обложка — архивно-редакционная (Н6 «Архив»): подлинники как вклеенные листы, печать IUS CIVILE. Внутри — «досье» с карточками-уликами и картой пути слова.',
+    comps: ['раскладка (sort)', 'документ под лупой', 'первоисточник', 'хронология', 'самопроверка', 'тезисы'],
+    review: 'Историко-правовая логика симуляции «Кто здесь гражданин?» и формулировки сравнения — автор. Права на изображения — подтверждены, кроме реконструкций из презентации.'
+  };
+  document.querySelector('[data-example]').addEventListener('click', function () { write(EXAMPLE); save(); form.querySelector('[name="question"]').focus(); });
+  document.querySelector('[data-clear]').addEventListener('click', function () { write({}); save(); });
+
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  document.querySelectorAll('[data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = read();
+      if (b.getAttribute('data-export') === 'json') { download('brief.json', JSON.stringify(d, null, 2), 'application/json'); return; }
+      var md = '# Бриф главы' + (d.title ? ': ' + d.title : '') + '\n\n' + Object.keys(LABELS).filter(function (k) { return k !== 'title' && d[k] && d[k].length; }).map(function (k) {
+        var v = Array.isArray(d[k]) ? d[k].join(', ') : d[k];
+        return '## ' + LABELS[k] + '\n\n' + v + '\n';
+      }).join('\n');
+      download('brief.md', md, 'text/markdown');
+    });
+  });
+})();
+</script>
+</body>
+</html>
