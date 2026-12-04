@@ -399,7 +399,7 @@
         '<span class="pager__title">' + inline(l.title) + '</span></a>';
     }
     return '<nav class="pager" aria-label="Лекции курса">' + link(n.prev, 'prev') +
-      '<a class="pager__course" href="' + rel(ctx.path, coursePath) + '">Все материалы курса «' + esc(ctx.course.title) + '»</a>' +
+      '<a class="pager__course" href="' + rel(ctx.path, coursePath) + '">Все лекции курса «' + esc(ctx.course.title) + '»</a>' +
       link(n.next, 'next') + '</nav>';
   };
 
