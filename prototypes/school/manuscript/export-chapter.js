@@ -78,7 +78,7 @@ const KIND = {
 h(0, chapter.title);
 p(chapter.subtitle, 'subtitle');
 p('Гражданское право · Учебник · Глава ' + chapter.number + ' · Автор — ' + chapter.byline, 'meta');
-p('Рукопись для научной и литературной редакции. Текст выгружен из цифровой главы дословно (редакция, реализованная в рабочем прототипе ' + 'prototypes/school/book/chapter-1.html). Статус главы — рабочий прототип, не утверждённый эталон.', 'meta');
+p('Редакция MVP — версия к первой публикации. Текст выгружен из цифровой главы дословно (prototypes/school/book/content/chapter-1.json; страница — school/social/civil-law/book/1/). Статус — ожидает утверждения автора; в main не опубликовано.', 'meta');
 h(2, 'Как читать рукопись');
 list([
   'Основной текст — так, как его читает ученик.',
@@ -124,6 +124,7 @@ chapter.blocks.forEach((b) => {
     b.segments.forEach((s) => {
       if (s.heading) h(3, s.heading);
       body(s.body);
+      if (s.table) N.push({ t: 'table', caption: s.table.caption, columns: s.table.columns, rows: s.table.rows });
       (s.margin || []).forEach((m) => {
         const k = MARGIN[m.kind];
         const label = m.title && m.title !== k ? k + ' — ' + m.title : (m.title || k);
@@ -346,6 +347,15 @@ function mdOut() {
   N.forEach((n) => {
     if (n.t === 'h') { if (inBox) { push('**' + n.text + '**'); push(''); } else { out.push('#'.repeat(n.level === 0 ? 1 : n.level + 1) + ' ' + n.text, ''); } return; }
     if (n.t === 'rule') { out.push('---', ''); return; }
+    if (n.t === 'table') {
+      const cell = (c) => String(c).replace(/\|/g, '\\|');
+      if (n.caption) { push('**Таблица. ' + n.caption + '**'); push(''); }
+      push('| ' + n.columns.map(cell).join(' | ') + ' |');
+      push('|' + n.columns.map(() => '---').join('|') + '|');
+      n.rows.forEach((r) => push('| ' + r.map(cell).join(' | ') + ' |'));
+      push('');
+      return;
+    }
     if (n.t === 'box') {
       if (n.on) { inBox = true; push('**▣ Интерактивный элемент · ' + n.label + '**' + (n.title ? ' — «' + n.title + '»' : '')); push(''); }
       else { inBox = false; out.push(''); }
@@ -399,6 +409,18 @@ N.forEach((n) => {
     if (box) { children.push(new D.Paragraph(Object.assign({ children: runs(n.text, { bold: true }), spacing: { before: 160, after: 80 }, keepNext: true }, inBox))); return; }
     const level = [D.HeadingLevel.TITLE, D.HeadingLevel.HEADING_1, D.HeadingLevel.HEADING_2, D.HeadingLevel.HEADING_3, D.HeadingLevel.HEADING_4][n.level];
     children.push(new D.Paragraph({ heading: level, children: runs(n.text), pageBreakBefore: n.level === 1 && children.length > 0 }));
+    return;
+  }
+  if (n.t === 'table') {
+    const W = 9354, k = n.columns.length;
+    const widths = k === 2 ? [2800, W - 2800] : k === 3 ? [2400, 4954, 2000] : [1800].concat(Array(k - 1).fill(Math.floor((W - 1800) / (k - 1))));
+    widths[k - 1] += W - widths.reduce((a, b) => a + b, 0);
+    if (n.caption) children.push(new D.Paragraph({ keepNext: true, spacing: { before: 120, after: 80 }, children: [new D.TextRun({ text: 'Таблица. ' + n.caption, bold: true, size: 20, font: 'Arial', color: '4B4762' })] }));
+    const mk = (text, head, i) => new D.TableCell({ width: { size: widths[i], type: D.WidthType.DXA }, shading: head ? { type: D.ShadingType.CLEAR, color: 'auto', fill: 'EFE9DC' } : undefined,
+      margins: { top: 60, bottom: 60, left: 100, right: 100 }, children: [new D.Paragraph({ children: runs(text, Object.assign({ size: 21 }, head || i === 0 ? { bold: true } : {})) })] });
+    children.push(new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: widths,
+      rows: [new D.TableRow({ tableHeader: true, children: n.columns.map((c, i) => mk(c, true, i)) })].concat(n.rows.map((r) => new D.TableRow({ children: r.map((c, i) => mk(c, false, i)) }))) }));
+    children.push(new D.Paragraph({ spacing: { after: 120 } }));
     return;
   }
   if (n.t === 'rule') { children.push(new D.Paragraph({ border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: 'BBBBBB', space: 4 } }, spacing: { after: 200 } })); return; }

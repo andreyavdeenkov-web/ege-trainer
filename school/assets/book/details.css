@@ -1,0 +1,175 @@
+/* Копия prototypes/school/hybrid/details.css — собирается prototypes/school/book/build.js; не редактируйте здесь. */
+/*
+ * Creative Editorial Details — слой декоративной графики Intellectual Lab Design System.
+ * Подключается поверх hybrid.css; без него страница остаётся прежней.
+ *
+ * Правила дозировки (чтобы не превратить страницу в скрапбук):
+ *  - не больше одного «акцента» (стикер, штамп или пометка) на блок;
+ *  - наклон от −10° до +10°, у стикеров не больше ±4°;
+ *  - рукописные пометки — максимум два-три слова, только на полях;
+ *  - цвет: чернила (ink), фирменный фиолетовый, жёлтый маркер, красный карандаш редактора;
+ *  - всё декоративное — aria-hidden; смысл никогда не передаётся только украшением.
+ */
+:root {
+  --pencil: #b8392e;
+  --stamp-violet: #5a40d6;
+  --stamp-red: #b4232a;
+  --marker: #ffd84d;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+:root[data-theme="dark"] { --pencil: #ff8a7a; --stamp-violet: #b3a6ff; --stamp-red: #ff7b7b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pencil: #ff8a7a; --stamp-violet: #b3a6ff; --stamp-red: #ff7b7b; } }
+
+.ildx { display: inline-block; vertical-align: middle; overflow: visible; }
+.ildx-pen { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#ildx-pen); }
+
+/* Пиктограммы */
+.ildx-glyph { width: 1em; height: 1em; }
+.ildx-kicker { width: 26px; height: 26px; color: var(--disc); margin: -4px 2px 0 -2px; }
+
+/* Стикеры */
+.ildx-sticker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border: 1.6px solid currentColor; border-radius: 999px;
+  font: 700 12px/1.2 var(--ui); letter-spacing: .09em; text-transform: uppercase; transform: rotate(var(--tilt, -3deg));
+  box-shadow: 0 2px 0 rgba(28, 25, 48, .12), 0 10px 18px -12px rgba(28, 25, 48, .45); transition: transform .25s ease; white-space: nowrap; }
+.ildx-sticker .ildx-glyph { width: 24px; height: 24px; flex: none; }
+.ildx-sticker b { font-weight: 800; }
+.ildx-sticker:hover { transform: rotate(0deg) translateY(-1px); }
+.ildx-sticker--ink { color: var(--ink); background: var(--sheet); }
+.ildx-sticker--yellow { color: #1c1930; background: var(--marker); border-color: #1c1930; }
+.ildx-sticker--violet { color: #fff; background: var(--violet); border-color: var(--violet); }
+.ildx-sticker--paper { color: var(--violet-ink); background: var(--violet-wash); border-color: currentColor; border-style: dashed; }
+
+/* Круглый штамп */
+.ildx-stamp { display: inline-block; width: 112px; color: var(--stamp-violet); transform: rotate(var(--tilt, -9deg)); opacity: .86; }
+.ildx-stamp--red { color: var(--stamp-red); }
+.ildx-stamp--ink { color: var(--ink); }
+.ildx-stamp__svg { width: 100%; height: auto; display: block; }
+.ildx-stamp__ring { font: 800 9.6px var(--ui); letter-spacing: 1.9px; fill: currentColor; }
+.ildx-stamp__c { font: 700 25px var(--display); fill: currentColor; }
+
+/* Прямоугольный штамп */
+.ildx-boxstamp { display: inline-block; width: 168px; transform: rotate(var(--tilt, -6deg)); color: var(--stamp-red); opacity: .88; }
+.ildx-boxstamp--violet { color: var(--stamp-violet); }
+.ildx-boxstamp svg { width: 100%; height: auto; display: block; }
+.ildx-boxstamp__t { font: 800 19px var(--ui); letter-spacing: 2px; fill: currentColor; }
+
+/* Рукописная пометка */
+.ildx-note { display: inline-flex; align-items: flex-start; gap: 2px; transform: rotate(var(--tilt, -4deg)); color: var(--pencil); }
+.ildx-note--violet { color: var(--violet-ink); }
+.ildx-note--ink { color: var(--ink-2); }
+.ildx-note__t { font: 600 24px/1 var(--hand); white-space: nowrap; }
+.ildx-arrow { width: 54px; height: 42px; margin-top: 10px; }
+.ildx-note--right { flex-direction: row-reverse; }
+.ildx-note--right .ildx-arrow { transform: scaleX(-1); }
+
+/* Подчёркивание от руки */
+.ildx-underline { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .32em; color: var(--marker); }
+.ildx-underline path { stroke-dasharray: 420; stroke-dashoffset: 0; }
+.js .part:not(.is-in) .ildx-underline path { stroke-dashoffset: 420; }
+.js .part.is-in .ildx-underline path { animation: ildx-draw 1.1s .15s ease-out both; }
+@keyframes ildx-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+
+/* Маркер — неровный мазок вместо ровной заливки */
+mark.hl, .hl, .mk, .case p:last-child strong {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 9c30-4 70-5 110-4 30 0 60 1 84-1l-2 12c-26 3-60 2-92 2-34 0-66 1-98 2z' fill='%23ffd84d' fill-opacity='.72'/%3E%3C/svg%3E") 0 62% / 100% 68% no-repeat;
+  padding: 0 .12em; margin: 0 -.06em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+:root[data-theme="dark"] mark.hl, :root[data-theme="dark"] .mk, :root[data-theme="dark"] .case p:last-child strong { color: var(--ink); background-blend-mode: normal; }
+
+/* Гравюрная виньетка */
+.ildx-vignette { width: 100%; height: auto; color: var(--ink-2); }
+.ildx-emblem { width: 72px; height: 72px; color: var(--disc); }
+.ildx-emblem--philosophy { color: #2f4bb3; } .ildx-emblem--economics { color: #1f7a5a; } .ildx-emblem--sociology { color: #a04a7a; } .ildx-emblem--politics { color: #b4532a; }
+
+/* ============ Интеграция в лекцию ============ */
+.block__head.has-aside .block__title { grid-column: 4 / span 6; }
+.block__aside { grid-column: 10 / -1; grid-row: 1 / span 2; justify-self: end; align-self: start; margin-top: -6px; }
+.block__aside .ildx-stamp { width: 104px; }
+
+.part.has-vignette .wrap { position: relative; }
+.part__t { position: relative; display: inline-block; }
+.part__vignette { grid-column: 10 / -1; grid-row: 1 / span 3; align-self: end; justify-self: end; width: min(210px, 100%); opacity: .92; }
+.part.has-vignette .part__title { grid-column: 4 / span 6; }
+.part.has-vignette .part__summary { grid-column: 4 / span 6; }
+
+.lab__head { position: relative; }
+.lab__seal { position: absolute; right: 210px; top: 14px; pointer-events: none; }
+.lab__seal .ildx-stamp { width: 98px; }
+
+.video__pause .ildx-sticker { font-size: 11.5px; }
+
+.note.has-deco { position: relative; }
+.note__deco { position: absolute; right: 14px; top: -26px; pointer-events: none; }
+.note__deco .ildx-note__t { font-size: 22px; }
+.note__deco .ildx-arrow { transform: rotate(14deg); }
+
+/* ============ Галерея ============ */
+.gx-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.2fr; gap: 20px 28px; align-items: center; padding: 26px 0; border-top: 1px solid var(--rule); }
+.gx-row:first-of-type { border-top: 2px solid var(--ink); }
+.gx-name { display: flex; gap: 14px; align-items: center; }
+.gx-name .ildx-glyph { width: 56px; height: 56px; color: var(--disc); flex: none; }
+.gx-name b { font: 600 24px/1.1 var(--display); display: block; }
+.gx-name small { font: 500 13px/1.4 var(--ui); color: var(--ink-3); }
+.gx-stickers { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.gx-stamp { display: flex; justify-content: center; }
+.gx-hand { display: flex; justify-content: flex-start; padding-left: 8px; }
+.gx-glyphs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.gx-glyphs figure { padding: 22px 12px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); text-align: center; }
+.gx-glyphs figure:nth-child(5n) { border-right: 0; }
+.gx-glyphs .ildx-glyph { width: 64px; height: 64px; color: var(--ink); }
+.gx-glyphs .sizes { display: flex; gap: 10px; justify-content: center; align-items: end; margin-top: 10px; color: var(--disc); }
+.gx-glyphs .sizes .ildx-glyph { color: var(--disc); width: 1em; height: 1em; }
+.gx-glyphs figcaption { margin-top: 10px; font: 600 13px var(--ui); color: var(--ink-2); }
+.gx-vignettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.gx-vignettes figure { margin: 0; }
+.gx-vignettes .frame { padding: 18px; background: var(--sheet); border-radius: 6px; box-shadow: var(--shadow); }
+.gx-emblems { display: flex; flex-wrap: wrap; gap: 36px; align-items: center; }
+.gx-emblems figure { text-align: center; margin: 0; }
+.gx-emblems .ildx-emblem { width: 110px; height: 110px; }
+.gx-hands { display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: center; }
+.gx-hands .ildx-arrow { width: 90px; height: 70px; color: var(--pencil); }
+.gx-compos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.gx-compo { padding: 28px; background: var(--sheet); border-radius: 6px; box-shadow: var(--shadow); min-height: 220px; position: relative; overflow: hidden; }
+.compo-para { font: 600 150px/.8 var(--display); color: var(--violet); float: left; margin: 6px 16px 0 -6px; }
+.compo-inscription { text-align: center; padding: 30px 0; border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); font: 500 30px/1.2 var(--display); letter-spacing: .38em; text-transform: uppercase; }
+.compo-inscription small { display: block; font: italic 400 15px var(--text); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: 8px; }
+.compo-nb { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.compo-nb .ildx-glyph { width: 84px; height: 84px; color: var(--stamp-red); transform: rotate(-8deg); }
+.gx-rules { columns: 2; column-gap: 48px; margin: 0 0 0 calc(25% + 7px); padding-left: 20px; }
+.gx-rules li { break-inside: avoid; margin-bottom: 10px; font-size: 16.5px; }
+.gx-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.gx-cmp figure { margin: 0; }
+.gx-cmp img { border: 1px solid var(--rule); border-radius: 6px; }
+
+@media (max-width: 1000px) {
+  .block__head.has-aside .block__title { grid-column: 1 / -1; }
+  .block__aside { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin: 12px 0 0; }
+  .block__aside .ildx-stamp { width: 84px; }
+  .part.has-vignette .part__title, .part.has-vignette .part__summary { grid-column: 1 / -1; }
+  .part__vignette { grid-column: 1 / -1; grid-row: auto; justify-self: start; width: 150px; margin-top: 18px; }
+  .lab__seal { right: 18px; top: 86px; }
+  .lab__seal .ildx-stamp { width: 74px; }
+  .gx-row { grid-template-columns: 1fr 1fr; }
+  .gx-glyphs { grid-template-columns: repeat(3, 1fr); }
+  .gx-glyphs figure:nth-child(5n) { border-right: 1px solid var(--rule); }
+  .gx-vignettes, .gx-compos { grid-template-columns: 1fr 1fr; }
+  .gx-rules { columns: 1; margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .ildx-note__t { font-size: 20px; }
+  .note__deco { right: 6px; top: -22px; }
+  .note__deco .ildx-boxstamp { width: 132px; }
+  .lab__seal { display: none; }
+  .gx-row { grid-template-columns: 1fr; }
+  .gx-glyphs { grid-template-columns: repeat(2, 1fr); }
+  .gx-vignettes, .gx-compos, .gx-cmp { grid-template-columns: 1fr; }
+  .compo-para { font-size: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .ildx-sticker:hover { transform: rotate(var(--tilt)); } }
+
+/* Узкий экран: стикеры переносятся, а не выходят за край */
+@media (max-width: 560px) {
+  .ildx-sticker { white-space: normal; max-width: 100%; }
+  .video__pause .ildx-sticker { transform: rotate(-1.5deg); }
+}
+.register__dir .ildx-emblem { width: 64px; height: 64px; display: block; margin-bottom: 12px; }

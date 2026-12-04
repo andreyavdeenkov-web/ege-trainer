@@ -172,6 +172,49 @@ ${body}
 `;
 fs.writeFileSync(path.join(here, 'chapter-1.html'), page);
 
+/* ---------- 2а. Публикационная версия ----------
+ * Та же глава по адресу утверждённой архитектуры: /school/social/civil-law/book/1/.
+ * Без служебной полосы прототипа; навигация сайта; ключи хранения sch:book:… (изолированы);
+ * режим согласования доступен по ?review. Стили и скрипты копируются из единственного
+ * источника (гибрид, книга) в /school/assets/book/ при каждой сборке.
+ */
+const repo = path.join(here, '..', '..', '..');
+const SITE = 'https://learn.avdeenkov.com';
+const PUB_PATH = '/school/social/civil-law/book/' + chapter.number + '/';
+const pubDir = path.join(repo, PUB_PATH);
+const assetsDir = path.join(repo, 'school/assets/book');
+const A = '../../../../assets/book/';
+const PREFIX_FROM = /sch-proto:hybrid:/g, PREFIX_TO = 'sch:book:';
+const desc = ILDS.plain(chapter.lead).replace(/\s+/g, ' ');
+let pub = page
+  .replace('<!-- Собрано prototypes/school/book/build.js из content/*.json. Прототип: не редактируйте вручную. -->', '<!-- Собрано prototypes/school/book/build.js из prototypes/school/book/content/*.json. Не редактируйте вручную. -->')
+  .replace('<meta name="robots" content="noindex">\n', '<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + SITE + PUB_PATH + '">\n' +
+    '<meta property="og:type" content="article">\n<meta property="og:site_name" content="Школа философии и социальных наук">\n<meta property="og:title" content="' + esc(ILDS.plain(chapter.title)) + ' — Гражданское право, глава ' + chapter.number + '">\n' +
+    '<meta property="og:description" content="' + esc(desc) + '">\n<meta property="og:url" content="' + SITE + PUB_PATH + '">\n<meta name="theme-color" content="#6046E0">\n' +
+    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'8\' fill=\'%236046E0\'/%3E%3Ctext x=\'16\' y=\'22\' font-family=\'Arial\' font-size=\'15\' font-weight=\'700\' fill=\'white\' text-anchor=\'middle\'%3EАА%3C/text%3E%3C/svg%3E">\n')
+  .replace(PREFIX_FROM, PREFIX_TO)
+  .replace('href="../hybrid/hybrid.css"', 'href="' + A + 'hybrid.css"').replace('href="../hybrid/details.css"', 'href="' + A + 'details.css"')
+  .replace('href="../explorations/explorations.css"', 'href="' + A + 'explorations.css"').replace('href="book.css"', 'href="' + A + 'book.css"')
+  .replace('src="../hybrid/blocks/registry.js"', 'src="' + A + 'registry.js"').replace('src="../hybrid/blocks/behaviors.js"', 'src="' + A + 'behaviors.js"').replace('src="book.js"', 'src="' + A + 'book.js"')
+  .replace(/<div class="proto-bar">[\s\S]*?<\/div><\/div>\n/, '<a class="skip" href="#chap-title">Перейти к содержанию</a>\n')
+  .replace('<nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>',
+    '<nav class="masthead__nav" aria-label="Направления"><a href="../../../../../index.html">ЕГЭ</a><a href="../../../../../olympiad.html">Олимпиады</a><a href="../../../../" aria-current="true">Школа</a></nav>')
+  .replace('<a class="masthead__logo" href="#">', '<a class="masthead__logo" href="../../../../">')
+  .replace('<ol><li><a href="#">Школа</a></li><li><a href="#">Школа социальных наук</a></li><li><a href="#">Гражданское право</a></li><li><a href="#">Учебник</a></li>',
+    '<ol><li><a href="../../../../">Школа</a></li><li><a href="../../../">Школа социальных наук</a></li><li><a href="../../">Гражданское право</a></li><li>Учебник</li>')
+  .replace('<span>Видеокурс · <b>Учебник</b> · Практикум</span>', '<span><a href="../../1-1/">Видеолекция 1.1</a> · <b>Учебник</b></span>')
+  .replace('<main>', '<main id="main">');
+if (/href="#"|proto-bar|\.\.\/hybrid\/|\.\.\/explorations\/|sch-proto:/.test(pub)) { console.error('Публикационная версия: остались служебные ссылки или ключи прототипа'); process.exit(1); }
+fs.mkdirSync(path.join(pubDir, 'media'), { recursive: true });
+fs.mkdirSync(assetsDir, { recursive: true });
+fs.writeFileSync(path.join(pubDir, 'index.html'), pub);
+Object.keys(media).filter((k) => media[k].status === 'verified').forEach((k) => fs.copyFileSync(path.join(here, 'media', media[k].file), path.join(pubDir, 'media', media[k].file)));
+[['../hybrid/hybrid.css', 'hybrid.css'], ['../hybrid/details.css', 'details.css'], ['../explorations/explorations.css', 'explorations.css'], ['book.css', 'book.css'],
+  ['../hybrid/blocks/registry.js', 'registry.js'], ['../hybrid/blocks/behaviors.js', 'behaviors.js'], ['book.js', 'book.js']].forEach(([from, to]) => {
+  const src = fs.readFileSync(path.join(here, from), 'utf8').replace(PREFIX_FROM, PREFIX_TO);
+  fs.writeFileSync(path.join(assetsDir, to), '/* Копия ' + from.replace('../', 'prototypes/school/').replace(/^(book\.)/, 'prototypes/school/book/$1') + ' — собирается prototypes/school/book/build.js; не редактируйте здесь. */\n' + src);
+});
+
 /* ---------- 3. Схема ---------- */
 fs.mkdirSync(path.join(here, 'schema'), { recursive: true });
 const types = Object.keys(BOOK.TYPES).concat(['outcomes', 'source', 'norm', 'trap', 'takeaways', 'concepts', 'self-check', 'text', 'part']);

@@ -82,6 +82,18 @@
 
   var TYPES = {};
 
+  /** Таблица внутри авторского текста: первая колонка — заголовки строк; на телефоне строки раскладываются карточками. */
+  function segTable(t) {
+    if (!t) return '';
+    var cols = t.columns;
+    return '<div class="table seg__table" role="region" tabindex="0" aria-label="' + esc(plain(t.caption || 'Таблица')) + '"><table>' +
+      (t.caption ? '<caption>' + inline(t.caption) + '</caption>' : '') +
+      '<thead><tr>' + cols.map(function (c) { return '<th scope="col">' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + inline(c) + '</th>' : '<td data-label="' + esc(plain(cols[i] || '')) + '">' + inline(c) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
   /* ================= Авторский текст ================= */
   var MARGIN_KINDS = { source: 'Источник', caveat: 'Оговорка', olymp: 'Для олимпиады', video: 'В видеолекции', term: 'Термин', conclusion: 'Вывод', link: 'Связь' };
   TYPES.prose = {
@@ -101,6 +113,7 @@
       time: { type: 'number', description: 'Оценка времени чтения, мин' },
       segments: { type: 'array', minItems: 1, items: { type: 'object', required: ['body'], additionalProperties: false, properties: {
         id: S.id, heading: S.line, body: S.md,
+        table: { type: 'object', required: ['columns', 'rows'], additionalProperties: false, properties: { caption: S.line, columns: { type: 'array', items: { type: 'string' } }, rows: { type: 'array', items: { type: 'array', items: S.md } } } },
         margin: { type: 'array', items: { type: 'object', required: ['kind', 'body'], additionalProperties: false, properties: {
           kind: { type: 'string', enum: Object.keys(MARGIN_KINDS) }, title: S.line, body: S.md, href: { type: 'string' }, status: { type: 'string', enum: ['verified', 'materials', 'proposed', 'check'] }
         } } }
@@ -119,7 +132,7 @@
         }).join('');
         return '<div class="seg' + (notes ? ' has-notes' : '') + '"' + (s.id ? ' id="' + domId(s.id) + '"' : ' id="' + id + '-' + (i + 1) + '"') + '>' +
           '<div class="seg__text">' + (s.heading ? '<h3 class="seg__h">' + inline(s.heading) + '</h3>' : '') + '<div class="prose">' + md(s.body) + '</div></div>' +
-          (notes ? '<div class="seg__margin">' + notes + '</div>' : '') + '</div>';
+          (notes ? '<div class="seg__margin">' + notes + '</div>' : '') + (s.table ? '<div class="seg__wide">' + segTable(s.table) + '</div>' : '') + '</div>';
       }).join('');
       if (b.cont) return '<section class="block block--prose block--cont" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="prose" aria-label="' + esc(ctx.para + ' (продолжение)') + '"><div class="wrap">' + reviewFlags(b) + '<div class="segs">' + segs + '</div></div></section>';
       return '<section class="block block--prose" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="prose" data-toc="para" aria-labelledby="' + id + '-title"><div class="wrap">' +

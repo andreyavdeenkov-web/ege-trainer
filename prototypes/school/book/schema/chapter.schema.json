@@ -245,6 +245,36 @@
                       "type": "string",
                       "format": "markdown"
                     },
+                    "table": {
+                      "type": "object",
+                      "required": [
+                        "columns",
+                        "rows"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "caption": {
+                          "type": "string",
+                          "maxLength": 240
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "markdown"
+                            }
+                          }
+                        }
+                      }
+                    },
                     "margin": {
                       "type": "array",
                       "items": {
