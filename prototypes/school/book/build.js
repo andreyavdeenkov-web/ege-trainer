@@ -1,0 +1,198 @@
+'use strict';
+
+/**
+ * Сборка эталонной главы интерактивного учебника.
+ *
+ *   node prototypes/school/book/build.js
+ *
+ * 1. Проверяет content/chapter-1.json: заголовок главы, блоки — по схемам общего реестра
+ *    (../hybrid/blocks/registry.js) и типов главы (blocks/book-blocks.js), медиатеку,
+ *    паспорта элементов (у каждого интерактивного блока — операция, знание, обоснование).
+ * 2. Собирает статическую страницу chapter-1.html (читается без JavaScript).
+ * 3. Выгружает JSON Schema главы: schema/chapter.schema.json.
+ *
+ * Рабочий модуль школы, утверждённый гибридный прототип и их тесты не изменяются.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const ILDS = require('../hybrid/blocks/registry.js');
+const BOOK = require('./blocks/book-blocks.js');
+const ILDX = require('../hybrid/blocks/details.js');
+
+const here = __dirname;
+const read = (f) => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'));
+const chapter = read('content/chapter-1.json');
+const media = read('content/media.json');
+const { esc, md, inline } = ILDS;
+
+/* ---------- 1. Проверка ---------- */
+const errors = [];
+const CHAPTER_REQUIRED = ['schemaVersion', 'kind', 'id', 'course', 'space', 'number', 'status', 'title', 'blocks'];
+CHAPTER_REQUIRED.forEach((k) => { if (chapter[k] === undefined) errors.push('глава: нет поля ' + k); });
+if (chapter.kind !== 'chapter' || chapter.space !== 'book') errors.push('глава: kind/space должны быть chapter/book');
+if (!/^[A-Z]{3,4}-B\d{1,2}$/.test(chapter.id)) errors.push('глава: id вида CVL-B1');
+
+/* Блоки проверяются по схемам реестра: обёртка в форму документа реестра. */
+const wrapper = { schemaVersion: 2, id: chapter.course + '-' + chapter.number, course: chapter.course, number: String(chapter.number), status: chapter.status, title: chapter.title, blocks: chapter.blocks };
+const v = ILDS.validate(wrapper, media);
+errors.push(...v.errors);
+Object.keys(media).forEach((k) => {
+  if (media[k].status === 'verified' && !fs.existsSync(path.join(here, 'media', media[k].file))) errors.push('нет файла media/' + media[k].file);
+});
+/* Ссылки внутри главы */
+const ids = new Set(chapter.blocks.map((b) => b.id));
+chapter.blocks.forEach((b) => {
+  if (b.type === 'sort' && b.phase === 'revision' && !ids.has(b.ref)) errors.push(b.id + ': ref на несуществующий блок');
+  (b.back || []).forEach((r) => { if (!ids.has(r)) errors.push(b.id + ': back → ' + r); });
+  (b.revisit || []).forEach((r) => { if (!ids.has(r.block)) errors.push(b.id + ': revisit → ' + r.block); });
+  if (b.type === 'simulation') {
+    const P = new Set(b.personas.map((x) => x.id)), A = new Set(b.actions.map((x) => x.id)), E = new Set(b.epochs.map((x) => x.id)), R = new Set(b.scale.map((x) => x.id));
+    b.cells.forEach((c, i) => { if (!P.has(c.persona) || !A.has(c.action) || !E.has(c.epoch) || !R.has(c.result)) errors.push(b.id + ': клетка ' + i + ' ссылается на неизвестное значение'); });
+    b.personas.forEach((p) => b.actions.forEach((a) => b.epochs.forEach((e) => {
+      if (!b.cells.some((c) => c.persona === p.id && c.action === a.id && c.epoch === e.id)) errors.push(b.id + ': нет клетки ' + [p.id, a.id, e.id].join(':'));
+    })));
+  }
+});
+/* Паспорта: у каждого интерактивного элемента — операция, знание, обоснование (политика, принцип 1). */
+const INTERACTIVE = new Set(['sort', 'toc-compare', 'simulation', 'facsimile', 'explain', 'cases', 'source', 'trap', 'norm', 'hypothesis', 'lab', 'model', 'thought-experiment']);
+const passports = chapter.passports || {};
+Object.keys(passports).forEach((k) => {
+  if (!ids.has(k)) errors.push('паспорт для несуществующего блока ' + k);
+  const pErr = [];
+  (function check(schema, val) { ['operation', 'knowledge', 'why'].forEach((f) => { if (!val[f]) pErr.push(f); }); })(BOOK.PASSPORT, passports[k]);
+  if (pErr.length) errors.push('паспорт ' + k + ': нет полей ' + pErr.join(', '));
+});
+const noPassport = chapter.blocks.filter((b) => INTERACTIVE.has(b.type) && !passports[b.id]).map((b) => b.id);
+if (noPassport.length) errors.push('нет паспорта у интерактивных блоков: ' + noPassport.join(', '));
+if (errors.length) { console.error('Ошибки:\n  ' + errors.join('\n  ')); process.exit(1); }
+
+/* ---------- 2. Страница ---------- */
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+  '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">';
+
+const ctx = ILDS.context(wrapper, media, { mediaBase: 'media/', deco: ILDX.deco });
+ctx.para = '';
+ctx.counter = () => ctx.para; /* в главе вместо сквозной нумерации блоков — номер параграфа */
+
+function renderBlock(b) {
+  let html = ILDS.TYPES[b.type].render(b, ctx);
+  const p = passports[b.id];
+  if (p && html) html = html.replace('</header>', '</header>' + BOOK.passportHtml(p));
+  return html;
+}
+const body = chapter.blocks.map(renderBlock).join('\n');
+
+/* Оглавление главы: параграфы и ключевые элементы */
+const TOC_KIND = { sort: 'гипотеза', simulation: 'модель', facsimile: 'документы', 'toc-compare': 'сличение', explain: 'своими словами', cases: 'перенос', source: 'источник', norm: 'норма', 'self-check': 'самопроверка' };
+let tocItems = '';
+chapter.blocks.forEach((b) => {
+  if (b.type === 'prose' && !b.cont) tocItems += `<li class="toc__part"><a href="#${b.id}"><span>${esc(b.numeral)}</span>${inline(b.title)}</a></li>`;
+  else if (TOC_KIND[b.type] && b.title) tocItems += `<li><a href="#${b.id}"><span>${esc(TOC_KIND[b.type])}</span>${inline(b.title)}</a></li>`;
+});
+const toc = `<div class="tocbar" data-toc-bar><div class="wrap">
+  <p class="tocbar__title"><b>Глава ${esc(chapter.number)}</b>${inline(chapter.title)}</p>
+  <details class="toc" data-toc-nav><summary><span data-toc-current>Разделы главы</span></summary>
+  <nav class="toc__panel" aria-label="Разделы главы"><ol>${tocItems}</ol></nav></details>
+</div></div>`;
+
+const svodT = media['svod-title'], cc = media['code-civil'];
+const cover = `<section class="cover-x cvA chap-cover" aria-labelledby="chap-title"><div class="wrap">
+  <p class="cvA__catalog cover-meta"><span>Школа социальных наук · Гражданское право · Учебник</span><span>Глава ${esc(chapter.number)} · тема программы: ${esc(chapter.topic)}</span></p>
+  <div class="cvA__text">
+    <p class="cvA__no" aria-hidden="true">I</p>
+    <h1 id="chap-title">Чьё это <span class="hl">право?</span></h1>
+    <p class="chap-sub">${inline(chapter.subtitle)}</p>
+    <p class="cvA__rule cover-meta" aria-hidden="true">✦</p>
+    <div class="cvA__lead">${md(chapter.lead)}</div>
+    <p class="byline" style="margin-top:24px"><span>Автор — <b>${esc(chapter.byline)}</b></span><span>Источники главы: Гай · Дигесты · Code civil, 1804 · Свод законов, 1832 · ГК РФ</span></p>
+  </div>
+  <div class="cvA__plates" aria-label="Документы главы">
+    <figure class="plate plate--code"><img src="media/${esc(cc.file)}" alt="${esc(cc.alt)}" width="${cc.width}" height="${cc.height}"><figcaption>Code civil des Français, 1804</figcaption></figure>
+    <figure class="plate plate--svod"><img src="media/${esc(svodT.file)}" alt="${esc(svodT.alt)}" width="${svodT.width}" height="${svodT.height}"><figcaption>Законы гражданские, 1832</figcaption></figure>
+    <span class="cvA__stamp" aria-hidden="true">${ILDX.stamp('source', { ring: '· IUS CIVILE · IUS GENTIUM · ', center: 'I', centerY: 74, tilt: -12 })}</span>
+    <span class="cvA__margin" aria-hidden="true">${ILDX.note('чьё — а не о чём', { tone: 'pencil', arrow: 'back', side: 'right', tilt: -5 })}</span>
+    <p class="cvA__ex">Сканы: Gallica (BnF); Австрийская национальная библиотека / Google Books — общественное достояние</p>
+  </div>
+</div></section>
+<div class="cover cover-sentinel" aria-hidden="true"></div>
+<section class="chap-pass" aria-label="Как устроена глава"><div class="wrap">
+  <dl class="chap-pass__grid">
+    <div><dt>Время</dt><dd>≈ ${chapter.time.reading} мин чтения и ≈ ${chapter.time.activity} мин исследования · ${chapter.time.sessions} сессии, пауза после § 3</dd></div>
+    <div><dt>Маршрут</dt><dd>Глава понятна без видео. Видеолекция 1.1 — другой путь к той же теме: <a href="${esc(chapter.links.video[0].href)}">открыть</a></dd></div>
+    <div><dt>Ваши ответы</dt><dd>Сохраняются только в этом браузере. Оценок нет: сопоставление с источником и версией автора</dd></div>
+  </dl>
+</div></section>`;
+
+const credits = Object.keys(media).filter((k) => media[k].status === 'verified').map((k) => media[k]);
+const page = `<!DOCTYPE html>
+<!-- Собрано prototypes/school/book/build.js из content/*.json. Прототип: не редактируйте вручную. -->
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>${esc(ILDS.plain(chapter.title))} · Гражданское право · глава ${esc(chapter.number)}</title>
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');try{var t=localStorage.getItem('sch-proto:hybrid:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+${FONTS}
+<link rel="stylesheet" href="../hybrid/hybrid.css">
+<link rel="stylesheet" href="../hybrid/details.css">
+<link rel="stylesheet" href="../explorations/explorations.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-lecture="${esc(chapter.id)}" data-discipline="law" class="chapter-page">
+<div class="proto-bar"><div class="wrap"><span>Интерактивный учебник · эталонная глава · прототип</span><a href="../research/CHAPTER-1-SCENARIO.md">Сценарий</a><a href="../research/TEXTBOOK-POLICY.md">Политика учебника</a><button class="review-btn" type="button" data-review-toggle aria-pressed="false">Режим согласования</button></div></div>
+<header class="masthead"><div class="wrap">
+  <nav class="masthead__nav" aria-label="Направления"><a href="#">ЕГЭ</a><a href="#">Олимпиады</a><a href="#" aria-current="true">Школа</a></nav>
+  <a class="masthead__logo" href="#">Школа философии и&nbsp;социальных наук<small>Андрей Авдеенков</small></a>
+  <div class="masthead__tools"><button class="theme-btn" type="button" data-theme-toggle aria-label="Тёмная тема">Тема ◐</button></div>
+</div></header>
+${ILDX.DEFS}
+${toc}
+<nav class="path" aria-label="Путь по школе"><div class="wrap">
+  <ol><li><a href="#">Школа</a></li><li><a href="#">Школа социальных наук</a></li><li><a href="#">Гражданское право</a></li><li><a href="#">Учебник</a></li><li aria-current="page">Глава ${esc(chapter.number)}</li></ol>
+  <span>Видеокурс · <b>Учебник</b> · Практикум</span>
+</div></nav>
+<main>
+${cover}
+<div class="blocks">
+${body}
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <h2>Изображения</h2>
+  <ul>${credits.map((m) => `<li>${inline(m.caption)} — ${ILDS.credit(m)}</li>`).join('')}</ul>
+  <h2 style="margin-top:16px">Тексты источников</h2>
+  <ul><li>Гай, «Институции» — латинский текст: The Latin Library; Ancientrome.ru. Дигесты 1.5.17 — The Latin Library.</li><li>Code civil des Français, 1804 — французская Викитека.</li><li>Гражданский кодекс РФ, Конституция РФ — система «Гарант», декабрь 2026 г.</li></ul>
+</div></footer>
+<script src="../hybrid/blocks/registry.js" defer></script>
+<script src="../hybrid/blocks/behaviors.js" defer></script>
+<script src="book.js" defer></script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(here, 'chapter-1.html'), page);
+
+/* ---------- 3. Схема ---------- */
+fs.mkdirSync(path.join(here, 'schema'), { recursive: true });
+const types = Object.keys(BOOK.TYPES).concat(['outcomes', 'source', 'norm', 'trap', 'takeaways', 'concepts', 'self-check', 'text', 'part']);
+const schema = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema',
+  title: 'Глава интерактивного учебника (schemaVersion 1)',
+  type: 'object',
+  required: CHAPTER_REQUIRED,
+  properties: {
+    schemaVersion: { enum: [1] }, kind: { enum: ['chapter'] }, space: { enum: ['book'] },
+    id: { type: 'string', pattern: '^[A-Z]{3,4}-B\\d{1,2}$' }, course: { type: 'string' }, number: { type: 'number' },
+    status: { enum: ['draft', 'published'] }, title: { type: 'string' }, subtitle: { type: 'string' }, lead: { type: 'string' }, byline: { type: 'string' },
+    topic: { type: 'string' }, discovery: { type: 'string', description: 'Открытие главы (политика, принцип 6)' },
+    time: { type: 'object', properties: { reading: { type: 'number' }, activity: { type: 'number' }, sessions: { type: 'number' } } },
+    art: { type: 'object' }, links: { type: 'object' }, review: { type: 'array' },
+    passports: { type: 'object', additionalProperties: BOOK.PASSPORT },
+    blocks: { type: 'array', items: { oneOf: types.map((k) => Object.assign({ title: ILDS.TYPES[k].title }, ILDS.TYPES[k].schema)) } }
+  }
+};
+fs.writeFileSync(path.join(here, 'schema/chapter.schema.json'), JSON.stringify(schema, null, 2) + '\n');
+
+const words = (x) => typeof x === 'string' ? (x.match(/[\p{L}\d]+/gu) || []).length : Array.isArray(x) ? x.reduce((s, y) => s + words(y), 0) : x && typeof x === 'object' ? Object.keys(x).filter((k) => !['review', 'id', 'type', 'latin'].includes(k)).reduce((s, k) => s + words(x[k]), 0) : 0;
+console.log('chapter-1.html собрана · блоков: ' + chapter.blocks.length + ' · слов авторского текста: ' + words(chapter.blocks.filter((b) => b.type === 'prose')) + ' · всего: ' + words(chapter.blocks));
+if (v.warnings.length) console.log('Предупреждения:\n  ' + v.warnings.join('\n  '));

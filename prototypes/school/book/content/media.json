@@ -1,0 +1,47 @@
+{
+  "svod-title": {
+    "file": "svod-1832-title.jpg",
+    "width": 1600,
+    "height": 2400,
+    "alt": "Титульный лист: Свод законов гражданских и межевых. Часть первая. Законы гражданские. Санкт-Петербург, 1832",
+    "caption": "«Свод законов гражданских и межевых. Часть первая. Законы гражданские». Санкт-Петербург, 1832. Титульный лист.",
+    "credit": "Австрийская национальная библиотека / Google Books",
+    "license": "Общественное достояние",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%BE%D0%B4_%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8._%D0%A2%D0%BE%D0%BC_X_(1832).pdf",
+    "status": "verified"
+  },
+  "svod-contents": {
+    "file": "svod-1832-contents.jpg",
+    "width": 1280,
+    "height": 2029,
+    "alt": "Страница «Содержание Свода законов гражданских»: книги I–VII",
+    "caption": "«Содержание Свода законов гражданских»: семь книг. Свод законов Российской империи, т. X, ч. 1, 1832.",
+    "credit": "Австрийская национальная библиотека / Google Books",
+    "license": "Общественное достояние",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%BE%D0%B4_%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8._%D0%A2%D0%BE%D0%BC_X_(1832).pdf",
+    "status": "verified"
+  },
+  "code-civil": {
+    "file": "code-civil-1804.jpg",
+    "width": 636,
+    "height": 762,
+    "alt": "Первая страница текста Code civil des Français: Titre préliminaire, Article 1",
+    "caption": "*Code civil des Français*, 1804: начало текста кодекса.",
+    "credit": "Imprimerie nationale; скан Gallica (BnF)",
+    "license": "Общественное достояние",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Code_Civil_1804.png",
+    "status": "verified"
+  },
+  "justinian-mosaic": {
+    "file": "justinian-mosaic.jpg",
+    "width": 800,
+    "height": 1065,
+    "alt": "Император Юстиниан, фрагмент мозаики базилики Сан-Витале в Равенне",
+    "caption": "Император Юстиниан. Мозаика базилики Сан-Витале, Равенна, VI в.",
+    "credit": "Фото: Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_(Ravenna).jpg",
+    "status": "verified"
+  }
+}
