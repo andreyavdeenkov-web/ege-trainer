@@ -199,6 +199,19 @@
     requireText(where, course, 'title');
     requireText(where, course, 'labTitle');
     paragraphs(where + '.lead', course.lead);
+    (course.chapters || []).forEach(function (ch, i) {
+      var w = where + '.chapters[' + i + ']';
+      if (!/^[1-9]\d?$/.test(String(ch.number))) fail(w, 'number — номер главы (1, 2…)');
+      requireText(w, ch, 'title');
+      if (SCH.LECTURE_STATUSES.indexOf(ch.status) === -1) fail(w, 'status: published или draft');
+      (ch.lectures || []).forEach(function (n) { if (!SCH.LECTURE_NUMBER_PATTERN.test(n)) fail(w, 'lectures — номера лекций вида «1.1»'); });
+    });
+    (course.practice || []).forEach(function (pr, i) {
+      var w = where + '.practice[' + i + ']';
+      requireText(w, pr, 'title');
+      requireText(w, pr, 'href');
+      (pr.lectures || []).forEach(function (n) { if (!SCH.LECTURE_NUMBER_PATTERN.test(n)) fail(w, 'lectures — номера лекций вида «1.1»'); });
+    });
     if (courses.some(function (c) { return c.id === course.id; })) fail(where, 'повторный id');
     courses.push(course);
   };
@@ -303,6 +316,14 @@
   };
 
   /** Опубликованные лекции курса в порядке номеров. */
+  /** Опубликованные главы учебника курса (по возрастанию номера). */
+  SCH.publishedChapters = function (courseId) {
+    var c = SCH.course(courseId);
+    return (c.chapters || []).filter(function (ch) { return ch.status === 'published'; })
+      .map(function (ch) { return Object.assign({ course: courseId }, ch); })
+      .sort(function (a, b) { return a.number - b.number; });
+  };
+
   SCH.publishedLectures = function (courseId) {
     return lectures
       .filter(function (l) { return l.course === courseId && l.status === 'published'; })
@@ -345,6 +366,8 @@
       var course = SCH.course(item.course);
       return SCH.pathOf('course', course) + SCH.lectureSlug(item) + '/';
     }
+    /* Глава учебника: item = { course: 'CVL', number: 1 } — страницу собирает prototypes/school/book/build.js */
+    if (kind === 'chapter') return SCH.pathOf('course', SCH.course(item.course)) + 'book/' + item.number + '/';
     throw new Error('SCH.pathOf: неизвестный вид ' + kind);
   };
 

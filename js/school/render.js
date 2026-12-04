@@ -372,6 +372,23 @@
     }).join('') + '</ul>');
   };
 
+  /** Главы учебника по теме лекции (course.chapters[].lectures содержит номер лекции). */
+  render.book = function (lecture, ctx) {
+    var chapters = SCH.publishedChapters(ctx.course.id).filter(function (ch) { return (ch.lectures || []).indexOf(lecture.number) !== -1; });
+    if (chapters.length === 0) return '';
+    return section('book', 'Учебник по теме лекции', '<p class="sch-section__note">Глава учебника объясняет ту же тему подробнее: с первоисточниками, моделями и заданиями. Её можно читать и без видео.</p>' +
+      '<ol class="lecture-list">' + chapters.map(function (ch) { return chapterCard(ctx.path, ch); }).join('') + '</ol>');
+  };
+
+  function chapterCard(fromPath, ch) {
+    return '<li><a class="lecture-card" href="' + rel(fromPath, SCH.pathOf('chapter', ch)) + '">' +
+      '<span class="lecture-card__num">Гл. ' + esc(ch.number) + '</span>' +
+      '<span class="lecture-card__body"><span class="lecture-card__title">' + inline(ch.title) + '</span>' +
+      '<span class="lecture-card__meta">' + esc(['Интерактивная глава'].concat(ch.lectures && ch.lectures.length ? ['к лекции ' + ch.lectures.join(', ')] : []).join(' · ')) + '</span>' +
+      (ch.subtitle ? '<span class="lecture-card__meta">' + inline(ch.subtitle) + '</span>' : '') + '</span>' +
+      '<span class="lecture-card__arrow" aria-hidden="true">→</span></a></li>';
+  }
+
   render.pager = function (lecture, ctx) {
     var n = SCH.neighbours(lecture);
     var coursePath = SCH.pathOf('course', ctx.course);
@@ -382,7 +399,7 @@
         '<span class="pager__title">' + inline(l.title) + '</span></a>';
     }
     return '<nav class="pager" aria-label="Лекции курса">' + link(n.prev, 'prev') +
-      '<a class="pager__course" href="' + rel(ctx.path, coursePath) + '">Все лекции курса «' + esc(ctx.course.title) + '»</a>' +
+      '<a class="pager__course" href="' + rel(ctx.path, coursePath) + '">Все материалы курса «' + esc(ctx.course.title) + '»</a>' +
       link(n.next, 'next') + '</nav>';
   };
 
@@ -392,6 +409,7 @@
     if (lecture.video) out.push('Видеолекция');
     if (list(lecture.labs).length) out.push(course.labTitle);
     if (list(lecture.concepts).length) out.push('Ключевые понятия');
+    if (SCH.publishedChapters(course.id).some(function (ch) { return (ch.lectures || []).indexOf(lecture.number) !== -1; })) out.push('Глава учебника');
     list(lecture.materials).forEach(function (m) {
       var label = SCH.MATERIAL_KINDS[m.kind];
       if (out.indexOf(label) === -1) out.push(label);
@@ -407,6 +425,7 @@
     ['concepts', 'Ключевые понятия'],
     ['takeaways', 'Конспект'],
     ['literature', 'Литература'],
+    ['book', 'Учебник'],
     ['practice', 'Задания тренажёра']
   ];
 
@@ -426,6 +445,7 @@
       concepts: render.concepts(lecture, ctx),
       takeaways: render.takeaways(lecture, ctx),
       literature: render.literature(lecture, ctx),
+      book: render.book(lecture, ctx),
       practice: render.practice(lecture, ctx)
     };
     var toc = TOC.filter(function (t) { return parts[t[0]]; });
@@ -475,6 +495,8 @@
     var direction = SCH.direction(course.direction);
     var path = SCH.pathOf('course', course);
     var lectures = SCH.publishedLectures(course.id);
+    var chapters = SCH.publishedChapters(course.id);
+    var practice = list(course.practice);
     var body = [
       '<div class="sch-wrap sch-wrap--narrow">',
       crumbs(path, [
@@ -497,6 +519,11 @@
           '<span class="lecture-card__arrow" aria-hidden="true">→</span></a></li>';
       }).join('') + '</ol>',
       '</section>',
+      chapters.length ? '<section class="sch-section" aria-labelledby="book-title"><h2 class="sch-section__title" id="book-title">Учебник <span class="count">' + chapters.length + '</span></h2>' +
+        '<p class="sch-section__note">Интерактивные главы: подробное изложение темы с первоисточниками, моделями и заданиями. Главы можно читать без видео.</p>' +
+        '<ol class="lecture-list">' + chapters.map(function (ch) { return chapterCard(path, ch); }).join('') + '</ol></section>' : '',
+      practice.length ? '<section class="sch-section" aria-labelledby="practice-title"><h2 class="sch-section__title" id="practice-title">Практикум</h2>' +
+        '<ul class="links-list">' + practice.map(function (pr) { return '<li><a href="' + esc(/^https?:/.test(pr.href) ? pr.href : rel(path, pr.href)) + '">' + inline(pr.title) + '</a>' + (pr.note ? '<span class="links-list__note">' + inline(pr.note) + '</span>' : '') + '</li>'; }).join('') + '</ul></section>' : '',
       '</div>'
     ].filter(Boolean).join('\n');
     return layout({ path: path, title: plain(course.title), description: description(course.lead, course.title), body: body });

@@ -280,13 +280,6 @@
     m.addEventListener('input', function (e) { if (e.target.hasAttribute('data-param')) draw(); });
   });
 
-  /* ---------- Режим согласования формулировок ---------- */
-  var REVIEW_KEY = PREFIX + 'review';
-  function setReview(on) { root.classList.toggle('review-on', on); set(REVIEW_KEY, on ? '1' : ''); all('[data-review-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); }); }
-  all('[data-review-toggle]').forEach(function (b) { b.addEventListener('click', function () { setReview(!root.classList.contains('review-on')); }); });
-  setReview(get(REVIEW_KEY) === '1' || /[?&]review/.test(location.search));
-
-
   /* ---------- Макет наполнения (главная, направление, курс) ---------- */
   all('[data-scale-toggle]').forEach(function (b) {
     b.addEventListener('click', function () {

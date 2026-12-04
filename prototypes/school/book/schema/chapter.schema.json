@@ -2384,6 +2384,166 @@
               }
             },
             "additionalProperties": false
+          },
+          {
+            "title": "Карта понятий",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "nodes",
+              "edges"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "concept-map"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "variant": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "wide",
+                  "band",
+                  "quiet"
+                ],
+                "description": "Вариант оформления"
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "fields"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approved",
+                        "verbatim",
+                        "adapted",
+                        "proposed"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "lead": {
+                "type": "string",
+                "format": "markdown"
+              },
+              "nodes": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "key",
+                        "now",
+                        "plain"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "format": "markdown"
+                    },
+                    "media": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$",
+                      "description": "id изображения из медиатеки (media.json)"
+                    }
+                  }
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "link",
+                        "contrast"
+                      ]
+                    }
+                  }
+                }
+              },
+              "start": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "Постоянный id блока: якорь и ключ сохранённых ответов"
+              }
+            },
+            "additionalProperties": false
           }
         ]
       }

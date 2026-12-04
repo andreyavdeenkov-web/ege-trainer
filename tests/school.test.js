@@ -264,3 +264,37 @@ test('несколько платформ: переключатель, поря�
     for (const name of ['Открыть на YouTube', 'Открыть на VK Видео', 'Открыть на RuTube']) assert.ok(html.includes(name), name);
   });
 });
+
+test('учебник: курс и лекция ссылаются на главу 1, глава — на лекцию и курс', () => {
+  const course = read('school/social/civil-law/index.html');
+  assert.match(course, /id="book-title">Учебник/);
+  assert.match(course, /<a class="lecture-card" href="book\/1\/">/);
+  assert.ok(!course.includes('id="practice-title"'), 'практикум скрыт, пока нет коллекции заданий');
+  const lecture = read('school/social/civil-law/1-1/index.html');
+  assert.match(lecture, /id="book"/);
+  assert.match(lecture, /<a class="lecture-card" href="\.\.\/book\/1\/">/);
+  const chapter = read('school/social/civil-law/book/1/index.html');
+  assert.match(chapter, /<h1 id="chap-title">/);
+  assert.match(chapter, /href="\.\.\/\.\.\/1-1\/"/);
+  assert.match(chapter, /class="all" href="\.\.\/\.\.\/\.\.\/\.\.\/social\/civil-law\/"/);
+});
+
+test('глава учебника: локальные ссылки и файлы существуют', () => {
+  const rel = 'school/social/civil-law/book/1/';
+  const html = read(rel + 'index.html');
+  const refs = [...html.matchAll(/\s(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|data:|mailto:)/.test(u));
+  assert.ok(refs.length > 10);
+  for (const ref of refs) {
+    let target = path.join(root, rel, ref);
+    if (ref.endsWith('/')) target = path.join(target, 'index.html');
+    assert.ok(fs.existsSync(target), `${rel}: нет ${ref}`);
+  }
+});
+
+test('глава учебника: в публичной версии нет режима согласования и служебных пометок', () => {
+  const html = read('school/social/civil-law/book/1/index.html');
+  for (const s of ['review', 'Паспорт элемента', 'на утверждение', 'новая формулировка', 'proto-bar', 'sch-proto:']) assert.ok(!html.includes(s), s);
+  const js = read('school/assets/book/behaviors.js');
+  assert.ok(!js.includes('review'), 'переключатель режима согласования вырезан');
+  assert.ok(read('school/assets/book/book.js').includes("'sch:book:'"), 'изолированные ключи хранения');
+});

@@ -279,3 +279,4 @@
 /* Закреплённое оглавление не перекрывает шапку, пока не нужно */
 .js .tocbar:not(.is-shown) { visibility: hidden; }
 .chapter-page .block__n { white-space: nowrap; }
+.chap-next b { font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }

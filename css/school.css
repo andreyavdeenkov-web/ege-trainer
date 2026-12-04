@@ -289,6 +289,7 @@ body.school {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+.sch-section__note { margin: -8px 0 16px; font-size: 15px; color: var(--text-muted); max-width: 46em; }
 .sch-section__title .count {
   display: inline-grid;
   place-items: center;

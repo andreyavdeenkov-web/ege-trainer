@@ -56,7 +56,8 @@
 
   /* ---------- Общие фрагменты отрисовки ---------- */
   var REVIEW_LABEL = ILDS.REVIEW_LABEL;
-  function reviewFlags(b) {
+  function reviewFlags(b, ctx) {
+    if (ctx && ctx.public) return '';
     var items = (b.review || []).filter(function (r) { return r.status === 'proposed' || r.status === 'adapted'; });
     if (!items.length) return '';
     return '<ul class="review" aria-label="Происхождение текста">' + items.map(function (r) {
@@ -72,7 +73,7 @@
   function section(b, ctx, kicker, inner, extra) {
     var v = b.variant && b.variant !== 'default' ? ' block--v-' + b.variant : '';
     return '<section class="block block--' + b.type + v + (extra ? ' ' + extra : '') + '" id="' + domId(b.id) + '" data-block="' + esc(b.id) + '" data-block-type="' + b.type + '"' +
-      (b.title ? ' aria-labelledby="' + domId(b.id) + '-title"' : ' aria-label="' + esc(b.kicker || kicker) + '"') + '><div class="wrap">' + head(b, ctx, kicker) + reviewFlags(b) + inner + '</div></section>';
+      (b.title ? ' aria-labelledby="' + domId(b.id) + '-title"' : ' aria-label="' + esc(b.kicker || kicker) + '"') + '><div class="wrap">' + head(b, ctx, kicker) + reviewFlags(b, ctx) + inner + '</div></section>';
   }
   function revealControls(labelAnswer, labelPaper) {
     return '<p class="status" data-status aria-live="polite">Ответ сохраняется только в этом браузере</p>' +
@@ -128,20 +129,20 @@
         var notes = (s.margin || []).map(function (m) {
           return '<aside class="mnote mnote--' + m.kind + '"><p class="mnote__k">' + esc(m.title || MARGIN_KINDS[m.kind]) + '</p>' + md(m.body) +
             (m.href ? '<p class="mnote__go"><a href="' + esc(m.href) + '">' + (m.kind === 'video' ? '▶ Открыть видеолекцию' : 'Перейти') + '</a></p>' : '') +
-            (m.status ? '<p class="mnote__st" data-review-only>' + esc(STATUS[m.status]) + '</p>' : '') + '</aside>';
+            (m.status && !ctx.public ? '<p class="mnote__st" data-review-only>' + esc(STATUS[m.status]) + '</p>' : '') + '</aside>';
         }).join('');
         return '<div class="seg' + (notes ? ' has-notes' : '') + '"' + (s.id ? ' id="' + domId(s.id) + '"' : ' id="' + id + '-' + (i + 1) + '"') + '>' +
           '<div class="seg__text">' + (s.heading ? '<h3 class="seg__h">' + inline(s.heading) + '</h3>' : '') + '<div class="prose">' + md(s.body) + '</div></div>' +
           (notes ? '<div class="seg__margin">' + notes + '</div>' : '') + (s.table ? '<div class="seg__wide">' + segTable(s.table) + '</div>' : '') + '</div>';
       }).join('');
-      if (b.cont) return '<section class="block block--prose block--cont" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="prose" aria-label="' + esc(ctx.para + ' (продолжение)') + '"><div class="wrap">' + reviewFlags(b) + '<div class="segs">' + segs + '</div></div></section>';
+      if (b.cont) return '<section class="block block--prose block--cont" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="prose" aria-label="' + esc(ctx.para + ' (продолжение)') + '"><div class="wrap">' + reviewFlags(b, ctx) + '<div class="segs">' + segs + '</div></div></section>';
       return '<section class="block block--prose" id="' + id + '" data-block="' + esc(b.id) + '" data-block-type="prose" data-toc="para" aria-labelledby="' + id + '-title"><div class="wrap">' +
         '<header class="para-head"><p class="para-head__n' + (/^§/.test(b.numeral || '') ? '' : ' para-head__n--word') + '" aria-hidden="true">' + esc(b.numeral || '') + '</p>' +
         '<div class="para-head__t"><h2 id="' + id + '-title"><span class="sr">' + esc(b.numeral || '') + '. </span>' + '<span class="para-t">' + inline(b.title) + d('title-underline', b) + '</span></h2>' +
         (b.lead ? '<div class="para-head__lead">' + md(b.lead) + '</div>' : '') +
         (b.time ? '<p class="para-head__time">чтение ≈ ' + b.time + ' мин</p>' : '') + '</div>' +
         (b.epigraph ? '<blockquote class="epigraph">' + md(b.epigraph.text) + (b.epigraph.cite ? '<cite>' + inline(b.epigraph.cite) + '</cite>' : '') + '</blockquote>' : '') +
-        '</header>' + reviewFlags(b) + '<div class="segs">' + segs + '</div></div></section>';
+        '</header>' + reviewFlags(b, ctx) + '<div class="segs">' + segs + '</div></div></section>';
     }
   };
 
@@ -291,7 +292,7 @@
           (c.latin ? '<blockquote class="simc__lat" lang="la">' + md(c.latin) + '</blockquote>' : '') +
           (c.translation ? '<blockquote class="simc__tr">' + md(c.translation) + '</blockquote>' : '') +
           (c.cite ? '<p class="simc__cite">' + inline(c.cite) + '</p>' : '') +
-          (c.check ? '<p class="simc__check" data-review-only>' + inline(c.check) + '</p>' : '') + '</article>';
+          (c.check && !ctx.public ? '<p class="simc__check" data-review-only>' + inline(c.check) + '</p>' : '') + '</article>';
       }).join('');
       return section(b, ctx, 'Модель',
         (b.lead ? '<div class="block__lead prose">' + md(b.lead) + '</div>' : '') +
@@ -364,7 +365,7 @@
         return { id: d.id, tab: d.tab, img: d.img, w: d.w, h: d.h, alt: d.alt,
           label: { title: inline(d.label.title || ''), rows: (d.label.rows || []).map(function (r) { return [esc(r[0]), inline(r[1])]; }).concat([['Права', d.credit]]) },
           proves: d.proves ? md(d.proves) : '', notProves: d.notProves ? md(d.notProves) : '',
-          notes: d.notes.map(function (n) { return { box: n.box, t: inline(n.t), tr: n.tr ? inline(n.tr) : '', body: inline(n.body), src: n.src ? esc(n.src) : '', proposed: !!n.proposed }; }) };
+          notes: d.notes.map(function (n) { return { box: n.box, t: inline(n.t), tr: n.tr ? inline(n.tr) : '', body: inline(n.body), src: n.src ? esc(n.src) : '', proposed: !!n.proposed && !ctx.public }; }) };
       });
       return section(b, ctx, 'Документ под лупой',
         (b.lead ? '<div class="block__lead prose">' + md(b.lead) + '</div>' : '') +
@@ -454,5 +455,14 @@
       '<span><i>Операция:</i> ' + inline(p.operation) + '</span><span><i>Знание:</i> ' + inline(p.knowledge) + '</span><span><i>Почему так:</i> ' + inline(p.why) + '</span></li></ul>';
   }
 
-  return { TYPES: TYPES, PASSPORT: PASSPORT, MARGIN_KINDS: MARGIN_KINDS, passportHtml: passportHtml };
+  /**
+   * Общие компоненты реестра, доступные главам учебника (вместе с типами выше).
+   * concept-map — интерактивная схема понятий: узлы соединены стрелками, связи подписаны
+   * (обычные → или противопоставление ↔), нажатие на узел открывает его статью; на телефоне
+   * и без JavaScript — список связей. Утверждён в гибридном прототипе; применять, когда связи
+   * между понятиями сами являются предметом понимания (обобщение главы, путь понятия).
+   */
+  var SHARED_TYPES = ['outcomes', 'source', 'norm', 'trap', 'takeaways', 'concepts', 'self-check', 'text', 'part', 'concept-map'];
+
+  return { TYPES: TYPES, PASSPORT: PASSPORT, MARGIN_KINDS: MARGIN_KINDS, SHARED_TYPES: SHARED_TYPES, passportHtml: passportHtml };
 });

@@ -64,23 +64,45 @@ Object.keys(passports).forEach((k) => {
 });
 const noPassport = chapter.blocks.filter((b) => INTERACTIVE.has(b.type) && !passports[b.id]).map((b) => b.id);
 if (noPassport.length) errors.push('нет паспорта у интерактивных блоков: ' + noPassport.join(', '));
+/* Согласованность с рабочим модулем школы: глава описана в данных курса (навигация курса и лекции) */
+const { loadSchool } = require(path.join(__dirname, '..', '..', '..', 'scripts/build-school.js'));
+const SCH = loadSchool();
+const schoolCourse = SCH.course(chapter.course);
+const chapterEntry = (schoolCourse.chapters || []).find((c) => c.number === chapter.number);
+if (!chapterEntry) errors.push('глава не описана в data/school/…/course.js (chapters)');
+else if (chapterEntry.title !== chapter.title || chapterEntry.subtitle !== chapter.subtitle) errors.push('название или подзаголовок главы расходятся с data/school/…/course.js');
 if (errors.length) { console.error('Ошибки:\n  ' + errors.join('\n  ')); process.exit(1); }
+
+/* Библиотека: общие компоненты, доступные главам, проверяются отрисовкой образца в контексте главы. */
+BOOK.SHARED_TYPES.forEach((k) => { if (!ILDS.TYPES[k]) errors.push('в реестре нет типа ' + k); });
+{
+  const spec = { id: 'spec-map', type: 'concept-map', title: 'Образец', nodes: [{ id: 'a', label: 'A', x: 20, y: 50, text: 'текст A' }, { id: 'b', label: 'B', x: 80, y: 50, text: 'текст B' }], edges: [{ from: 'a', to: 'b', label: 'связь' }], start: 'a' };
+  const r = ILDS.validate({ schemaVersion: 2, id: 'TST-1', course: 'TST', number: '1', status: 'draft', title: 'x', blocks: [spec] }, {});
+  const c = ILDS.context({ blocks: [spec] }, {}, { mediaBase: 'media/' }); c.para = '§ 1'; c.counter = () => c.para;
+  if (r.errors.length || !/data-map=/.test(ILDS.TYPES['concept-map'].render(spec, c))) errors.push('компонент concept-map не работает в контексте главы');
+  if (errors.length) { console.error('Ошибки:\n  ' + errors.join('\n  ')); process.exit(1); }
+}
 
 /* ---------- 2. Страница ---------- */
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Onest:wght@500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">';
 
-const ctx = ILDS.context(wrapper, media, { mediaBase: 'media/', deco: ILDX.deco });
-ctx.para = '';
-ctx.counter = () => ctx.para; /* в главе вместо сквозной нумерации блоков — номер параграфа */
-
-function renderBlock(b) {
-  let html = ILDS.TYPES[b.type].render(b, ctx);
-  const p = passports[b.id];
-  if (p && html) html = html.replace('</header>', '</header>' + BOOK.passportHtml(p));
-  return html;
+/** Тело главы. publicMode: без пометок согласования, паспортов и статусов проверки (публикационная версия). */
+function renderBody(publicMode) {
+  const ctx = ILDS.context(wrapper, media, { mediaBase: 'media/', deco: ILDX.deco });
+  ctx.para = '';
+  ctx.public = !!publicMode;
+  ctx.counter = () => ctx.para; /* в главе вместо сквозной нумерации блоков — номер параграфа */
+  return chapter.blocks.map((b) => {
+    let html = ILDS.TYPES[b.type].render(b, ctx);
+    const p = passports[b.id];
+    if (publicMode) html = html.replace(/<ul class="review"[\s\S]*?<\/ul>/g, '');
+    else if (p && html) html = html.replace('</header>', '</header>' + BOOK.passportHtml(p));
+    return html;
+  }).join('\n');
 }
-const body = chapter.blocks.map(renderBlock).join('\n');
+const body = renderBody(false);
+const publicBody = renderBody(true);
 
 /* Оглавление главы: параграфы и ключевые элементы */
 const TOC_KIND = { sort: 'гипотеза', simulation: 'модель', facsimile: 'документы', 'toc-compare': 'сличение', explain: 'своими словами', cases: 'перенос', source: 'источник', norm: 'норма', 'self-check': 'самопроверка' };
@@ -123,6 +145,20 @@ const cover = `<section class="cover-x cvA chap-cover" aria-labelledby="chap-tit
   </dl>
 </div></section>`;
 
+/* Куда дальше: видеолекции главы, страница курса, практикум (когда появится коллекция заданий) */
+const coursePath = '/' + SCH.pathOf('course', schoolCourse);
+const lectureLinks = (chapterEntry.lectures || []).map((n) => {
+  const l = SCH.publishedLectures(chapter.course).find((x) => x.number === n);
+  return l ? `<li><a href="/${SCH.pathOf('lecture', l)}"><b>${esc(l.number)}</b><span>${inline(l.title)}</span><small>Видеолекция</small></a></li>` : '';
+}).join('');
+const practiceLinks = (schoolCourse.practice || []).filter((pr) => (pr.lectures || []).some((n) => (chapterEntry.lectures || []).includes(n)))
+  .map((pr) => `<li><a href="${esc(/^https?:/.test(pr.href) ? pr.href : '/' + pr.href)}"><b>✎</b><span>${inline(pr.title)}</span><small>Практикум</small></a></li>`).join('');
+const nextNav = `<nav class="course-nav chap-next" aria-labelledby="chap-next-title"><div class="wrap">
+  <h2 id="chap-next-title">Куда дальше</h2>
+  <div class="course-nav__list"><ol>${lectureLinks}${practiceLinks}</ol>
+  <a class="all" href="${coursePath}">Все материалы курса «${esc(schoolCourse.title)}» →</a></div>
+</div></nav>`;
+
 const credits = Object.keys(media).filter((k) => media[k].status === 'verified').map((k) => media[k]);
 const page = `<!DOCTYPE html>
 <!-- Собрано prototypes/school/book/build.js из content/*.json. Прототип: не редактируйте вручную. -->
@@ -157,6 +193,7 @@ ${cover}
 <div class="blocks">
 ${body}
 </div>
+${nextNav}
 </main>
 <footer class="site-foot"><div class="wrap">
   <h2>Изображения</h2>
@@ -187,6 +224,7 @@ const A = '../../../../assets/book/';
 const PREFIX_FROM = /sch-proto:hybrid:/g, PREFIX_TO = 'sch:book:';
 const desc = ILDS.plain(chapter.lead).replace(/\s+/g, ' ');
 let pub = page
+  .replace(body, () => publicBody)
   .replace('<!-- Собрано prototypes/school/book/build.js из content/*.json. Прототип: не редактируйте вручную. -->', '<!-- Собрано prototypes/school/book/build.js из prototypes/school/book/content/*.json. Не редактируйте вручную. -->')
   .replace('<meta name="robots" content="noindex">\n', '<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + SITE + PUB_PATH + '">\n' +
     '<meta property="og:type" content="article">\n<meta property="og:site_name" content="Школа философии и социальных наук">\n<meta property="og:title" content="' + esc(ILDS.plain(chapter.title)) + ' — Гражданское право, глава ' + chapter.number + '">\n' +
@@ -203,21 +241,28 @@ let pub = page
   .replace('<ol><li><a href="#">Школа</a></li><li><a href="#">Школа социальных наук</a></li><li><a href="#">Гражданское право</a></li><li><a href="#">Учебник</a></li>',
     '<ol><li><a href="../../../../">Школа</a></li><li><a href="../../../">Школа социальных наук</a></li><li><a href="../../">Гражданское право</a></li><li>Учебник</li>')
   .replace('<span>Видеокурс · <b>Учебник</b> · Практикум</span>', '<span><a href="../../1-1/">Видеолекция 1.1</a> · <b>Учебник</b></span>')
-  .replace('<main>', '<main id="main">');
-if (/href="#"|proto-bar|\.\.\/hybrid\/|\.\.\/explorations\/|sch-proto:/.test(pub)) { console.error('Публикационная версия: остались служебные ссылки или ключи прототипа'); process.exit(1); }
+  .replace('<main>', '<main id="main">')
+  .replace(/(href|src)="\/school\//g, '$1="../../../../');
+if (/href="#"|proto-bar|\.\.\/hybrid\/|\.\.\/explorations\/|sch-proto:|class="review|data-review|Паспорт элемента|на утверждение|новая формулировка/.test(pub)) { console.error('Публикационная версия: остались служебные ссылки или ключи прототипа'); process.exit(1); }
 fs.mkdirSync(path.join(pubDir, 'media'), { recursive: true });
 fs.mkdirSync(assetsDir, { recursive: true });
 fs.writeFileSync(path.join(pubDir, 'index.html'), pub);
 Object.keys(media).filter((k) => media[k].status === 'verified').forEach((k) => fs.copyFileSync(path.join(here, 'media', media[k].file), path.join(pubDir, 'media', media[k].file)));
 [['../hybrid/hybrid.css', 'hybrid.css'], ['../hybrid/details.css', 'details.css'], ['../explorations/explorations.css', 'explorations.css'], ['book.css', 'book.css'],
   ['../hybrid/blocks/registry.js', 'registry.js'], ['../hybrid/blocks/behaviors.js', 'behaviors.js'], ['book.js', 'book.js']].forEach(([from, to]) => {
-  const src = fs.readFileSync(path.join(here, from), 'utf8').replace(PREFIX_FROM, PREFIX_TO);
+  let src = fs.readFileSync(path.join(here, from), 'utf8').replace(PREFIX_FROM, PREFIX_TO);
+  /* В публичной версии режима согласования нет: переключатель и параметр ?review вырезаются из скрипта. */
+  if (to === 'behaviors.js') {
+    const cut = src.replace(/\/\* -+ Режим согласования формулировок -+ \*\/[\s\S]*?(?=\/\* -+ )/, '');
+    if (cut === src) { console.error('Не найден блок режима согласования в behaviors.js'); process.exit(1); }
+    src = cut;
+  }
   fs.writeFileSync(path.join(assetsDir, to), '/* Копия ' + from.replace('../', 'prototypes/school/').replace(/^(book\.)/, 'prototypes/school/book/$1') + ' — собирается prototypes/school/book/build.js; не редактируйте здесь. */\n' + src);
 });
 
 /* ---------- 3. Схема ---------- */
 fs.mkdirSync(path.join(here, 'schema'), { recursive: true });
-const types = Object.keys(BOOK.TYPES).concat(['outcomes', 'source', 'norm', 'trap', 'takeaways', 'concepts', 'self-check', 'text', 'part']);
+const types = Object.keys(BOOK.TYPES).concat(BOOK.SHARED_TYPES);
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   title: 'Глава интерактивного учебника (schemaVersion 1)',
