@@ -194,6 +194,69 @@
     }
   }
 
+  /* ================= Маршрут темы ================= */
+
+  // Один источник правды с учебником: этап-раздел пройден, когда в прогрессе раздела
+  // отмечено «текст прочитан» (readAt), — и отметка в маршруте ставит/снимает именно её.
+  // Лаборатория пройдена, если пройден хотя бы один сценарий или ученик отметил её сам.
+  function stepDone(p, li) {
+    var id = li.getAttribute('data-step');
+    var sec = li.getAttribute('data-auto-section');
+    var lab = li.getAttribute('data-auto-lab');
+    if (sec) return !!(p.sections[sec] && p.sections[sec].readAt);
+    if (typeof p.steps[id] === 'boolean') return p.steps[id];
+    if (lab) return !!(p.labs[lab] && p.labs[lab].completed && p.labs[lab].completed.length);
+    return false;
+  }
+
+  function setStep(p, li, done) {
+    var sec = li.getAttribute('data-auto-section');
+    if (!sec) { p.steps[li.getAttribute('data-step')] = done; return; }
+    var s = p.sections[sec] || (p.sections[sec] = {});
+    if (done) { if (!s.readAt) s.readAt = new Date().toISOString(); }
+    else delete s.readAt;
+  }
+
+  function renderPath() {
+    var box = $('[data-path]');
+    if (!box) return;
+    var p = LRN.progress.get(TOPIC);
+    var steps = $$('.lrn-path__step', box);
+    var next = null, req = 0, reqDone = 0;
+    steps.forEach(function (li) {
+      var done = stepDone(p, li);
+      var input = $('[data-step-check]', li);
+      input.checked = done;
+      input.disabled = false;
+      li.classList.toggle('is-done', done);
+      if (li.classList.contains('is-required')) { req++; if (done) reqDone++; }
+      if (!done && !next && li.classList.contains('is-required')) next = li;
+    });
+    if (!next) next = steps.filter(function (li) { return !li.classList.contains('is-done'); })[0] || null;
+    steps.forEach(function (li) {
+      var here = $('.lrn-path__here', li);
+      var isNext = li === next;
+      li.classList.toggle('is-next', isNext);
+      here.textContent = isNext ? (reqDone || $$('.is-done', box).length ? 'следующий шаг' : 'начните здесь') : '';
+    });
+    var count = $('[data-path-count]', box);
+    if (count) count.textContent = req && reqDone === req ? 'Обязательная часть пройдена ✓' : 'Пройдено: ' + reqDone + ' из ' + req;
+  }
+
+  function initPath() {
+    var box = $('[data-path]');
+    if (!box) return;
+    box.addEventListener('change', function (e) {
+      var id = e.target.getAttribute('data-step-check');
+      if (!id) return;
+      var li = e.target.closest('[data-step]');
+      LRN.progress.update(TOPIC, function (p) { setStep(p, li, e.target.checked); });
+      renderPath();
+      renderProgress();
+    });
+    renderPath();
+  }
+
   function initReading() {
     var article = $('[data-article]');
     if (!article || !SECTION) return;
@@ -235,14 +298,14 @@
     measure();
 
     // Нижняя панель на телефоне прячется при прокрутке вниз и возвращается при прокрутке вверх.
-    var bar = document.querySelector('.lrn-bottombar');
-    if (bar) {
+    var bottomBar = $('.lrn-bottombar');
+    if (bottomBar) {
       var lastY = window.scrollY;
       window.addEventListener('scroll', function () {
         var y = window.scrollY, dy = y - lastY;
         if (Math.abs(dy) < 8) return;
         var nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
-        bar.classList.toggle('is-hidden', dy > 0 && y > 160 && !nearEnd);
+        bottomBar.classList.toggle('is-hidden', dy > 0 && y > 160 && !nearEnd);
         lastY = y;
       }, { passive: true });
     }
@@ -687,7 +750,8 @@
     initVideo();
     initReading();
     renderProgress();
-    LRN.store.subscribe(function (name, value, info) { if (info && info.external && name === 'topic:' + TOPIC) renderProgress(); });
+    initPath();
+    LRN.store.subscribe(function (name, value, info) { if (info && info.external && name === 'topic:' + TOPIC) { renderProgress(); renderPath(); } });
     doc.documentElement.classList.add('lrn-js');
   }
 

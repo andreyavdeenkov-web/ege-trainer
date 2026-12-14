@@ -109,7 +109,7 @@
   /* ---------- Прогресс темы ---------- */
 
   function emptyTopic(topicId) {
-    return { schemaVersion: 1, topicId: topicId, updatedAt: null, lastSection: null, sections: {}, blocks: {}, labs: {} };
+    return { schemaVersion: 1, topicId: topicId, updatedAt: null, lastSection: null, sections: {}, blocks: {}, labs: {}, steps: {} };
   }
 
   function validTopic(value, topicId) {
@@ -120,7 +120,9 @@
   var progress = {
     get: function (topicId) {
       var value = store.load('topic:' + topicId);
-      return validTopic(value, topicId) ? value : emptyTopic(topicId);
+      if (!validTopic(value, topicId)) return emptyTopic(topicId);
+      if (!value.steps) value.steps = {}; // отметки маршрута темы (появились позже остальных полей)
+      return value;
     },
     /** Изменение с повторным чтением: не затирает то, что успела записать другая вкладка. */
     update: function (topicId, fn) {

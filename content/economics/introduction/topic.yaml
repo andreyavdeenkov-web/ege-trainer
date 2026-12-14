@@ -16,6 +16,23 @@ book:
     - { id: levels, number: 5, title: Уровни и субъекты экономики, sticker: Микро · макро, file: book/05-levels.md, status: draft }
     - { id: factors, number: 6, title: Факторы производства и факторные доходы, sticker: Ресурсы · доходы, file: book/06-factors.md, status: draft }
     - { id: practicum, number: 7, title: Итоговый практикум, sticker: Отдельный блок, status: planned }
+# Маршрут изучения темы на её странице: порядок этапов задаётся здесь.
+# kind: section (ref — id раздела), lab (ref — id лаборатории), video, practicum, sources, diary.
+# required: false — дополнительный этап; time — минуты (для разделов считается само).
+# Неопубликованный материал в маршруте не показывается и обязательным не бывает; после публикации встанет на своё место.
+path:
+  intro: Идите по этапам сверху вниз. Обязательные этапы — минимум для освоения темы, дополнительные помогают закрепить материал. Отмечайте пройденное — отметки сохраняются в этом браузере.
+  steps:
+    - { kind: section, ref: why-choose }
+    - { kind: section, ref: economy }
+    - { kind: section, ref: choice, required: false, note: Пока демонстрационный текст }  # обязательным станет после замены текста авторским
+    - { kind: lab, ref: choice, required: false, note: Практика к разделу 2 }
+    - { kind: video, required: false }
+    - { kind: section, ref: ppf }
+    - { kind: section, ref: science }
+    - { kind: section, ref: levels }
+    - { kind: section, ref: factors }
+    - { kind: practicum }
 resources:
   video: video.yaml
   labs: [labs/choice.yaml]
