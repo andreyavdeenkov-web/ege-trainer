@@ -84,10 +84,13 @@ test('раздел на компьютере: упражнение, схема, 
   await lab.getByRole('button', { name: 'Нет, только лучшая альтернатива' }).click();
   await assert.doesNotReject(lab.locator('.lab-trap__fb.is-right').waitFor());
 
-  // Видео: момент лекции открывает плеер или сообщение, что запись готовится.
-  await page.locator('.lrn-vm a, .lrn-vm button').first().click();
-  await assert.doesNotReject(page.locator('dialog[open]').waitFor());
-  await page.keyboard.press('Escape');
+  // Видео: момент лекции открывает плеер. Пока тайм-коды скрыты (showMoments: false), ссылок на фрагменты нет.
+  const momentLinks = page.locator('.lrn-vm a, .lrn-vm button, .lrn-h-video');
+  if (await momentLinks.count()) {
+    await momentLinks.first().click();
+    await assert.doesNotReject(page.locator('dialog[open]').waitFor());
+    await page.keyboard.press('Escape');
+  }
 
   // Прогресс сохранён и экспортируется.
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('learn:v1:topic:econ-intro')));

@@ -84,6 +84,8 @@ function normalizeVideo(v) {
     const full = path.join(ROOT, wb.file);
     v.workbook = { title: wb.title || 'Рабочий конспект лекции', file: wb.file, exists: fs.existsSync(full), size: fs.existsSync(full) ? fs.statSync(full).size : 0 };
   } else v.workbook = null;
+  v.posterExists = !v.poster || fs.existsSync(path.join(ROOT, v.poster));
+  v.showMoments = v.showMoments !== false;
   return v;
 }
 
@@ -124,7 +126,8 @@ function resolver(topic, page) {
       if (!id) return { href: rel(page, P.video(topic)), title: topic.video.title };
       const m = topic.video.moments.find((x) => x.id === id);
       if (!m) return null;
-      return { href: rel(page, P.video(topic)) + '#' + m.id, title: m.title, time: m.at, id: m.id };
+      // Скрытые тайм-коды (showMoments: false): ссылка существует, но на страницах не показывается.
+      return { href: rel(page, P.video(topic)) + '#' + m.id, title: m.title, time: m.at, id: m.id, hidden: !topic.video.showMoments };
     }
     if (kind === 'lab') {
       const l = topic.labs.find((x) => x.id === id);
@@ -192,6 +195,7 @@ function validate(site) {
           if (!VIDEO_PLATFORMS.includes(p)) errors.push(`${topic.id}/video: sources — площадки ${VIDEO_PLATFORMS.join(', ')}, а не ${p}`);
           else if (v.rawSources[p] && !LRN.videoSource(p, v.rawSources[p])) errors.push(`${topic.id}/video: sources.${p} — не удалось распознать ссылку ${v.rawSources[p]}`);
         });
+        if (!v.posterExists) errors.push(`${topic.id}/video: poster — нет файла ${v.poster}`);
         if (v.workbook && !v.workbook.exists) errors.push(`${topic.id}/video: workbook — нет файла ${v.workbook.file}`);
         if (v.workbook && !/\.pdf$/i.test(v.workbook.file)) errors.push(`${topic.id}/video: workbook — нужен PDF`);
         v.moments.forEach((m) => {
@@ -384,7 +388,7 @@ function topicData(site, topic, page) {
       term: c.term, definition: c.definition, href: rel(page, P.glossary(course)) + '#' + c.id
     }])),
     video: topic.video && {
-      sources: topic.video.sources, title: topic.video.title,
+      sources: topic.video.sources, title: topic.video.title, poster: topic.video.poster ? rel(page, topic.video.poster) : null,
       href: rel(page, P.video(topic)),
       moments: Object.fromEntries(topic.video.moments.map((m) => [m.id, {
         at: m.at, sec: LRN.parseTime(m.at), title: m.title,
@@ -482,7 +486,7 @@ function sectionPage(site, topic, s) {
         <p class="lrn-hero__lead">${LRN.inline(meta.lead, ctx)}</p>
         <ul class="lrn-hero__meta">
           <li>≈ ${minutes} ${plural(minutes, 'минута', 'минуты', 'минут')} чтения</li>
-          ${moment ? `<li><a class="lrn-hero__video" href="${esc(moment.href)}" data-moment="${esc(meta.moment)}"><span aria-hidden="true">▶</span> Эта тема в видеолекции · с ${esc(moment.time)}</a></li>` : ''}
+          ${moment && !moment.hidden ? `<li><a class="lrn-hero__video" href="${esc(moment.href)}" data-moment="${esc(meta.moment)}"><span aria-hidden="true">▶</span> Эта тема в видеолекции · с ${esc(moment.time)}</a></li>` : ''}
           ${labs.length ? `<li><a href="#${labs[0].id}">Лаборатория в разделе</a></li>` : ''}
         </ul>
         ${meta.goals ? `<details class="lrn-goals" open><summary><span class="lrn-sticker lrn-sticker--ink">Цели раздела</span><span class="lrn-goals__hint">После раздела вы сможете</span></summary><ul>${meta.goals.map((g) => `<li>${LRN.inline(g, ctx)}</li>`).join('')}</ul></details>` : ''}
@@ -807,17 +811,20 @@ function workbookCard(v, page) {
 function lectureBlock(topic, page) {
   const v = topic.video;
   if (!v || (!v.ready && !v.workbook)) return '';
+  // Рядом с плеером — конспект и ссылка на тайм-коды (пока тайм-коды скрыты, ссылки нет).
+  const side = [workbookCard(v, page),
+    v.showMoments ? `<a class="lrn-lecture__more" href="${rel(page, P.video(topic))}">${icon(page, 'video', 'lrn-lecture__more-icon', 32)}<span><strong>Тайм-коды лекции</strong><span>Фрагменты и связи с параграфами учебника</span></span></a>` : ''
+  ].filter(Boolean).join('\n          ');
   return `<section class="lrn-band lrn-lecture" id="lecture" aria-labelledby="lecture-title">
       <h2 class="lrn-band__title" id="lecture-title">Видеолекция <span class="lrn-accent">темы</span></h2>
-      <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}">
+      <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}${side ? '' : ' is-noside'}">
         ${v.ready ? `<div class="lrn-lecture__main">
           <div class="lrn-player lrn-player--inline" data-player data-player-inline></div>
           ${videoSwitch(v)}
         </div>` : ''}
-        <div class="lrn-lecture__side">
-          ${workbookCard(v, page)}
-          <a class="lrn-lecture__more" href="${rel(page, P.video(topic))}">${icon(page, 'video', 'lrn-lecture__more-icon', 32)}<span><strong>Тайм-коды лекции</strong><span>Фрагменты и связи с параграфами учебника</span></span></a>
-        </div>
+        ${side ? `<div class="lrn-lecture__side">
+          ${side}
+        </div>` : ''}
       </div>
     </section>`;
 }
@@ -872,7 +879,7 @@ function labPage(site, topic, lab) {
       usedIn.push(`<li><a href="${rel(page, P.section(topic, s))}#${b.id}">Учебник · раздел ${s.number}. ${esc(s.title)}</a></li>`);
     });
   });
-  (topic.video ? topic.video.moments : []).filter((m) => m.anchor && topic.sections.some((s) => s.doc && LRN.blocks.collectIds(s.doc.blocks).includes(m.anchor) && s.doc.blocks.some((b) => b.type === 'lab' && b.id === m.anchor)))
+  (topic.video && topic.video.showMoments ? topic.video.moments : []).filter((m) => m.anchor && topic.sections.some((s) => s.doc && LRN.blocks.collectIds(s.doc.blocks).includes(m.anchor) && s.doc.blocks.some((b) => b.type === 'lab' && b.id === m.anchor)))
     .forEach((m) => usedIn.push(`<li><a href="${rel(page, P.video(topic))}#${m.id}" data-moment="video/${m.id}">Видеолекция · ${esc(m.at)} · ${esc(m.title)}</a></li>`));
   const html = `  <main class="lrn-page lrn-page--narrow" id="main" tabindex="-1">
     ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Лаборатории', P.topic(topic) + '#path'], [lab.title]])}
@@ -898,25 +905,10 @@ function labPage(site, topic, lab) {
   });
 }
 
-function videoPage(site, topic) {
-  const page = P.video(topic);
-  const course = topic.course;
+function momentsList(topic, page) {
   const v = topic.video;
   const ref = resolver(topic, page);
-  const html = `  <main class="lrn-page" id="main" tabindex="-1">
-    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Видеолекция']])}
-    <header class="lrn-pagehead">
-      <span class="lrn-sticker lrn-sticker--violet">Видеолекция</span>
-      <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
-      <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию. Фрагменты лекции связаны с разделами учебника.</p>
-    </header>
-    <div class="lrn-videopage">
-      <div class="lrn-videopage__main">
-        <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
-        ${videoSwitch(v)}
-        ${workbookCard(v, page)}
-      </div>
-      <section class="lrn-moments" aria-labelledby="mom-title">
+  return `<section class="lrn-moments" aria-labelledby="mom-title">
         <h2 id="mom-title" class="lrn-moments__title">Фрагменты лекции</h2>
         <ol class="lrn-moments__list">
           ${v.moments.map((m) => {
@@ -929,7 +921,28 @@ function videoPage(site, topic) {
           </li>`;
           }).join('\n          ')}
         </ol>
-      </section>
+      </section>`;
+}
+
+function videoPage(site, topic) {
+  const page = P.video(topic);
+  const course = topic.course;
+  const v = topic.video;
+  const ref = resolver(topic, page);
+  const html = `  <main class="lrn-page" id="main" tabindex="-1">
+    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Видеолекция']])}
+    <header class="lrn-pagehead">
+      <span class="lrn-sticker lrn-sticker--violet">Видеолекция</span>
+      <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
+      <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию.${v.showMoments ? ' Фрагменты лекции связаны с разделами учебника.' : ''}</p>
+    </header>
+    <div class="lrn-videopage${v.showMoments ? '' : ' is-single'}">
+      <div class="lrn-videopage__main">
+        <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
+        ${videoSwitch(v)}
+        ${workbookCard(v, page)}
+      </div>
+      ${v.showMoments ? momentsList(topic, page) : ''}
     </div>
   </main>`;
   return layout(site, page, {

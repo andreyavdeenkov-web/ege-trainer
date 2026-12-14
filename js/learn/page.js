@@ -731,6 +731,9 @@
     b.className = 'lrn-player__facade';
     b.innerHTML = '<span class="lrn-player__play" aria-hidden="true">▶</span><span class="lrn-player__text"><strong>Смотреть' +
       (moment ? ' с ' + LRN.esc(moment.at) : '') + '</strong><span>Видео загрузится с ' + LRN.esc(provider) + '</span></span>';
+    // Обложка ролика (poster в video.yaml) — собственная копия на сайте, без обращения к площадке до нажатия.
+    b.setAttribute('aria-label', 'Смотреть видеолекцию «' + v.title + '»' + (moment ? ' с ' + moment.at : '') + ' на ' + provider);
+    if (v.poster) { b.classList.add('has-poster'); b.style.setProperty('--poster', 'url("' + v.poster + '")'); }
     b.addEventListener('click', function () { el.dataset.consent = 'yes'; embed(); });
     el.appendChild(b);
   }

@@ -55,7 +55,7 @@
       var video = '';
       if (b.moment) {
         var m = ctx.ref(b.moment);
-        if (m) {
+        if (m && !m.hidden) {
           video = '<a class="lrn-h-video" href="' + esc(m.href) + '" data-moment="' + esc(b.moment) + '">' +
             '<span aria-hidden="true">▶</span> ' + esc(m.time) + '<span class="visually-hidden"> — этот фрагмент в видеолекции</span></a>';
         }
@@ -376,6 +376,7 @@
     },
     render: function (b, ctx) {
       var m = ctx.ref(b.moment);
+      if (!m || m.hidden) return '';
       return '<aside class="lrn-vm"' + idAttr(b) + '>' +
         '<a class="lrn-vm__link" href="' + esc(m.href) + '" data-moment="' + esc(b.moment) + '">' +
         '<span class="lrn-vm__play" aria-hidden="true">▶</span>' +

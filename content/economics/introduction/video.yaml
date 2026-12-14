@@ -4,14 +4,18 @@
 #   youtube: id ролика или ссылка (youtu.be/…, youtube.com/watch?v=…);
 #   vk: ссылка на ролик в VK Видео (vkvideo.ru/video-123_456) или код для встраивания (video_ext.php?oid=…&id=…&hash=…);
 #   rutube: id ролика. Площадка без ссылки в плеере не показывается.
-# workbook — рабочий конспект лекции в PDF: путь от корня сайта, например assets/learn/workbooks/econ-intro.pdf.
-# Тайм-коды в прототипе условные.
+# Первая площадка в списке открывается по умолчанию; выбор ученика запоминается.
+# poster — обложка плеера (путь от корня сайта); без неё плеер показывает фирменный фон.
+# workbook — рабочий конспект лекции в PDF: путь от корня сайта, например assets/media/econ-intro/econ-intro-workbook.pdf.
+# showMoments: false — тайм-коды (moments) не показываются ни на сайте, ни в учебнике, пока не заданы реальные.
 id: lecture
-title: Введение в экономику — видеолекция
+title: Что такое экономика?
 sources:
-  youtube: null
-  vk: null
+  youtube: https://www.youtube.com/watch?v=lxSrz5nGOWo
+  vk: https://vkvideo.ru/video-190929564_456239124
+poster: assets/media/econ-intro/lecture-what-is-economics.jpg  # оригинальная обложка ролика на YouTube
 workbook: null
+showMoments: false  # тайм-коды ниже условные; включить, когда будут реальные
 duration: "—"
 moments:
   - { id: m-start, at: "00:00", title: "Задача на старте: наушники или горы?", section: why-choose }
