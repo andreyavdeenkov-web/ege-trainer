@@ -561,7 +561,13 @@ function videoDialog() {
 /* ---------- Маршрут изучения темы ---------- */
 
 // Виды этапов маршрута (topic.yaml → path.steps) и их объёмные иконки.
-const PATH_KINDS = { section: 'book', video: 'video', lab: 'lab', practicum: 'practicum', sources: 'library', diary: 'diary' };
+// Виды этапов маршрута и их иконки. book и labs — группы: учебник со всеми параграфами главы
+// и все лаборатории темы; section и lab — отдельный параграф или лаборатория.
+const PATH_KINDS = { book: 'book', labs: 'lab', section: 'book', lab: 'lab', video: 'video', practicum: 'practicum', sources: 'library', diary: 'diary' };
+const GROUP_TITLES = { book: 'Интерактивный учебник', labs: 'Лаборатории' };
+const GROUP_LABELS = { book: 'Изучено', labs: 'Пройдено' };
+// Группа длиннее этого числа элементов сворачивается в раскрывающийся список.
+const GROUP_OPEN_MAX = 3;
 
 const readingMinutes = (s) => Math.max(1, Math.round(words(s.doc.blocks) / 170));
 
@@ -578,6 +584,11 @@ function pathErrors(topic) {
     if (st.kind === 'section' && !topic.sections.some((x) => x.id === st.ref)) out.push(`${at}: нет раздела ${st.ref}`);
     if (st.kind === 'lab' && !topic.labs.some((x) => x.id === st.ref)) out.push(`${at}: нет лаборатории ${st.ref}`);
     if (st.time !== undefined && !(Number.isInteger(st.time) && st.time > 0)) out.push(`${at}: time — число минут`);
+    Object.keys(st.items || {}).forEach((ref) => {
+      if (st.kind === 'book' && !topic.sections.some((x) => x.id === ref && x.file)) out.push(`${at}: items — нет параграфа ${ref}`);
+      if (st.kind === 'labs' && !topic.labs.some((x) => x.id === ref)) out.push(`${at}: items — нет лаборатории ${ref}`);
+      if (st.kind !== 'book' && st.kind !== 'labs') out.push(`${at}: items бывают только у book и labs`);
+    });
   });
   return out;
 }
@@ -586,24 +597,44 @@ function stepId(st) { return st.id || `${st.kind}-${st.ref || st.kind}`; }
 
 /**
  * Этапы маршрута для страницы. Этап доступен, только если материал опубликован;
- * недоступный этап не бывает обязательным и не показывается, пока материал не опубликован.
+ * недоступный этап показывается как «готовится» и обязательным не бывает.
+ * У групп (book, labs) — children; id детей совпадают с id одиночных этапов section/lab,
+ * поэтому отметки, сделанные раньше, сохраняются.
  */
 function pathSteps(topic, page) {
+  const sectionLeaf = (x, o = {}) => {
+    const pub = x.status === 'published';
+    return { id: `section-${x.id}`, kind: 'section', icon: 'book', number: x.number, title: o.title || x.title, sticker: x.sticker || '',
+      href: pub ? rel(page, P.section(topic, x)) : null, minutes: pub ? o.time || readingMinutes(x) : null, note: o.note || '',
+      available: pub, required: pub && o.required !== false, auto: { section: x.id } };
+  };
+  const labLeaf = (l, o = {}) => ({ id: `lab-${l.id}`, kind: 'lab', icon: 'lab', title: o.title || l.title, sticker: '',
+    href: rel(page, P.lab(topic, l)), minutes: o.time || null, note: o.note || '', available: true, required: o.required !== false, auto: { lab: l.id } });
   return ((topic.path && topic.path.steps) || []).map((st) => {
+    const base = { id: stepId(st), kind: st.kind, icon: PATH_KINDS[st.kind], note: st.note || '', auto: {} };
+    if (st.kind === 'book' || st.kind === 'labs') {
+      const items = st.items || {};
+      const children = st.kind === 'book'
+        ? topic.sections.filter((x) => x.file).map((x) => sectionLeaf(x, { required: st.required, ...items[x.id] }))
+        : topic.labs.map((l) => labLeaf(l, { required: st.required, ...items[l.id] }));
+      const ready = children.filter((c) => c.available);
+      const req = ready.filter((c) => c.required);
+      const timed = req.length ? req : ready;
+      return { ...base, group: true, title: st.title || GROUP_TITLES[st.kind], label: GROUP_LABELS[st.kind], children,
+        href: ready.length ? ready[0].href : null, available: ready.length > 0, required: req.length > 0,
+        minutes: st.time || (timed.length && timed.every((c) => c.minutes) ? timed.reduce((a, c) => a + c.minutes, 0) : null) };
+    }
+    if (st.kind === 'section') {
+      const leaf = sectionLeaf(topic.sections.find((y) => y.id === st.ref), st);
+      return { ...leaf, id: base.id, title: st.title || `Параграф ${leaf.number}. ${leaf.title}` };
+    }
+    if (st.kind === 'lab') {
+      const leaf = labLeaf(topic.labs.find((y) => y.id === st.ref), st);
+      return { ...leaf, id: base.id, title: st.title || `Лаборатория «${leaf.title}»` };
+    }
     let title = st.title;
     let href = null;
-    let minutes = st.time || null;
-    const auto = {};
-    if (st.kind === 'section') {
-      const x = topic.sections.find((y) => y.id === st.ref);
-      title = title || `Раздел ${x.number}. ${x.title}`;
-      if (x.status === 'published') { href = rel(page, P.section(topic, x)); minutes = minutes || readingMinutes(x); auto.section = x.id; }
-    } else if (st.kind === 'lab') {
-      const l = topic.labs.find((y) => y.id === st.ref);
-      title = title || `Лаборатория «${l.title}»`;
-      href = rel(page, P.lab(topic, l));
-      auto.lab = l.id;
-    } else if (st.kind === 'video') {
+    if (st.kind === 'video') {
       title = title || 'Видеолекция';
       if (topic.video && topic.video.videoId) href = rel(page, P.video(topic));
     } else {
@@ -611,37 +642,91 @@ function pathSteps(topic, page) {
       title = title || (r && r.title) || st.kind;
       if (r && r.href) href = r.href;
     }
-    return { id: stepId(st), kind: st.kind, icon: PATH_KINDS[st.kind], title, href, minutes, note: st.note || '',
-      available: Boolean(href), required: Boolean(href) && st.required !== false, auto };
+    return { ...base, title, href, minutes: st.time || null, available: Boolean(href), required: Boolean(href) && st.required !== false };
   });
+}
+
+/** Листья маршрута — то, что ученик отмечает: одиночные этапы и элементы групп. */
+function pathLeaves(steps) {
+  return steps.flatMap((x) => (x.group ? x.children : [x]));
 }
 
 function pathBlock(topic, page, ctx) {
   const steps = pathSteps(topic, page);
   if (!steps.length) return '';
-  const ready = steps.filter((x) => x.available);
-  const required = ready.filter((x) => x.required);
+  const leaves = pathLeaves(steps).filter((x) => x.available);
+  const required = leaves.filter((x) => x.required);
   const total = required.every((x) => x.minutes) ? required.reduce((a, x) => a + x.minutes, 0) : 0;
-  const first = required[0] || ready[0];
-  const row = (x, i) => `<li class="lrn-path__step${x.required ? ' is-required' : ' is-optional'}${x === first ? ' is-next' : ''}" data-step="${x.id}"${x.auto.section ? ` data-auto-section="${x.auto.section}"` : ''}${x.auto.lab ? ` data-auto-lab="${x.auto.lab}"` : ''}>
+  const cls = (x) => (x.available ? (x.required ? ' is-required' : ' is-optional') : ' is-planned');
+  const auto = (x) => (x.auto.section ? ` data-auto-section="${x.auto.section}"` : '') + (x.auto.lab ? ` data-auto-lab="${x.auto.lab}"` : '');
+  const tag = (x) => (!x.available ? '<span class="lrn-sticker lrn-sticker--paper">готовится</span>'
+    : x.required ? '<span class="lrn-sticker lrn-sticker--lime">обязательно</span>' : '<span class="lrn-sticker lrn-sticker--paper">дополнительно</span>');
+  const title = (x, c) => (x.href ? `<a class="${c}" href="${x.href}">${esc(x.title)}</a>` : `<span class="${c}">${esc(x.title)}</span>`);
+  const check = (x, word) => (x.available ? `<label class="lrn-path__check"><input type="checkbox" data-step-check="${x.id}" disabled><span>${word}</span></label>` : '');
+  const note = (x) => (x.note ? `<span class="lrn-path__note">${LRN.inline(x.note, ctx)}</span>` : '');
+
+  const sub = (x, parent) => `<li class="lrn-path__sub-item${cls(x)}" data-step="${x.id}"${auto(x)}>
+              ${x.kind === 'section' ? `<span class="lrn-num">${x.number}</span>` : icon(page, x.icon, 'lrn-path__subicon', 32)}
+              <span class="lrn-path__body">
+                ${title(x, 'lrn-path__subtitle')}
+                <span class="lrn-path__meta">${x.available && !x.required && parent.required ? tag(x) : ''}${!x.available ? '<span class="lrn-path__soon">готовится</span>' : ''}${x.available && x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}${x.auto.section && x.available ? `<span class="lrn-path__status" data-route-status="${x.auto.section}"></span>` : ''}<span class="lrn-path__here" aria-hidden="true"></span></span>
+                ${note(x)}
+              </span>
+              ${x.auto.section && x.available ? `<span class="lrn-ring" data-ring="${x.auto.section}" aria-hidden="true"></span>` : '<span></span>'}
+              ${check(x, x.kind === 'section' ? 'прочитан' : 'пройдено')}
+            </li>`;
+
+  const groupBody = (x) => {
+    const list = `<ol class="lrn-path__sub">
+            ${x.children.map((c) => sub(c, x)).join('\n            ')}
+          </ol>`;
+    if (x.children.length <= GROUP_OPEN_MAX) return `<div class="lrn-path__more">${list}</div>`;
+    const ready = x.children.filter((c) => c.available).length;
+    const soon = x.children.length - ready;
+    const what = x.kind === 'book' ? plural(x.children.length, 'параграф', 'параграфа', 'параграфов') : plural(x.children.length, 'элемент', 'элемента', 'элементов');
+    return `<details class="lrn-path__more">
+          <summary><span class="lrn-path__more-open">Все ${x.children.length} ${what}</span><span class="lrn-path__more-close">Свернуть список</span>${soon ? `<span class="lrn-path__more-meta">опубликовано ${ready}, ${plural(soon, 'готовится', 'готовятся', 'готовятся')} ${soon}</span>` : ''}</summary>
+          ${list}
+        </details>`;
+  };
+
+  const row = (x, i) => `<li class="lrn-path__step${cls(x)}${x.group ? ' is-group' : ''}" data-step="${x.id}"${x.group ? ` data-group="${x.kind}"` : ''}${auto(x)}${x.kind === 'book' ? ' id="book"' : ''}>
           <span class="lrn-path__n" aria-hidden="true">${i + 1}</span>
           ${icon(page, x.icon, 'lrn-path__icon', 44)}
           <span class="lrn-path__body">
-            <a class="lrn-path__title" href="${x.href}">${esc(x.title)}</a>
-            <span class="lrn-path__meta">${x.required ? '<span class="lrn-sticker lrn-sticker--lime">обязательно</span>' : '<span class="lrn-sticker lrn-sticker--paper">дополнительно</span>'}${x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}<span class="lrn-path__here" aria-hidden="true">${x === first ? 'начните здесь' : ''}</span></span>
-            ${x.note ? `<span class="lrn-path__note">${LRN.inline(x.note, ctx)}</span>` : ''}
+            ${title(x, 'lrn-path__title')}
+            <span class="lrn-path__meta">${tag(x)}${x.available && x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}${x.group ? `<span class="lrn-path__progress" data-group-count data-label="${x.label}"></span>` : ''}<span class="lrn-path__here" aria-hidden="true"></span></span>
+            ${note(x)}
           </span>
-          <label class="lrn-path__check"><input type="checkbox" data-step-check="${x.id}" disabled><span>пройдено</span></label>
+          ${x.group ? '' : check(x, 'пройдено')}
+          ${x.group ? groupBody(x) : ''}
         </li>`;
+
   return `<section class="lrn-band lrn-path" id="path" aria-labelledby="path-title" data-path>
       <div class="lrn-path__head">
         <h2 class="lrn-band__title" id="path-title">Ваш маршрут <span class="lrn-accent">изучения темы</span></h2>
-        <p class="lrn-path__summary"><span>Обязательных этапов: ${required.length}${total ? ` · ≈ ${total} мин` : ''}</span><span class="lrn-path__count" data-path-count aria-live="polite"></span></p>
+        <p class="lrn-path__summary"><span>Обязательных шагов: ${required.length}${total ? ` · ≈ ${total} мин` : ''}</span><span class="lrn-path__count" data-path-count aria-live="polite"></span></p>
       </div>
       ${topic.path.intro ? `<p class="lrn-path__intro">${LRN.inline(topic.path.intro, ctx)}</p>` : ''}
       <ol class="lrn-path__list">
-        ${ready.map(row).join('\n        ')}
+        ${steps.map(row).join('\n        ')}
       </ol>
+    </section>`;
+}
+
+/** Справочные инструменты курса — отдельно от маршрута: к ним обращаются по ходу всего обучения. */
+function toolsBlock(course, page) {
+  const tools = [];
+  if (course.glossary.length) {
+    const n = course.glossary.length;
+    tools.push(`<a class="lrn-res" href="${rel(page, P.glossary(course))}">${icon(page, 'idea', 'lrn-res__icon', 56)}<span class="lrn-res__title">Словарь понятий курса</span><span class="lrn-res__text">${n} ${plural(n, 'понятие', 'понятия', 'понятий')} · те же определения всплывают при чтении учебника</span></a>`);
+  }
+  if (!tools.length) return '';
+  return `<section class="lrn-band" aria-labelledby="tools-title">
+      <h2 class="lrn-band__title" id="tools-title">Справочные <span class="lrn-accent">инструменты</span></h2>
+      <div class="lrn-res-grid">
+        ${tools.join('\n        ')}
+      </div>
     </section>`;
 }
 
@@ -649,11 +734,7 @@ function topicPage(site, topic) {
   const page = P.topic(topic);
   const course = topic.course;
   const ctx = renderCtx(site, topic, page, []);
-  const res = topic.resources;
   const first = topic.sections.find((x) => x.status === 'published');
-  const card = (iconName, title, text, href, extra = '') => href
-    ? `<a class="lrn-res" href="${href}">${icon(page, iconName, 'lrn-res__icon', 56)}<span class="lrn-res__title">${title}</span><span class="lrn-res__text">${text}</span>${extra}</a>`
-    : `<div class="lrn-res is-planned">${icon(page, iconName, 'lrn-res__icon', 56)}<span class="lrn-res__title">${title}</span><span class="lrn-res__text">${text}</span><span class="lrn-res__soon">готовится</span></div>`;
   const html = `  <main class="lrn-page" id="main" tabindex="-1">
     <section class="lrn-cover">
       ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title]])}
@@ -671,29 +752,7 @@ function topicPage(site, topic) {
 
     ${pathBlock(topic, page, ctx)}
 
-    <section class="lrn-band" aria-labelledby="res-title">
-      <h2 class="lrn-band__title" id="res-title">Ресурсы <span class="lrn-accent">темы</span></h2>
-      <div class="lrn-res-grid">
-        ${card('book', 'Интерактивный учебник', `${topic.sections.length} разделов · текст, схемы, упражнения`, first ? '#book' : null)}
-        ${card('video', 'Видеолекция', topic.video && topic.video.videoId ? 'Лекция с тайм-кодами разделов' : 'Тайм-коды и связи с учебником; ссылка на видео — скоро', topic.video ? rel(page, P.video(topic)) : null)}
-        ${topic.labs.map((l) => card('lab', `Лаборатория «${esc(l.title)}»`, LRN.inline(l.lead || '', ctx), rel(page, P.lab(topic, l)))).join('')}
-        ${card('practicum', res.practicum ? esc(res.practicum.title) : 'Практикум', 'Фундаментальный учебный практикум по теме', null)}
-        ${card('library', res.sources ? esc(res.sources.title) : 'Первоисточники', 'Фрагменты текстов и вопросы к ним', null)}
-        ${card('diary', res.diary ? esc(res.diary.title) : 'Дневник', 'Рефлексия и записи по ходу обучения', null)}
-      </div>
-    </section>
-
-    <section class="lrn-band" id="book" aria-labelledby="route-title">
-      <h2 class="lrn-band__title" id="route-title">Маршрут <span class="lrn-accent">учебника</span></h2>
-      <ol class="lrn-route">
-        ${topic.sections.map((x) => {
-          const inner = `<span class="lrn-num">${x.number}</span><span class="lrn-route__title">${esc(x.title)}</span>` +
-            (x.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-route__sticker">${esc(x.sticker)}</span>` : '') +
-            (x.status === 'published' ? `<span class="lrn-route__status" data-route-status="${x.id}"></span>` : '<span class="lrn-route__soon">готовится</span>');
-          return `<li class="lrn-route__item${x.status !== 'published' ? ' is-planned' : ''}${x.id === 'practicum' ? ' is-separate' : ''}">${x.status === 'published' ? `<a href="${rel(page, P.section(topic, x))}">${inner}</a>` : `<span>${inner}</span>`}</li>`;
-        }).join('\n        ')}
-      </ol>
-    </section>
+    ${toolsBlock(course, page)}
 
     <section class="lrn-band lrn-band--exam" aria-labelledby="exam-title">
       <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
@@ -720,7 +779,7 @@ function labPage(site, topic, lab) {
   (topic.video ? topic.video.moments : []).filter((m) => m.anchor && topic.sections.some((s) => s.doc && LRN.blocks.collectIds(s.doc.blocks).includes(m.anchor) && s.doc.blocks.some((b) => b.type === 'lab' && b.id === m.anchor)))
     .forEach((m) => usedIn.push(`<li><a href="${rel(page, P.video(topic))}#${m.id}" data-moment="video/${m.id}">Видеолекция · ${esc(m.at)} · ${esc(m.title)}</a></li>`));
   const html = `  <main class="lrn-page lrn-page--narrow" id="main" tabindex="-1">
-    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Лаборатории', P.topic(topic) + '#res-title'], [lab.title]])}
+    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Лаборатории', P.topic(topic) + '#path'], [lab.title]])}
     <header class="lrn-pagehead">
       <span class="lrn-sticker lrn-sticker--violet">Лаборатория</span>
       <h1 class="lrn-pagehead__title">${esc(lab.title)}</h1>
@@ -909,4 +968,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, P, rel, pathSteps, pathErrors };
+module.exports = { build, load, validate, P, rel, pathSteps, pathErrors, pathLeaves };
