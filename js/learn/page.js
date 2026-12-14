@@ -233,6 +233,19 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
     window.addEventListener('resize', measure);
     measure();
+
+    // Нижняя панель на телефоне прячется при прокрутке вниз и возвращается при прокрутке вверх.
+    var bar = document.querySelector('.lrn-bottombar');
+    if (bar) {
+      var lastY = window.scrollY;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, dy = y - lastY;
+        if (Math.abs(dy) < 8) return;
+        var nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+        bar.classList.toggle('is-hidden', dy > 0 && y > 160 && !nearEnd);
+        lastY = y;
+      }, { passive: true });
+    }
   }
 
   /* ================= Всплывающие определения ================= */
