@@ -1135,3 +1135,21 @@ kbd {
 .statement.status-missed .statement__action { color: var(--warn); background: none; }
 .statement.status-skip .statement__action { color: var(--right); background: none; font-weight: 600; }
 .statement__verdict + .statement__explanation { margin-top: 8px; }
+
+/* Ссылка на школу (учебник) со стартового экрана тренажёра */
+.site-nav__link--school { color: var(--primary); }
+.school-promo {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 20px; padding: 14px 18px;
+  border: 2px solid #29213D; border-radius: 16px; background: #F2F5C9; color: #29213D;
+  text-decoration: none; box-shadow: 4px 4px 0 #29213D; transition: transform .12s ease, box-shadow .12s ease;
+}
+.school-promo:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #29213D; }
+.school-promo:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.school-promo__tag {
+  flex: none; padding: 4px 10px 3px; border-radius: 3px; background: #6046E0; color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; transform: rotate(-3deg);
+}
+.school-promo__text { display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.35; }
+.school-promo__text strong { font-size: 16px; }
+.school-promo__go { margin-left: auto; font-size: 22px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .school-promo { transition: none; } }

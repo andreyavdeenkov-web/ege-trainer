@@ -1,0 +1,24 @@
+# Тема (модуль) курса. Ресурсы темы описаны один раз и доступны из нескольких
+# точек навигации: хаб темы, раздел учебника, каталог лабораторий.
+id: econ-intro
+slug: introduction
+number: 1
+title: Введение в экономику
+lead: Хозяйство и наука · выбор и его цена · КПВ · уровни и субъекты · факторы производства
+stickers: [Выбор, Ресурсы]
+book:
+  sections:
+    - { id: why-choose, number: 0, title: Почему нам приходится выбирать?, file: book/00-why-choose.md }
+    - { id: economy, number: 1, title: Экономика как хозяйство и наука, sticker: Деятельность · роль, file: book/01-economy.md }
+    - { id: choice, number: 2, title: "Блага, ограниченность ресурсов и экономический выбор", sticker: Цена выбора, file: book/02-choice.md }
+    - { id: ppf, number: 3, title: Кривая производственных возможностей, sticker: Модель выбора, file: book/03-ppf.md, status: draft }
+    - { id: science, number: 4, title: "Главные вопросы экономики, предмет и методы экономической науки", sticker: Наука, file: book/04-science.md, status: draft }
+    - { id: levels, number: 5, title: Уровни и субъекты экономики, sticker: Микро · макро, file: book/05-levels.md, status: draft }
+    - { id: factors, number: 6, title: Факторы производства и факторные доходы, sticker: Ресурсы · доходы, file: book/06-factors.md, status: draft }
+    - { id: practicum, number: 7, title: Итоговый практикум, sticker: Отдельный блок, status: planned }
+resources:
+  video: video.yaml
+  labs: [labs/choice.yaml]
+  practicum: { status: planned, title: Итоговый практикум темы }
+  sources: { status: planned, title: Аналитическое чтение первоисточников }
+  diary: { status: planned, title: Дневник обучения }
