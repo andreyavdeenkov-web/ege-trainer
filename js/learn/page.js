@@ -24,11 +24,11 @@
 
   /* ================= Настройки чтения ================= */
 
-  var SETTINGS_DEFAULT = { font: 'manrope', size: 'm', theme: 'auto' };
+  var SETTINGS_DEFAULT = { font: 'manrope', size: 'm', theme: 'auto', layout: 'normal' };
 
   function settings() {
     var s = LRN.store.load('settings') || {};
-    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme };
+    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme, layout: s.layout || SETTINGS_DEFAULT.layout };
   }
 
   function applySettings(s) {
@@ -36,6 +36,7 @@
     html.dataset.lrnFont = s.font;
     html.dataset.lrnSize = s.size;
     if (s.theme === 'auto') delete html.dataset.theme; else html.dataset.theme = s.theme;
+    if (s.layout === 'focus') html.dataset.lrnLayout = 'focus'; else delete html.dataset.lrnLayout;
   }
 
   function initSettings() {
@@ -45,7 +46,7 @@
     $$('[data-open="settings"]').forEach(function (b) {
       b.addEventListener('click', function () {
         var s = settings();
-        ['font', 'size', 'theme'].forEach(function (k) {
+        ['font', 'size', 'theme', 'layout'].forEach(function (k) {
           var input = $('input[name="' + k + '"][value="' + s[k] + '"]', dlg);
           if (input) input.checked = true;
         });
@@ -54,7 +55,7 @@
     });
     dlg.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.name === 'font' || t.name === 'size' || t.name === 'theme') {
+      if (t.name === 'font' || t.name === 'size' || t.name === 'theme' || t.name === 'layout') {
         var s = settings();
         s[t.name] = t.value;
         LRN.store.save('settings', s);
@@ -150,6 +151,9 @@
   function renderProgress() {
     if (!TOPIC) return;
     var p = LRN.progress.get(TOPIC);
+    // Изучено параграфов: прочитанные (readAt) из всех параграфов главы, включая неопубликованные.
+    var studied = sectionsData().filter(function (s) { return s.paragraph && p.sections[s.id] && p.sections[s.id].readAt; }).length;
+    $$('[data-book-read]').forEach(function (el) { el.textContent = studied; });
     sectionsData().forEach(function (s) {
       if (s.status !== 'published') return;
       var st = LRN.progress.sectionState(p, s);
@@ -308,6 +312,10 @@
         bottomBar.classList.toggle('is-hidden', dy > 0 && y > 160 && !nearEnd);
         lastY = y;
       }, { passive: true });
+      // Пока ученик работает с упражнением или лабораторией, панель не заслоняет кнопки.
+      article.addEventListener('focusin', function (e) {
+        if (e.target.matches('input, button, select, textarea, summary')) bottomBar.classList.add('is-hidden');
+      });
     }
   }
 

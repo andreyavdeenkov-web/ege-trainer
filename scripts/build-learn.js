@@ -197,7 +197,7 @@ function json(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-const SETTINGS_BOOT = `(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;}catch(e){}})();`;
+const SETTINGS_BOOT = `(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;if(s.layout==='focus')d.dataset.lrnLayout='focus';}catch(e){}})();`;
 
 function layout(site, page, opts) {
   const a = (p) => rel(page, p);
@@ -283,6 +283,11 @@ function settingsDialog() {
         <label><input type="radio" name="size" value="l"><span>Крупнее</span></label>
       </fieldset>
       <fieldset class="lrn-set lrn-set--row">
+        <legend>Режим чтения</legend>
+        <label><input type="radio" name="layout" value="normal"><span>Обычный</span></label>
+        <label><input type="radio" name="layout" value="focus"><span>Сосредоточенное чтение</span></label>
+      </fieldset>
+      <fieldset class="lrn-set lrn-set--row">
         <legend>Тема</legend>
         <label><input type="radio" name="theme" value="auto"><span>Как в системе</span></label>
         <label><input type="radio" name="theme" value="light"><span>Светлая</span></label>
@@ -346,7 +351,7 @@ function topicData(site, topic, page) {
   return {
     topic: { id: topic.id, title: topic.title, href: rel(page, P.topic(topic)) },
     sections: topic.sections.map((s) => ({
-      id: s.id, number: s.number, title: s.title, status: s.status,
+      id: s.id, number: s.number, title: s.title, status: s.status, paragraph: Boolean(s.file),
       href: s.status === 'published' ? rel(page, P.section(topic, s)) : null,
       track: s.status === 'published' ? trackable(s.doc.blocks) : []
     })),
@@ -409,6 +414,9 @@ function sectionPage(site, topic, s) {
   const prev = topic.sections[idx - 1];
   const next = topic.sections[idx + 1];
   const labs = s.doc.blocks.filter((b) => b.type === 'lab');
+  // Разделы-параграфы учебника темы (у каждого есть файл); итоговый практикум — отдельный блок.
+  const paragraphs = topic.sections.filter((x) => x.file);
+  const pos = paragraphs.indexOf(s) + 1;
 
   const toc = `<nav class="lrn-toc" id="lrn-toc" aria-label="Оглавление темы">
       <div class="lrn-toc__head">
@@ -440,6 +448,11 @@ function sectionPage(site, topic, s) {
 
   const hero = `<header class="lrn-hero">
         ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], [`Раздел ${s.number}`]])}
+        <p class="lrn-where">
+          <a class="lrn-where__back" href="${rel(page, P.topic(topic))}"><span aria-hidden="true">←</span> К материалам темы</a>
+          <span class="lrn-where__pos">Параграф ${pos} из ${paragraphs.length}</span>
+          <span class="lrn-where__book" title="Параграф изучен, когда отмечено «Текст раздела прочитан». В счёт входят и ещё не опубликованные параграфы главы">Изучено <b data-book-read>0</b> из ${paragraphs.length}</span>
+        </p>
         <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">${s.number}</span>${meta.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">${esc(meta.sticker)}</span>` : ''}</div>
         <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел ${s.number}. </span>${twoTone(meta.title, meta.accent)}</h1>
         <p class="lrn-hero__lead">${LRN.inline(meta.lead, ctx)}</p>
@@ -452,11 +465,14 @@ function sectionPage(site, topic, s) {
         ${meta.demo ? `<p class="lrn-demo" role="note"><strong>Прототип.</strong> ${esc(meta.demo)}</p>` : ''}
       </header>`;
 
-  const endCard = (x, label) => x
-    ? (x.status === 'published'
-      ? `<a class="lrn-next__card" href="${rel(page, P.section(topic, x))}"><span class="lrn-next__kicker">${label}</span><span class="lrn-num">${x.number}</span> ${esc(x.title)}</a>`
-      : `<div class="lrn-next__card is-planned"><span class="lrn-next__kicker">${label} · готовится</span><span class="lrn-num">${x.number}</span> ${esc(x.title)}</div>`)
-    : '';
+  const pagerCard = (x, label, dir) => !x ? '<span class="lrn-pager__gap"></span>'
+    : x.status === 'published'
+      ? `<a class="lrn-pager__card lrn-pager__card--${dir}" href="${rel(page, P.section(topic, x))}" rel="${dir}"><span class="lrn-pager__kicker">${label}</span><span class="lrn-pager__title"><span class="lrn-num">${x.number}</span> ${esc(x.title)}</span></a>`
+      : `<div class="lrn-pager__card lrn-pager__card--${dir} is-planned"><span class="lrn-pager__kicker">${label} · готовится</span><span class="lrn-pager__title"><span class="lrn-num">${x.number}</span> ${esc(x.title)}</span></div>`;
+  const pager = `<nav class="lrn-pager" aria-label="Соседние разделы">
+        ${pagerCard(prev, '← Предыдущий раздел', 'prev')}
+        ${pagerCard(next, 'Следующий раздел →', 'next')}
+      </nav>`;
 
   const end = `<section class="lrn-end" aria-labelledby="lrn-end-title">
         <h2 id="lrn-end-title" class="lrn-end__title">Что дальше</h2>
@@ -465,8 +481,6 @@ function sectionPage(site, topic, s) {
           <ul class="lrn-checklist" data-checklist></ul>
         </div>
         <div class="lrn-next">
-          ${endCard(prev, 'Предыдущий раздел')}
-          ${endCard(next, 'Следующий раздел')}
           ${labs.map((b) => { const l = ctx.ref(b.lab); return `<a class="lrn-next__card lrn-next__card--lab" href="${esc(l.href)}"><span class="lrn-next__kicker">Лаборатория целиком</span>${esc(l.title)} — все сценарии</a>`; }).join('')}
           ${topic.video ? `<a class="lrn-next__card lrn-next__card--video" href="${rel(page, P.video(topic))}"><span class="lrn-next__kicker">Видеолекция</span>Посмотреть тему в формате лекции</a>` : ''}
           <div class="lrn-next__card is-planned"><span class="lrn-next__kicker">Практикум · готовится</span>Итоговый практикум темы</div>
@@ -474,7 +488,7 @@ function sectionPage(site, topic, s) {
       </section>`;
 
   const bottom = `<nav class="lrn-bottombar" aria-label="Навигация по разделу">
-    <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false"><span aria-hidden="true">☰</span> Оглавление</button>
+    <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false" title="Оглавление"><span aria-hidden="true">☰</span> <span class="lrn-bottombar__label">Оглавление</span></button>
     <span class="lrn-bottombar__progress" data-bottom-progress aria-hidden="true">0%</span>
     ${prev && prev.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, prev))}" aria-label="Предыдущий раздел">←</a>` : '<span class="lrn-bottombar__btn is-disabled" aria-hidden="true">←</span>'}
     ${next && next.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, next))}" aria-label="Следующий раздел">→</a>` : '<span class="lrn-bottombar__btn is-disabled" title="Следующий раздел готовится" aria-hidden="true">→</span>'}
@@ -489,6 +503,7 @@ function sectionPage(site, topic, s) {
       <article class="lrn-article" data-article>
 ${body}
       </article>
+      ${pager}
       ${end}
     </main>
     <aside class="lrn-rail" aria-label="Прогресс раздела">
