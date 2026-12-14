@@ -59,13 +59,32 @@ function load() {
         if (s.status === 'draft') return { ...s, status: 'planned', draft: true, doc, file };
         return { ...s, status: 'published', doc, file };
       });
-      topic.video = topic.resources.video ? readYaml(path.join(tdir, topic.resources.video)) : null;
+      topic.video = topic.resources.video ? normalizeVideo(readYaml(path.join(tdir, topic.resources.video))) : null;
       topic.labs = (topic.resources.labs || []).map((f) => readYaml(path.join(tdir, f)));
       return topic;
     });
     return course;
   });
   return { school, media, courses, errors };
+}
+
+/**
+ * Видеолекция: одна лекция на нескольких площадках (sources) и рабочий конспект (workbook).
+ * Старый формат provider + videoId тоже понимается.
+ */
+const VIDEO_PLATFORMS = ['youtube', 'vk', 'rutube'];
+function normalizeVideo(v) {
+  const raw = { ...(v.sources || {}) };
+  if (v.provider && v.videoId && !raw[v.provider]) raw[v.provider] = v.videoId;
+  v.rawSources = raw;
+  v.sources = Object.keys(raw).map((p) => LRN.videoSource(p, raw[p])).filter(Boolean);
+  v.ready = v.sources.length > 0;
+  const wb = typeof v.workbook === 'string' ? { file: v.workbook } : v.workbook;
+  if (wb && wb.file) {
+    const full = path.join(ROOT, wb.file);
+    v.workbook = { title: wb.title || 'Рабочий конспект лекции', file: wb.file, exists: fs.existsSync(full), size: fs.existsSync(full) ? fs.statSync(full).size : 0 };
+  } else v.workbook = null;
+  return v;
 }
 
 /* ---------- Адреса ---------- */
@@ -169,7 +188,12 @@ function validate(site) {
       });
       if (topic.video) {
         const v = topic.video;
-        if (!['youtube', 'rutube'].includes(v.provider)) errors.push(`${topic.id}/video: provider — youtube или rutube`);
+        Object.keys(v.rawSources).forEach((p) => {
+          if (!VIDEO_PLATFORMS.includes(p)) errors.push(`${topic.id}/video: sources — площадки ${VIDEO_PLATFORMS.join(', ')}, а не ${p}`);
+          else if (v.rawSources[p] && !LRN.videoSource(p, v.rawSources[p])) errors.push(`${topic.id}/video: sources.${p} — не удалось распознать ссылку ${v.rawSources[p]}`);
+        });
+        if (v.workbook && !v.workbook.exists) errors.push(`${topic.id}/video: workbook — нет файла ${v.workbook.file}`);
+        if (v.workbook && !/\.pdf$/i.test(v.workbook.file)) errors.push(`${topic.id}/video: workbook — нужен PDF`);
         v.moments.forEach((m) => {
           if (LRN.parseTime(m.at) === null) errors.push(`${topic.id}/video: ${m.id}: некорректное время ${m.at}`);
           const ref = resolver(topic, P.video(topic))(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`);
@@ -360,7 +384,7 @@ function topicData(site, topic, page) {
       term: c.term, definition: c.definition, href: rel(page, P.glossary(course)) + '#' + c.id
     }])),
     video: topic.video && {
-      provider: topic.video.provider, videoId: topic.video.videoId, title: topic.video.title,
+      sources: topic.video.sources, title: topic.video.title,
       href: rel(page, P.video(topic)),
       moments: Object.fromEntries(topic.video.moments.map((m) => [m.id, {
         at: m.at, sec: LRN.parseTime(m.at), title: m.title,
@@ -636,7 +660,7 @@ function pathSteps(topic, page) {
     let href = null;
     if (st.kind === 'video') {
       title = title || 'Видеолекция';
-      if (topic.video && topic.video.videoId) href = rel(page, P.video(topic));
+      if (topic.video && topic.video.ready) href = page === P.topic(topic) ? '#lecture' : rel(page, P.video(topic));
     } else {
       const r = topic.resources[st.kind];
       title = title || (r && r.title) || st.kind;
@@ -652,7 +676,9 @@ function pathLeaves(steps) {
 }
 
 function pathBlock(topic, page, ctx) {
-  const steps = pathSteps(topic, page);
+  // Неопубликованные этапы на странице ученика не показываются (полная архитектура остаётся в topic.yaml);
+  // path.showPlanned: true — показать их с пометкой «готовится». Параграфы учебника видны всегда.
+  const steps = pathSteps(topic, page).filter((x) => x.available || topic.path.showPlanned);
   if (!steps.length) return '';
   const leaves = pathLeaves(steps).filter((x) => x.available);
   const required = leaves.filter((x) => x.required);
@@ -669,7 +695,7 @@ function pathBlock(topic, page, ctx) {
               ${x.kind === 'section' ? `<span class="lrn-num">${x.number}</span>` : icon(page, x.icon, 'lrn-path__subicon', 32)}
               <span class="lrn-path__body">
                 ${title(x, 'lrn-path__subtitle')}
-                <span class="lrn-path__meta">${x.available && !x.required && parent.required ? tag(x) : ''}${!x.available ? '<span class="lrn-path__soon">готовится</span>' : ''}${x.available && x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}${x.auto.section && x.available ? `<span class="lrn-path__status" data-route-status="${x.auto.section}"></span>` : ''}<span class="lrn-path__here" aria-hidden="true"></span></span>
+                <span class="lrn-path__meta">${x.available && !x.required && parent.required ? tag(x) : ''}${x.available && x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}${x.auto.section && x.available ? `<span class="lrn-path__status" data-route-status="${x.auto.section}"></span>` : ''}<span class="lrn-path__here" aria-hidden="true"></span></span>
                 ${note(x)}
               </span>
               ${x.auto.section && x.available ? `<span class="lrn-ring" data-ring="${x.auto.section}" aria-hidden="true"></span>` : '<span></span>'}
@@ -730,6 +756,72 @@ function toolsBlock(course, page) {
     </section>`;
 }
 
+/** Введение автора и «Что вы узнаете?» — из topic.yaml (about, questions). */
+function aboutBlock(topic, page, ctx) {
+  const paras = String(topic.about || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  const qs = topic.questions || [];
+  if (!paras.length && !qs.length) return '';
+  return `<section class="lrn-band lrn-about" aria-labelledby="about-title">
+      ${paras.length ? `<div class="lrn-about__intro">
+        <h2 class="lrn-band__title" id="about-title">О чём <span class="lrn-accent">эта тема</span></h2>
+        ${paras.map((p) => `<p>${LRN.inline(p, ctx)}</p>`).join('\n        ')}
+      </div>` : ''}
+      ${qs.length ? `<div class="lrn-learn">
+        <h2 class="lrn-band__title"${paras.length ? '' : ' id="about-title"'}>Что вы <span class="lrn-accent">узнаете?</span></h2>
+        <ul class="lrn-learn__list">
+          ${qs.map((q) => `<li class="lrn-learn__item">${icon(page, q.icon || 'idea', 'lrn-learn__icon', 44)}<span>${LRN.inline(q.text, ctx)}</span></li>`).join('\n          ')}
+        </ul>
+      </div>` : ''}
+    </section>`;
+}
+
+/** Переключатель площадок и рабочий конспект — общие для страницы темы и страницы лекции. */
+function videoSwitch(v) {
+  if (v.sources.length < 2) return '';
+  return `<div class="lrn-vswitch" role="group" aria-label="Площадка для просмотра">
+          <span class="lrn-vswitch__label">Смотреть на</span>
+          ${v.sources.map((x, i) => `<button type="button" class="lrn-vswitch__btn" data-provider="${x.provider}" aria-pressed="${i === 0}">${LRN.VIDEO_PROVIDERS[x.provider]}</button>`).join('')}
+        </div>`;
+}
+
+function fileSize(n) {
+  if (n >= 1048576) return (n / 1048576).toFixed(1).replace('.', ',') + ' МБ';
+  return Math.max(1, Math.round(n / 1024)) + ' КБ';
+}
+
+function workbookCard(v, page) {
+  const w = v.workbook;
+  if (!w) return '';
+  const href = rel(page, w.file);
+  return `<div class="lrn-workbook">
+          ${icon(page, 'practicum', 'lrn-workbook__icon', 48)}
+          <div class="lrn-workbook__body">
+            <p class="lrn-workbook__title">${esc(w.title)}</p>
+            <p class="lrn-workbook__text">PDF${w.size ? ', ' + fileSize(w.size) : ''}. Распечатайте или откройте рядом с видео и заполняйте по ходу лекции.</p>
+            <p class="lrn-workbook__actions"><a class="lrn-btn lrn-btn--primary" href="${href}" target="_blank" rel="noopener">Открыть</a><a class="lrn-btn lrn-btn--ghost" href="${href}" download>Скачать</a></p>
+          </div>
+        </div>`;
+}
+
+/** Видеолекция прямо на странице темы: один плеер, переключение площадок, конспект, ссылка на тайм-коды. */
+function lectureBlock(topic, page) {
+  const v = topic.video;
+  if (!v || (!v.ready && !v.workbook)) return '';
+  return `<section class="lrn-band lrn-lecture" id="lecture" aria-labelledby="lecture-title">
+      <h2 class="lrn-band__title" id="lecture-title">Видеолекция <span class="lrn-accent">темы</span></h2>
+      <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}">
+        ${v.ready ? `<div class="lrn-lecture__main">
+          <div class="lrn-player lrn-player--inline" data-player data-player-inline></div>
+          ${videoSwitch(v)}
+        </div>` : ''}
+        <div class="lrn-lecture__side">
+          ${workbookCard(v, page)}
+          <a class="lrn-lecture__more" href="${rel(page, P.video(topic))}">${icon(page, 'video', 'lrn-lecture__more-icon', 32)}<span><strong>Тайм-коды лекции</strong><span>Фрагменты и связи с параграфами учебника</span></span></a>
+        </div>
+      </div>
+    </section>`;
+}
+
 function topicPage(site, topic) {
   const page = P.topic(topic);
   const course = topic.course;
@@ -745,10 +837,14 @@ function topicPage(site, topic) {
       <img class="lrn-cover__art" src="${rel(page, 'assets/learn/icons/firm.svg')}" alt="" width="160" height="160">
       <div class="lrn-cover__actions">
         <a class="lrn-btn lrn-btn--primary lrn-btn--lg" data-continue href="${first ? rel(page, P.section(topic, first)) : '#'}">Начать с учебника</a>
-        ${topic.video ? `<a class="lrn-btn lrn-btn--ghost lrn-btn--lg" href="${rel(page, P.video(topic))}"><span aria-hidden="true">▶</span> Смотреть лекцию</a>` : ''}
+        ${topic.video && topic.video.ready ? `<a class="lrn-btn lrn-btn--ghost lrn-btn--lg" href="#lecture"><span aria-hidden="true">▶</span> Смотреть лекцию</a>` : ''}
       </div>
       <p class="lrn-cover__note">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию.</p>
     </section>
+
+    ${aboutBlock(topic, page, ctx)}
+
+    ${lectureBlock(topic, page)}
 
     ${pathBlock(topic, page, ctx)}
 
@@ -815,7 +911,11 @@ function videoPage(site, topic) {
       <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию. Фрагменты лекции связаны с разделами учебника.</p>
     </header>
     <div class="lrn-videopage">
-      <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
+      <div class="lrn-videopage__main">
+        <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
+        ${videoSwitch(v)}
+        ${workbookCard(v, page)}
+      </div>
       <section class="lrn-moments" aria-labelledby="mom-title">
         <h2 id="mom-title" class="lrn-moments__title">Фрагменты лекции</h2>
         <ol class="lrn-moments__list">

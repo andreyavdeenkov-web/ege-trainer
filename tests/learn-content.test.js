@@ -183,3 +183,16 @@ test('прогресс темы: отметки маршрута сохраня�
   assert.equal(LRN.progress.get('t-path').steps['section-a'], true);
   LRN.store.remove('topic:t-path');
 });
+
+test('видеолекция: ссылки YouTube и VK Видео распознаются, плохие ссылки ловятся', () => {
+  assert.equal(LRN.videoSource('youtube', 'https://www.youtube.com/watch?v=abcDEF12345&t=3').id, 'abcDEF12345');
+  assert.equal(LRN.videoSource('youtube', 'https://youtu.be/abcDEF12345').id, 'abcDEF12345');
+  const vk = LRN.videoSource('vk', 'https://vk.com/video_ext.php?oid=-123&id=456&hash=ab12&hd=2');
+  assert.deepEqual([vk.id, vk.hash], ['-123_456', 'ab12']);
+  assert.equal(LRN.videoSource('vk', 'https://vkvideo.ru/video-123_456').id, '-123_456');
+  assert.equal(LRN.videoSource('vk', 'какая-то ссылка'), null);
+  assert.match(LRN.videoEmbedUrl('vk', '-123_456', 90, 'ab12'), /oid=-123&id=456&hash=ab12.*t=1m30s/);
+  const { courses } = builder.load();
+  const topic = courses[0].topics[0];
+  assert.ok(Array.isArray(topic.video.sources));
+});

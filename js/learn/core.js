@@ -336,20 +336,56 @@
   }
 
   /**
-   * Адрес встроенного плеера с началом воспроизведения.
-   * YouTube — домен youtube-nocookie.com (без cookies до воспроизведения);
-   * Rutube — параметр t (проверить на реальном ролике, когда будут ссылки).
+   * Ссылка или id ролика → { provider, id, hash }. Автор вставляет то, что скопировал с площадки.
+   * YouTube: id, youtu.be/ID, youtube.com/watch?v=ID, /embed/ID, /shorts/ID, /live/ID.
+   * VK Видео: «-123_456», vkvideo.ru/video-123_456, vk.com/video-123_456, video_ext.php?oid=-123&id=456&hash=…
+   * Rutube: id или rutube.ru/video/ID/.
    */
-  function videoEmbedUrl(provider, id, sec) {
-    var start = Math.max(0, Math.floor(sec || 0));
-    if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) return null;
-    if (provider === 'youtube') return 'https://www.youtube-nocookie.com/embed/' + id + '?start=' + start + '&autoplay=1&rel=0';
-    if (provider === 'rutube') return 'https://rutube.ru/play/embed/' + id + '?t=' + start + '&autoplay=1';
+  function videoSource(provider, raw) {
+    if (raw === null || raw === undefined || raw === '') return null;
+    var s = String(raw).trim();
+    var m;
+    if (provider === 'youtube') {
+      m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{6,})/) || s.match(/^([A-Za-z0-9_-]{6,})$/);
+      return m ? { provider: provider, id: m[1] } : null;
+    }
+    if (provider === 'vk') {
+      var hash = (s.match(/[?&]hash=([A-Za-z0-9]+)/) || [])[1];
+      m = s.match(/[?&]oid=(-?\d+)/);
+      var n = s.match(/[?&]id=(\d+)/);
+      if (m && n) return { provider: provider, id: m[1] + '_' + n[1], hash: hash };
+      m = s.match(/(?:video|clip)(-?\d+_\d+)/) || s.match(/^(-?\d+_\d+)$/);
+      return m ? { provider: provider, id: m[1], hash: hash } : null;
+    }
+    if (provider === 'rutube') {
+      m = s.match(/rutube\.ru\/(?:video|play\/embed)\/([A-Za-z0-9]+)/) || s.match(/^([A-Za-z0-9]+)$/);
+      return m ? { provider: provider, id: m[1] } : null;
+    }
     return null;
   }
 
+  /**
+   * Адрес встроенного плеера с началом воспроизведения.
+   * YouTube — домен youtube-nocookie.com (без cookies до воспроизведения);
+   * Rutube — параметр t, VK Видео — параметр t в виде 1m30s (проверить на реальном ролике, когда будут ссылки).
+   */
+  function videoEmbedUrl(provider, id, sec, hash) {
+    var start = Math.max(0, Math.floor(sec || 0));
+    if (!id || !/^-?[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)*$/.test(id)) return null;
+    if (provider === 'youtube') return 'https://www.youtube-nocookie.com/embed/' + id + '?start=' + start + '&autoplay=1&rel=0';
+    if (provider === 'rutube') return 'https://rutube.ru/play/embed/' + id + '?t=' + start + '&autoplay=1';
+    if (provider === 'vk') {
+      var p = id.match(/^(-?\d+)_(\d+)$/);
+      if (!p) return null;
+      return 'https://vkvideo.ru/video_ext.php?oid=' + p[1] + '&id=' + p[2] + (hash && /^[A-Za-z0-9]+$/.test(hash) ? '&hash=' + hash : '') +
+        '&hd=2&autoplay=1' + (start ? '&t=' + Math.floor(start / 60) + 'm' + (start % 60) + 's' : '');
+    }
+    return null;
+  }
+
+  LRN.videoSource = videoSource;
   LRN.videoEmbedUrl = videoEmbedUrl;
-  LRN.VIDEO_PROVIDERS = { youtube: 'YouTube', rutube: 'Rutube' };
+  LRN.VIDEO_PROVIDERS = { youtube: 'YouTube', vk: 'VK Видео', rutube: 'Rutube' };
   LRN.esc = esc;
   LRN.inline = inline;
   LRN.plain = plain;
