@@ -677,6 +677,18 @@ a.lrn-pager__card:hover { background: var(--lime-soft); transform: translate(-1p
 .lrn-player__text { display: grid; gap: 4px; max-width: 420px; }
 .lrn-player__text strong { font-size: 20px; }
 .lrn-player__provider { font-size: 13px; opacity: 0.8; }
+/* Обложка ролика: кнопка по центру, подпись — плашкой в углу, чтобы не закрывать саму обложку */
+.lrn-player__facade.has-poster { background: #29213D var(--poster) center / cover no-repeat; }
+.lrn-player__facade.has-poster .lrn-player__play { box-shadow: 0 0 0 6px rgba(41, 33, 61, 0.35); transition: transform 0.12s ease; }
+.lrn-player__facade.has-poster:hover .lrn-player__play { transform: scale(1.06); }
+.lrn-player__facade.has-poster .lrn-player__text { position: absolute; left: 12px; bottom: 12px; gap: 0; padding: 6px 10px; border-radius: 8px; background: rgba(41, 33, 61, 0.85); }
+.lrn-player__facade.has-poster .lrn-player__text strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lrn-player__facade.has-poster .lrn-player__text span { font-size: 13px; font-weight: 700; }
+@media (max-width: 720px) {
+  .lrn-player__facade.has-poster .lrn-player__text { left: 8px; bottom: 8px; padding: 4px 8px; }
+  .lrn-player__facade.has-poster .lrn-player__text span { font-size: 11.5px; }
+  .lrn-player__facade.has-poster .lrn-player__play { width: 56px; height: 56px; font-size: 20px; }
+}
 .lrn-video__moment { margin: 14px 0 6px; font-weight: 800; }
 .lrn-video__all { font-weight: 700; font-size: 14.5px; }
 
@@ -722,7 +734,10 @@ a.lrn-res:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-har
 .lrn-learn__icon { width: 44px; height: 44px; }
 .lrn-about__intro:only-child, .lrn-learn:only-child { grid-column: 1 / -1; }
 /* Видеолекция на странице темы */
+.lrn-lecture { scroll-margin-top: 90px; }
 .lrn-lecture__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; }
+.lrn-lecture__grid.is-noside { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.lrn-videopage.is-single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
 .lrn-lecture__grid.is-noplayer { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 .lrn-lecture__main .lrn-player { border: 2px solid var(--ink); box-shadow: var(--shadow-hard); }
 .lrn-lecture__side { display: grid; gap: 14px; }
