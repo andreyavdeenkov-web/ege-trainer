@@ -241,6 +241,7 @@
     var pop = $('#lrn-pop');
     if (!pop || !D.glossary) return;
     var openFor = null;
+    var openedAtY = 0;
     function close() {
       pop.hidden = true;
       if (openFor) { openFor.setAttribute('aria-expanded', 'false'); openFor.focus(); }
@@ -274,7 +275,8 @@
           pop.style.left = '';
           pop.style.top = '';
         }
-        $('.lrn-pop__more', pop).focus();
+        openedAtY = window.scrollY;
+        $('.lrn-pop__more', pop).focus({ preventScroll: true });
         LRN.events.emit({ verb: 'looked-up', object: 'glossary/' + a.dataset.concept });
       });
     });
@@ -284,7 +286,8 @@
       if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.lrn-term')) { pop.hidden = true; if (openFor) openFor.setAttribute('aria-expanded', 'false'); openFor = null; }
     });
     window.addEventListener('scroll', function () {
-      if (!pop.hidden && window.matchMedia('(min-width: 721px)').matches) { pop.hidden = true; if (openFor) openFor.setAttribute('aria-expanded', 'false'); openFor = null; }
+      // Закрывается только при заметной прокрутке: инерция после нажатия не должна его сразу прятать.
+      if (!pop.hidden && Math.abs(window.scrollY - openedAtY) > 48 && window.matchMedia('(min-width: 721px)').matches) { pop.hidden = true; if (openFor) openFor.setAttribute('aria-expanded', 'false'); openFor = null; }
     }, { passive: true });
   }
 
