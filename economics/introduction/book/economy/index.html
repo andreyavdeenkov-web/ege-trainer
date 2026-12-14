@@ -14,7 +14,7 @@
   <link rel="preload" href="../../../../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../../css/styles.css">
   <link rel="stylesheet" href="../../../../css/learn.css">
-  <script>(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;}catch(e){}})();</script>
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;if(s.layout==='focus')d.dataset.lrnLayout='focus';}catch(e){}})();</script>
 </head>
 <body class="lrn lrn--section">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -68,6 +68,11 @@
     <main class="lrn-main" id="main" tabindex="-1">
       <header class="lrn-hero">
         <nav class="lrn-crumbs" aria-label="Вы здесь"><ol><li><a href="../../../../courses/index.html">Школа</a></li><li><a href="../../../index.html">Экономика</a></li><li><a href="../../index.html">Введение в экономику</a></li><li><span aria-current="page">Раздел 1</span></li></ol></nav>
+        <p class="lrn-where">
+          <a class="lrn-where__back" href="../../index.html"><span aria-hidden="true">←</span> К материалам темы</a>
+          <span class="lrn-where__pos">Раздел 1 · 2-й из 7 в теме</span>
+          <span class="lrn-where__book" title="Доля выполненного во всех опубликованных разделах учебника">Учебник пройден на <b data-book-pct>0%</b></span>
+        </p>
         <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">1</span><span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">Деятельность · роль</span></div>
         <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел 1. </span>Экономика как <span class="lrn-accent">хозяйство и наука</span></h1>
         <p class="lrn-hero__lead">Именно об этом раздел: что такое экономика как хозяйство, из каких стадий оно состоит и почему у одного слова «экономика» два разных значения.</p>
@@ -165,6 +170,10 @@
 <p>Выберите одну вещь, которой вы пользовались сегодня утром: зубную щётку, телефон, билет на автобус. Попробуйте проследить её путь назад хотя бы на три-четыре звена. Где в этой цепочке производство, где обмен, где распределение? Какое звено вы смогли бы заменить собственным трудом, а какое — ни при каких условиях?</p>
 <details class="lrn-example" id="reflection-comment"><summary><span class="lrn-example__kind">После ответа</span><span class="lrn-example__title">Комментарий автора</span><span class="lrn-example__toggle" aria-hidden="true"></span></summary><div class="lrn-example__body"><p>Почти любая такая цепочка быстро выходит за пределы города и страны. Это и есть современное хозяйство: огромная сеть специализации и обмена, в которой каждый из нас одновременно потребитель и чей-то поставщик. В следующем разделе мы вернёмся к самим благам: какие их виды различают экономисты и почему даже «бесплатное» не всегда бесплатно.</p></div></details>
       </article>
+      <nav class="lrn-pager" aria-label="Соседние разделы">
+        <a class="lrn-pager__card lrn-pager__card--prev" href="../why-choose/index.html" rel="prev"><span class="lrn-pager__kicker">← Предыдущий раздел</span><span class="lrn-pager__title"><span class="lrn-num">0</span> Почему нам приходится выбирать?</span></a>
+        <a class="lrn-pager__card lrn-pager__card--next" href="../choice/index.html" rel="next"><span class="lrn-pager__kicker">Следующий раздел →</span><span class="lrn-pager__title"><span class="lrn-num">2</span> Блага, ограниченность ресурсов и экономический выбор</span></a>
+      </nav>
       <section class="lrn-end" aria-labelledby="lrn-end-title">
         <h2 id="lrn-end-title" class="lrn-end__title">Что дальше</h2>
         <div class="lrn-end__progress" data-section-progress>
@@ -172,8 +181,6 @@
           <ul class="lrn-checklist" data-checklist></ul>
         </div>
         <div class="lrn-next">
-          <a class="lrn-next__card" href="../why-choose/index.html"><span class="lrn-next__kicker">Предыдущий раздел</span><span class="lrn-num">0</span> Почему нам приходится выбирать?</a>
-          <a class="lrn-next__card" href="../choice/index.html"><span class="lrn-next__kicker">Следующий раздел</span><span class="lrn-num">2</span> Блага, ограниченность ресурсов и экономический выбор</a>
           
           <a class="lrn-next__card lrn-next__card--video" href="../../video/index.html"><span class="lrn-next__kicker">Видеолекция</span>Посмотреть тему в формате лекции</a>
           <div class="lrn-next__card is-planned"><span class="lrn-next__kicker">Практикум · готовится</span>Итоговый практикум темы</div>
@@ -253,6 +260,11 @@
         <label><input type="radio" name="size" value="s"><span>Меньше</span></label>
         <label><input type="radio" name="size" value="m"><span>Обычный</span></label>
         <label><input type="radio" name="size" value="l"><span>Крупнее</span></label>
+      </fieldset>
+      <fieldset class="lrn-set lrn-set--row">
+        <legend>Режим чтения</legend>
+        <label><input type="radio" name="layout" value="normal"><span>Обычный</span></label>
+        <label><input type="radio" name="layout" value="focus"><span>Сосредоточенное чтение</span></label>
       </fieldset>
       <fieldset class="lrn-set lrn-set--row">
         <legend>Тема</legend>

@@ -24,11 +24,11 @@
 
   /* ================= Настройки чтения ================= */
 
-  var SETTINGS_DEFAULT = { font: 'manrope', size: 'm', theme: 'auto' };
+  var SETTINGS_DEFAULT = { font: 'manrope', size: 'm', theme: 'auto', layout: 'normal' };
 
   function settings() {
     var s = LRN.store.load('settings') || {};
-    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme };
+    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme, layout: s.layout || SETTINGS_DEFAULT.layout };
   }
 
   function applySettings(s) {
@@ -36,6 +36,7 @@
     html.dataset.lrnFont = s.font;
     html.dataset.lrnSize = s.size;
     if (s.theme === 'auto') delete html.dataset.theme; else html.dataset.theme = s.theme;
+    if (s.layout === 'focus') html.dataset.lrnLayout = 'focus'; else delete html.dataset.lrnLayout;
   }
 
   function initSettings() {
@@ -45,7 +46,7 @@
     $$('[data-open="settings"]').forEach(function (b) {
       b.addEventListener('click', function () {
         var s = settings();
-        ['font', 'size', 'theme'].forEach(function (k) {
+        ['font', 'size', 'theme', 'layout'].forEach(function (k) {
           var input = $('input[name="' + k + '"][value="' + s[k] + '"]', dlg);
           if (input) input.checked = true;
         });
@@ -54,7 +55,7 @@
     });
     dlg.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.name === 'font' || t.name === 'size' || t.name === 'theme') {
+      if (t.name === 'font' || t.name === 'size' || t.name === 'theme' || t.name === 'layout') {
         var s = settings();
         s[t.name] = t.value;
         LRN.store.save('settings', s);
@@ -150,9 +151,11 @@
   function renderProgress() {
     if (!TOPIC) return;
     var p = LRN.progress.get(TOPIC);
+    var bookDone = 0, bookTotal = 0;
     sectionsData().forEach(function (s) {
       if (s.status !== 'published') return;
       var st = LRN.progress.sectionState(p, s);
+      bookDone += st.done; bookTotal += st.total;
       $$('[data-ring="' + s.id + '"]').forEach(function (r) {
         r.style.setProperty('--p', st.pct);
         r.setAttribute('title', 'Выполнено ' + st.pct + '%');
@@ -183,6 +186,8 @@
         });
       });
     });
+    var bookPct = bookTotal ? Math.round(bookDone / bookTotal * 100) : 0;
+    $$('[data-book-pct]').forEach(function (el) { el.textContent = bookPct + '%'; });
     // «Продолжить» на странице темы.
     var cont = $('[data-continue]');
     if (cont && p.lastSection) {

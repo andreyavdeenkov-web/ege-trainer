@@ -14,7 +14,7 @@
   <link rel="preload" href="../../../../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../../css/styles.css">
   <link rel="stylesheet" href="../../../../css/learn.css">
-  <script>(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;}catch(e){}})();</script>
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;if(s.layout==='focus')d.dataset.lrnLayout='focus';}catch(e){}})();</script>
 </head>
 <body class="lrn lrn--section">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -68,6 +68,11 @@
     <main class="lrn-main" id="main" tabindex="-1">
       <header class="lrn-hero">
         <nav class="lrn-crumbs" aria-label="Вы здесь"><ol><li><a href="../../../../courses/index.html">Школа</a></li><li><a href="../../../index.html">Экономика</a></li><li><a href="../../index.html">Введение в экономику</a></li><li><span aria-current="page">Раздел 2</span></li></ol></nav>
+        <p class="lrn-where">
+          <a class="lrn-where__back" href="../../index.html"><span aria-hidden="true">←</span> К материалам темы</a>
+          <span class="lrn-where__pos">Раздел 2 · 3-й из 7 в теме</span>
+          <span class="lrn-where__book" title="Доля выполненного во всех опубликованных разделах учебника">Учебник пройден на <b data-book-pct>0%</b></span>
+        </p>
         <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">2</span><span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">Цена выбора</span></div>
         <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел 2. </span>Блага, ограниченность ресурсов и <span class="lrn-accent">экономический выбор</span></h1>
         <p class="lrn-hero__lead">Почему нельзя получить всё сразу, чем экономическое благо отличается от свободного и как измерить цену любого решения.</p>
@@ -121,6 +126,10 @@
 <aside class="lrn-vm" id="vm-case"><a class="lrn-vm__link" href="../../video/index.html#m-case" data-moment="video/m-case"><span class="lrn-vm__play" aria-hidden="true">▶</span><span class="lrn-vm__text"><span class="lrn-vm__kicker">В видеолекции · 16:30</span><span class="lrn-vm__title">Мини-кейс: цена выбора</span></span></a><p class="lrn-vm__note">В лекции этот мини-кейс разобран на трёх ситуациях — сравните со своими ответами в лаборатории.</p></aside>
 <aside class="lrn-callout lrn-callout--main-idea" id="idea-alt-cost"><img class="lrn-callout__icon" src="../../../../assets/learn/icons/idea.svg" alt="" width="48" height="48" decoding="async"><p class="lrn-callout__title"><span class="lrn-sticker lrn-sticker--ink">Главная мысль</span></p><div class="lrn-callout__body"><p>Альтернативная стоимость — одна, лучшая из упущенных. Какая альтернатива «лучшая», решает сам выбирающий.</p></div></aside>
       </article>
+      <nav class="lrn-pager" aria-label="Соседние разделы">
+        <a class="lrn-pager__card lrn-pager__card--prev" href="../economy/index.html" rel="prev"><span class="lrn-pager__kicker">← Предыдущий раздел</span><span class="lrn-pager__title"><span class="lrn-num">1</span> Экономика как хозяйство и наука</span></a>
+        <div class="lrn-pager__card lrn-pager__card--next is-planned"><span class="lrn-pager__kicker">Следующий раздел → · готовится</span><span class="lrn-pager__title"><span class="lrn-num">3</span> Кривая производственных возможностей</span></div>
+      </nav>
       <section class="lrn-end" aria-labelledby="lrn-end-title">
         <h2 id="lrn-end-title" class="lrn-end__title">Что дальше</h2>
         <div class="lrn-end__progress" data-section-progress>
@@ -128,8 +137,6 @@
           <ul class="lrn-checklist" data-checklist></ul>
         </div>
         <div class="lrn-next">
-          <a class="lrn-next__card" href="../economy/index.html"><span class="lrn-next__kicker">Предыдущий раздел</span><span class="lrn-num">1</span> Экономика как хозяйство и наука</a>
-          <div class="lrn-next__card is-planned"><span class="lrn-next__kicker">Следующий раздел · готовится</span><span class="lrn-num">3</span> Кривая производственных возможностей</div>
           <a class="lrn-next__card lrn-next__card--lab" href="../../labs/choice/index.html"><span class="lrn-next__kicker">Лаборатория целиком</span>Цена выбора — все сценарии</a>
           <a class="lrn-next__card lrn-next__card--video" href="../../video/index.html"><span class="lrn-next__kicker">Видеолекция</span>Посмотреть тему в формате лекции</a>
           <div class="lrn-next__card is-planned"><span class="lrn-next__kicker">Практикум · готовится</span>Итоговый практикум темы</div>
@@ -209,6 +216,11 @@
         <label><input type="radio" name="size" value="s"><span>Меньше</span></label>
         <label><input type="radio" name="size" value="m"><span>Обычный</span></label>
         <label><input type="radio" name="size" value="l"><span>Крупнее</span></label>
+      </fieldset>
+      <fieldset class="lrn-set lrn-set--row">
+        <legend>Режим чтения</legend>
+        <label><input type="radio" name="layout" value="normal"><span>Обычный</span></label>
+        <label><input type="radio" name="layout" value="focus"><span>Сосредоточенное чтение</span></label>
       </fieldset>
       <fieldset class="lrn-set lrn-set--row">
         <legend>Тема</legend>
