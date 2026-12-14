@@ -1,0 +1,37 @@
+# Лаборатория «Цена выбора». Движок — js/learn/labs/choice.js (engine: choice-cost),
+# здесь только параметры и тексты: их можно менять без программирования.
+# value у варианта — ценность, заданная условием (например, чистый доход);
+# без value лучшую из отвергнутых альтернатив определяет сам ученик.
+id: choice
+engine: choice-cost
+title: Цена выбора
+lead: Соберите свой выбор, упритесь в ограниченность ресурсов и найдите альтернативную стоимость.
+scenarios:
+  - id: bonus
+    title: Премия
+    story: Пятница, вечер. Пришла годовая премия — 30 000 ₽, впереди одна свободная неделя. На что потратить?
+    resources:
+      - { id: money, label: Деньги, unit: ₽, amount: 30000 }
+      - { id: days, label: Свободные дни, unit: дн., amount: 7 }
+    options:
+      - { id: headphones, label: Новые наушники, icon: goods, costs: { money: 30000, days: 0 } }
+      - { id: mountains, label: Неделя в горах, icon: sun, costs: { money: 30000, days: 7 } }
+      - { id: course, label: Интенсив по программированию, icon: book, costs: { money: 20000, days: 5 } }
+  - id: saturday
+    title: Суббота
+    story: Свободна только суббота. Можно пойти на языковые курсы, взять разовый заказ на фрилансе за 3000 ₽ или выспаться.
+    resources:
+      - { id: time, label: Свободная суббота, unit: дн., amount: 1 }
+    options:
+      - { id: courses, label: Языковые курсы, icon: student, costs: { time: 1 } }
+      - { id: freelance, label: Заказ на фрилансе (3000 ₽), icon: firm, costs: { time: 1 } }
+      - { id: sleep, label: Сон до обеда, icon: hourglass, costs: { time: 1 } }
+  - id: farmer
+    title: Фермер
+    story: У фермера одно поле. Ожидаемый чистый доход (выручка минус затраты) — в карточках вариантов.
+    resources:
+      - { id: field, label: Поле, unit: шт., amount: 1 }
+    options:
+      - { id: wheat, label: Посеять пшеницу, icon: goods, costs: { field: 1 }, value: 500000, valueLabel: "500 тыс. ₽" }
+      - { id: sunflower, label: Посеять подсолнечник, icon: sun, costs: { field: 1 }, value: 400000, valueLabel: "400 тыс. ₽" }
+      - { id: rent, label: Сдать поле в аренду, icon: firm, costs: { field: 1 }, value: 300000, valueLabel: "300 тыс. ₽" }
