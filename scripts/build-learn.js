@@ -85,9 +85,27 @@ function normalizeVideo(v) {
     v.workbook = { title: wb.title || 'Рабочий конспект лекции', file: wb.file, exists: fs.existsSync(full), size: fs.existsSync(full) ? fs.statSync(full).size : 0 };
   } else v.workbook = null;
   v.posterExists = !v.poster || fs.existsSync(path.join(ROOT, v.poster));
+  v.posterSet = v.poster && v.posterExists ? posterVariants(v.poster) : [];
   v.showMoments = v.showMoments !== false;
   return v;
 }
+
+// Облегчённые копии обложки рядом с исходным файлом: <имя>-640.avif, <имя>-1280.webp и т. п.
+// Браузер выбирает подходящий формат и размер; исходный JPG остаётся запасным вариантом.
+function posterVariants(file) {
+  const base = file.replace(/\.[a-z0-9]+$/i, '');
+  return [['avif', 'image/avif'], ['webp', 'image/webp']].map(([ext, type]) => {
+    const files = [640, 1280].map((w) => [`${base}-${w}.${ext}`, w]).filter(([f]) => fs.existsSync(path.join(ROOT, f)));
+    return files.length ? { type, files } : null;
+  }).filter(Boolean);
+}
+
+function posterHtml(v, page, eager) {
+  if (!v.poster || !v.posterExists) return '';
+  const sources = v.posterSet.map((s) => `<source type="${s.type}" srcset="${s.files.map(([f, w]) => `${rel(page, f)} ${w}w`).join(', ')}" sizes="${POSTER_SIZES}">`).join('');
+  return `<picture class="lrn-player__poster">${sources}<img src="${rel(page, v.poster)}" alt="" width="1280" height="720" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
+const POSTER_SIZES = '(max-width: 720px) 100vw, 800px';
 
 /* ---------- Адреса ---------- */
 
@@ -217,6 +235,24 @@ function validate(site) {
     });
   });
   return errors;
+}
+
+// Предупреждения (сборку не останавливают): тяжёлые файлы медиатеки замедляют страницы на мобильной связи.
+const MEDIA_WARN_BYTES = 150 * 1024;
+function mediaWarnings(site) {
+  const warnings = [];
+  const size = (f) => { try { return fs.statSync(path.join(ROOT, f)).size; } catch (e) { return 0; } };
+  const kb = (n) => Math.round(n / 1024) + ' КБ';
+  site.media.forEach((m) => {
+    if (m.file && size(m.file) > MEDIA_WARN_BYTES) warnings.push(`media.yaml: ${m.id}: файл ${m.file} весит ${kb(size(m.file))} (рекомендуется до ${kb(MEDIA_WARN_BYTES)}; для SVG — сократить встроенные шрифты: scripts/svg-subset-fonts.py)`);
+  });
+  site.courses.forEach((course) => course.topics.forEach((topic) => {
+    const v = topic.video;
+    if (v && v.poster && v.posterExists && size(v.poster) > MEDIA_WARN_BYTES && !v.posterSet.length) {
+      warnings.push(`${topic.id}/video: обложка ${v.poster} весит ${kb(size(v.poster))}, а облегчённых копий (-640/-1280 .avif/.webp) рядом нет`);
+    }
+  }));
+  return warnings;
 }
 
 /* ---------- Шаблоны ---------- */
@@ -389,6 +425,8 @@ function topicData(site, topic, page) {
     }])),
     video: topic.video && {
       sources: topic.video.sources, title: topic.video.title, poster: topic.video.poster ? rel(page, topic.video.poster) : null,
+      posterSources: topic.video.posterSet.map((s) => ({ type: s.type, srcset: s.files.map(([f, w]) => `${rel(page, f)} ${w}w`).join(', ') })),
+      posterSizes: POSTER_SIZES,
       href: rel(page, P.video(topic)),
       moments: Object.fromEntries(topic.video.moments.map((m) => [m.id, {
         at: m.at, sec: LRN.parseTime(m.at), title: m.title,
@@ -819,7 +857,7 @@ function lectureBlock(topic, page) {
       <h2 class="lrn-band__title" id="lecture-title">Видеолекция <span class="lrn-accent">темы</span></h2>
       <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}${side ? '' : ' is-noside'}">
         ${v.ready ? `<div class="lrn-lecture__main">
-          <div class="lrn-player lrn-player--inline" data-player data-player-inline></div>
+          <div class="lrn-player lrn-player--inline" data-player data-player-inline>${posterHtml(v, page, false)}</div>
           ${videoSwitch(v)}
         </div>` : ''}
         ${side ? `<div class="lrn-lecture__side">
@@ -938,7 +976,7 @@ function videoPage(site, topic) {
     </header>
     <div class="lrn-videopage${v.showMoments ? '' : ' is-single'}">
       <div class="lrn-videopage__main">
-        <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
+        <div class="lrn-player lrn-player--page" data-player data-start="0">${posterHtml(v, page, true)}</div>
         ${videoSwitch(v)}
         ${workbookCard(v, page)}
       </div>
@@ -1064,6 +1102,8 @@ if (require.main === module) {
     console.error(`Контент содержит ошибки (${errors.length}):\n- ` + errors.join('\n- '));
     process.exit(1);
   }
+  const warnings = mediaWarnings(load());
+  if (warnings.length) console.warn(`Предупреждения (${warnings.length}):\n- ` + warnings.join('\n- '));
   let stale = 0;
   for (const [file, html] of Object.entries(files)) {
     const full = path.join(ROOT, file);
@@ -1081,4 +1121,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, P, rel, pathSteps, pathErrors, pathLeaves };
+module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves };

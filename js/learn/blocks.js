@@ -218,9 +218,12 @@
     },
     render: function (b, ctx) {
       var m = ctx.media(b.media);
+      // Первая иллюстрация раздела обычно видна сразу: она грузится без отложенной загрузки и с высоким приоритетом.
+      ctx.figureCount = (ctx.figureCount || 0) + 1;
+      var load = ctx.figureCount === 1 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
       return '<figure class="lrn-figure lrn-figure--' + esc(b.size || 'column') + '"' + idAttr(b) + '>' +
         '<div class="lrn-figure__frame">' +
-        '<img src="' + esc(ctx.asset(m.file)) + '" alt="' + esc(m.alt) + '" width="' + m.width + '" height="' + m.height + '" loading="lazy" decoding="async">' +
+        '<img src="' + esc(ctx.asset(m.file)) + '" alt="' + esc(m.alt) + '" width="' + m.width + '" height="' + m.height + '" ' + load + ' decoding="async">' +
         (b.sticker ? sticker(b.sticker, 'lime') : '') + '</div>' +
         '<figcaption>' + (b.caption ? rich(b.caption, ctx) : '') +
         (m.credit ? ' <span class="lrn-figure__credit">' + esc(m.credit) + '</span>' : '') + '</figcaption></figure>';
