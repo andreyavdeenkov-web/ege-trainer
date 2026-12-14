@@ -127,6 +127,7 @@
     fields: {
       title: { type: 'text', label: 'Заголовок' },
       separator: { type: 'enum', label: 'Знак между колонками', options: ['vs', 'neq', 'and'] },
+      tilt: { type: 'boolean', label: 'Наклонённые карточки' },
       columns: {
         type: 'list', label: 'Колонки', required: true, min: 2,
         fields: {
@@ -148,9 +149,10 @@
           content(c.text, ctx) +
           (c.examples ? '<p class="lrn-compare__examples">' + rich(c.examples, ctx) + '</p>' : '') + '</div>';
       });
-      return '<figure class="lrn-compare"' + idAttr(b) + '>' +
+      var grid = b.columns.length === 2 ? '' : ' style="--cmp:' + b.columns.map(function () { return 'minmax(0,1fr)'; }).join(' auto ') + '"';
+      return '<figure class="lrn-compare' + (b.tilt ? ' lrn-compare--tilt' : '') + '"' + idAttr(b) + '>' +
         (b.title ? '<figcaption class="lrn-compare__title">' + esc(b.title) + '</figcaption>' : '') +
-        '<div class="lrn-compare__grid">' + cols.join('<span class="lrn-compare__sep" aria-hidden="true">' + sep + '</span>') + '</div></figure>';
+        '<div class="lrn-compare__grid"' + grid + '>' + cols.join('<span class="lrn-compare__sep" aria-hidden="true">' + sep + '</span>') + '</div></figure>';
     }
   });
 
@@ -160,16 +162,46 @@
       title: { type: 'text', label: 'Заголовок', required: true },
       sticker: { type: 'text', label: 'Стикер', },
       kind: { type: 'enum', label: 'Вид', options: ['example', 'deep-dive'] },
+      label: { type: 'text', label: 'Надпись над заголовком (вместо «Пример» / «Углублённо»)' },
       open: { type: 'boolean', label: 'Открыт по умолчанию' },
       text: { type: 'content', label: 'Содержание', required: true }
     },
     render: function (b, ctx) {
       var deep = b.kind === 'deep-dive';
       return '<details class="lrn-example' + (deep ? ' lrn-example--deep' : '') + '"' + idAttr(b) + (b.open ? ' open' : '') + '>' +
-        '<summary><span class="lrn-example__kind">' + (deep ? 'Углублённо' : 'Пример') + '</span>' +
+        '<summary><span class="lrn-example__kind">' + esc(b.label || (deep ? 'Углублённо' : 'Пример')) + '</span>' +
         '<span class="lrn-example__title">' + esc(b.title) + '</span>' + sticker(b.sticker, 'lime') +
         '<span class="lrn-example__toggle" aria-hidden="true"></span></summary>' +
         '<div class="lrn-example__body">' + content(b.text, ctx) + '</div></details>';
+    }
+  });
+
+  /* ---------- Таблица ---------- */
+
+  reg('table', {
+    label: 'Таблица', group: 'accent',
+    description: 'Статичная таблица; первая колонка — заголовки строк. На телефоне строки раскладываются карточками.',
+    fields: {
+      title: { type: 'text', label: 'Заголовок' },
+      sticker: { type: 'text', label: 'Стикер' },
+      columns: { type: 'list', label: 'Заголовки колонок', required: true, min: 2, of: { type: 'richtext', required: true } },
+      rows: { type: 'list', label: 'Строки', required: true, min: 1, of: { type: 'list', required: true, of: { type: 'richtext', required: true } } }
+    },
+    validate: function (b) {
+      return (b.rows || []).map(function (r, i) { return Array.isArray(r) && r.length !== b.columns.length ? 'строка ' + (i + 1) + ': ячеек должно быть ' + b.columns.length : null; })
+        .filter(Boolean);
+    },
+    render: function (b, ctx) {
+      var plainCols = b.columns.map(function (c) { return LRN.plain(c); });
+      return '<figure class="lrn-table"' + idAttr(b) + '>' +
+        (b.title || b.sticker ? '<figcaption class="lrn-table__title">' + sticker(b.sticker, 'lime') + (b.title ? '<span>' + esc(b.title) + '</span>' : '') + '</figcaption>' : '') +
+        '<div class="lrn-table__scroll"><table><thead><tr>' +
+        b.columns.map(function (c) { return '<th scope="col">' + rich(c, ctx) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        b.rows.map(function (r) {
+          return '<tr>' + r.map(function (c, i) {
+            return i === 0 ? '<th scope="row">' + rich(c, ctx) + '</th>' : '<td data-label="' + esc(plainCols[i]) + '">' + rich(c, ctx) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></figure>';
     }
   });
 
@@ -275,7 +307,7 @@
           id: { type: 'id', label: 'id', required: true },
           text: { type: 'richtext', label: 'Объект', required: true },
           category: { type: 'id', label: 'Верная группа', required: true },
-          explanation: { type: 'richtext', label: 'Объяснение', required: true }
+          explanation: { type: 'richtext', label: 'Объяснение' }
         }
       },
       summary: { type: 'content', label: 'Вывод после проверки' }

@@ -417,7 +417,7 @@
         li.classList.toggle('is-wrong', !ok);
         var right = data.categories[task.items[i].match - 1].label;
         fb.innerHTML = '<p class="lrn-ex__verdict">' + (ok ? '<span aria-hidden="true">✓</span> Верно' : '<span aria-hidden="true">✕</span> Неверно. Правильно: «' + LRN.esc(right) + '»') + '</p>' +
-          '<p class="lrn-ex__expl">' + it.explanation + '</p>';
+          (it.explanation ? '<p class="lrn-ex__expl">' + it.explanation + '</p>' : '');
         fb.hidden = false;
         $$('input', li).forEach(function (input) {
           input.closest('label').classList.toggle('is-key', catIndex[input.value] === task.items[i].match);

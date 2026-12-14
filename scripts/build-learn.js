@@ -383,7 +383,7 @@ function interactiveData(blocks, ctx) {
         kind: b.kind,
         fingerprint: LRN.fingerprint({ c: b.categories, i: b.items.map((it) => [it.id, it.text, it.category]) }),
         categories: b.categories.map((c) => ({ id: c.id, label: c.label })),
-        items: b.items.map((it) => ({ id: it.id, category: it.category, explanation: LRN.inline(it.explanation, ctx) }))
+        items: b.items.map((it) => ({ id: it.id, category: it.category, explanation: it.explanation ? LRN.inline(it.explanation, ctx) : '' }))
       };
     }
     if (b.type === 'flow') out[b.id] = { steps: b.steps.map((s) => s.id), perspectives: (b.perspectives || []).map((p) => p.id) };

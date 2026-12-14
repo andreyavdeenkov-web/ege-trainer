@@ -8,8 +8,8 @@ lead: Хозяйство и наука · выбор и его цена · КП�
 stickers: [Выбор, Ресурсы]
 book:
   sections:
-    - { id: why-choose, number: 0, title: "Введение: почему нам приходится выбирать?", file: book/00-why-choose.md, status: draft }
-    - { id: economy, number: 1, title: Экономика как хозяйство и наука, sticker: Деятельность · роль, file: book/01-economy.md, status: draft }
+    - { id: why-choose, number: 0, title: Почему нам приходится выбирать?, file: book/00-why-choose.md }
+    - { id: economy, number: 1, title: Экономика как хозяйство и наука, sticker: Деятельность · роль, file: book/01-economy.md }
     - { id: choice, number: 2, title: "Блага, ограниченность ресурсов и экономический выбор", sticker: Цена выбора, file: book/02-choice.md }
     - { id: ppf, number: 3, title: Кривая производственных возможностей, sticker: Модель выбора, file: book/03-ppf.md, status: draft }
     - { id: science, number: 4, title: "Главные вопросы экономики, предмет и методы экономической науки", sticker: Наука, file: book/04-science.md, status: draft }
