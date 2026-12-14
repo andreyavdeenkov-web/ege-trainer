@@ -176,6 +176,7 @@ function validate(site) {
           if (!ref) errors.push(`${topic.id}/video: ${m.id}: нет раздела или якоря ${m.section}#${m.anchor}`);
         });
       }
+      pathErrors(topic).forEach((e) => errors.push(e));
       topic.labs.forEach((lab) => {
         const engine = LRN.labs.get(lab.engine);
         if (!engine) { errors.push(`${topic.id}/labs/${lab.id}: неизвестный движок ${lab.engine}`); return; }
@@ -401,7 +402,7 @@ function sectionPage(site, topic, s) {
   const ctx = renderCtx(site, topic, page, []);
   const meta = s.doc.meta;
   const body = LRN.blocks.render(s.doc.blocks, ctx);
-  const minutes = Math.max(1, Math.round(words(s.doc.blocks) / 170));
+  const minutes = readingMinutes(s);
   const subToc = s.doc.blocks.filter((b) => b.type === 'heading' && b.level === 2);
   const moment = meta.moment && ctx.ref(meta.moment);
   const idx = topic.sections.indexOf(s);
@@ -542,6 +543,95 @@ function videoDialog() {
   </dialog>`;
 }
 
+/* ---------- Маршрут изучения темы ---------- */
+
+// Виды этапов маршрута (topic.yaml → path.steps) и их объёмные иконки.
+const PATH_KINDS = { section: 'book', video: 'video', lab: 'lab', practicum: 'practicum', sources: 'library', diary: 'diary' };
+
+const readingMinutes = (s) => Math.max(1, Math.round(words(s.doc.blocks) / 170));
+
+/** Ошибки в описании маршрута: неизвестный вид, ссылка в никуда, повтор id. */
+function pathErrors(topic) {
+  const where = `${topic.id}/topic.yaml → path`;
+  const steps = (topic.path && topic.path.steps) || [];
+  const out = [];
+  const ids = steps.map(stepId);
+  ids.forEach((id, i) => { if (ids.indexOf(id) !== i) out.push(`${where}: этап ${id} повторяется`); });
+  steps.forEach((st, i) => {
+    const at = `${where}: этап ${i + 1}`;
+    if (!PATH_KINDS[st.kind]) out.push(`${at}: kind — одно из ${Object.keys(PATH_KINDS).join(', ')}`);
+    if (st.kind === 'section' && !topic.sections.some((x) => x.id === st.ref)) out.push(`${at}: нет раздела ${st.ref}`);
+    if (st.kind === 'lab' && !topic.labs.some((x) => x.id === st.ref)) out.push(`${at}: нет лаборатории ${st.ref}`);
+    if (st.time !== undefined && !(Number.isInteger(st.time) && st.time > 0)) out.push(`${at}: time — число минут`);
+  });
+  return out;
+}
+
+function stepId(st) { return st.id || `${st.kind}-${st.ref || st.kind}`; }
+
+/**
+ * Этапы маршрута для страницы. Этап доступен, только если материал опубликован;
+ * недоступный этап не бывает обязательным и показывается в строке «появятся позже».
+ */
+function pathSteps(topic, page) {
+  return ((topic.path && topic.path.steps) || []).map((st) => {
+    let title = st.title;
+    let href = null;
+    let minutes = st.time || null;
+    const auto = {};
+    if (st.kind === 'section') {
+      const x = topic.sections.find((y) => y.id === st.ref);
+      title = title || `Раздел ${x.number}. ${x.title}`;
+      if (x.status === 'published') { href = rel(page, P.section(topic, x)); minutes = minutes || readingMinutes(x); auto.section = x.id; }
+    } else if (st.kind === 'lab') {
+      const l = topic.labs.find((y) => y.id === st.ref);
+      title = title || `Лаборатория «${l.title}»`;
+      href = rel(page, P.lab(topic, l));
+      auto.lab = l.id;
+    } else if (st.kind === 'video') {
+      title = title || 'Видеолекция';
+      if (topic.video && topic.video.videoId) href = rel(page, P.video(topic));
+    } else {
+      const r = topic.resources[st.kind];
+      title = title || (r && r.title) || st.kind;
+      if (r && r.href) href = r.href;
+    }
+    return { id: stepId(st), kind: st.kind, icon: PATH_KINDS[st.kind], title, href, minutes, note: st.note || '',
+      available: Boolean(href), required: Boolean(href) && st.required !== false, auto };
+  });
+}
+
+function pathBlock(topic, page, ctx) {
+  const steps = pathSteps(topic, page);
+  if (!steps.length) return '';
+  const ready = steps.filter((x) => x.available);
+  const later = steps.filter((x) => !x.available);
+  const required = ready.filter((x) => x.required);
+  const total = required.every((x) => x.minutes) ? required.reduce((a, x) => a + x.minutes, 0) : 0;
+  const first = required[0] || ready[0];
+  const row = (x, i) => `<li class="lrn-path__step${x.required ? ' is-required' : ' is-optional'}${x === first ? ' is-next' : ''}" data-step="${x.id}"${x.auto.section ? ` data-auto-section="${x.auto.section}"` : ''}${x.auto.lab ? ` data-auto-lab="${x.auto.lab}"` : ''}>
+          <span class="lrn-path__n" aria-hidden="true">${i + 1}</span>
+          ${icon(page, x.icon, 'lrn-path__icon', 44)}
+          <span class="lrn-path__body">
+            <a class="lrn-path__title" href="${x.href}">${esc(x.title)}</a>
+            <span class="lrn-path__meta">${x.required ? '<span class="lrn-sticker lrn-sticker--lime">обязательно</span>' : '<span class="lrn-sticker lrn-sticker--paper">дополнительно</span>'}${x.minutes ? `<span class="lrn-path__time">≈ ${x.minutes} мин</span>` : ''}<span class="lrn-path__here" aria-hidden="true">${x === first ? 'начните здесь' : ''}</span></span>
+            ${x.note ? `<span class="lrn-path__note">${LRN.inline(x.note, ctx)}</span>` : ''}
+          </span>
+          <label class="lrn-path__check"><input type="checkbox" data-step-check="${x.id}" disabled><span>пройдено</span></label>
+        </li>`;
+  return `<section class="lrn-band lrn-path" id="path" aria-labelledby="path-title" data-path>
+      <div class="lrn-path__head">
+        <h2 class="lrn-band__title" id="path-title">Ваш маршрут <span class="lrn-accent">изучения темы</span></h2>
+        <p class="lrn-path__summary"><span>Обязательных этапов: ${required.length}${total ? ` · ≈ ${total} мин` : ''}</span><span class="lrn-path__count" data-path-count aria-live="polite"></span></p>
+      </div>
+      ${topic.path.intro ? `<p class="lrn-path__intro">${LRN.inline(topic.path.intro, ctx)}</p>` : ''}
+      <ol class="lrn-path__list">
+        ${ready.map(row).join('\n        ')}
+      </ol>
+      ${later.length ? `<p class="lrn-path__later"><strong>Появятся в маршруте позже:</strong> ${later.map((x) => esc(x.title)).join(' · ')}</p>` : ''}
+    </section>`;
+}
+
 function topicPage(site, topic) {
   const page = P.topic(topic);
   const course = topic.course;
@@ -565,6 +655,8 @@ function topicPage(site, topic) {
       </div>
       <p class="lrn-cover__note">Видеолекция и учебник — два самостоятельных способа освоить одну и ту же теорию. Выберите удобный или совмещайте: они связаны ссылками.</p>
     </section>
+
+    ${pathBlock(topic, page, ctx)}
 
     <section class="lrn-band" aria-labelledby="res-title">
       <h2 class="lrn-band__title" id="res-title">Ресурсы <span class="lrn-accent">темы</span></h2>
@@ -804,4 +896,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, P, rel };
+module.exports = { build, load, validate, P, rel, pathSteps, pathErrors };

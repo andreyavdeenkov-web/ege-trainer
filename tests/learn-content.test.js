@@ -154,3 +154,25 @@ test('прогресс раздела считается по списку эл�
   assert.equal(st.done, 2);
   assert.equal(st.pct, 67);
 });
+
+test('маршрут темы: неопубликованное не обязательно, ошибки в описании ловятся', () => {
+  const { courses } = builder.load();
+  const topic = courses[0].topics[0];
+  const steps = builder.pathSteps(topic, builder.P.topic(topic));
+  assert.ok(steps.length > 0);
+  steps.forEach((s) => { if (!s.available) assert.equal(s.required, false, s.id); });
+  const ppf = steps.find((s) => s.id === 'section-ppf');
+  assert.equal(ppf.available, false);
+  const first = steps.find((s) => s.id === 'section-why-choose');
+  assert.ok(first.required && first.minutes > 0 && first.href);
+  const broken = { ...topic, path: { steps: [{ kind: 'section', ref: 'nope' }, { kind: 'quiz' }, { kind: 'lab', ref: 'choice', time: 'долго' }] } };
+  assert.equal(builder.pathErrors(broken).length, 3);
+});
+
+test('прогресс темы: отметки маршрута сохраняются и не ломают старые записи', () => {
+  LRN.store.save('topic:t-path', { schemaVersion: 1, topicId: 't-path', sections: {}, blocks: {}, labs: {} });
+  assert.deepEqual(LRN.progress.get('t-path').steps, {});
+  LRN.progress.update('t-path', (p) => { p.steps['section-a'] = true; });
+  assert.equal(LRN.progress.get('t-path').steps['section-a'], true);
+  LRN.store.remove('topic:t-path');
+});
