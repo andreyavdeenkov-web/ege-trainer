@@ -1,11 +1,17 @@
 # Видеолекция темы. Самостоятельный ресурс с тем же теоретическим ядром, что и учебник:
 # фрагменты (moments) связывают лекцию с разделами учебника в обе стороны.
-# provider: youtube | rutube; videoId — идентификатор ролика (ссылки будут добавлены позднее).
+# sources — одна и та же лекция на разных площадках; ученик переключается между ними в плеере.
+#   youtube: id ролика или ссылка (youtu.be/…, youtube.com/watch?v=…);
+#   vk: ссылка на ролик в VK Видео (vkvideo.ru/video-123_456) или код для встраивания (video_ext.php?oid=…&id=…&hash=…);
+#   rutube: id ролика. Площадка без ссылки в плеере не показывается.
+# workbook — рабочий конспект лекции в PDF: путь от корня сайта, например assets/learn/workbooks/econ-intro.pdf.
 # Тайм-коды в прототипе условные.
 id: lecture
 title: Введение в экономику — видеолекция
-provider: youtube
-videoId: null
+sources:
+  youtube: null
+  vk: null
+workbook: null
 duration: "—"
 moments:
   - { id: m-start, at: "00:00", title: "Задача на старте: наушники или горы?", section: why-choose }

@@ -28,7 +28,7 @@
 
   function settings() {
     var s = LRN.store.load('settings') || {};
-    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme, layout: s.layout || SETTINGS_DEFAULT.layout };
+    return { font: s.font || SETTINGS_DEFAULT.font, size: s.size || SETTINGS_DEFAULT.size, theme: s.theme || SETTINGS_DEFAULT.theme, layout: s.layout || SETTINGS_DEFAULT.layout, videoProvider: s.videoProvider || null };
   }
 
   function applySettings(s) {
@@ -689,19 +689,28 @@
 
   /* ================= Видео ================= */
 
+  // Одна лекция на нескольких площадках: выбранная площадка хранится в настройках чтения.
+  function videoSource() {
+    var list = (D.video && D.video.sources) || [];
+    var pref = settings().videoProvider;
+    return list.filter(function (x) { return x.provider === pref; })[0] || list[0] || null;
+  }
+
   function renderPlayer(el, moment, autoplay) {
     var v = D.video;
     el.textContent = '';
+    el._moment = moment || null;
     var sec = moment ? moment.sec : 0;
-    var url = LRN.videoEmbedUrl(v.provider, v.videoId, sec);
-    var provider = LRN.VIDEO_PROVIDERS[v.provider] || v.provider;
+    var src = videoSource();
+    var url = src && LRN.videoEmbedUrl(src.provider, src.id, sec, src.hash);
+    var provider = src ? LRN.VIDEO_PROVIDERS[src.provider] || src.provider : '';
     if (!url) {
       var ph = doc.createElement('div');
       ph.className = 'lrn-player__placeholder';
       ph.innerHTML = '<span class="lrn-player__play" aria-hidden="true">▶</span>' +
         '<span class="lrn-player__text"><strong>Видео будет подключено позже</strong>' +
         '<span>' + (moment ? 'Фрагмент начнётся с ' + LRN.esc(moment.at) + ': «' + LRN.esc(moment.title) + '»' : 'Ссылка на лекцию появится после публикации') + '</span>' +
-        '<span class="lrn-player__provider">Поддерживаются YouTube и Rutube</span></span>';
+        '</span>';
       el.appendChild(ph);
       return;
     }
@@ -732,8 +741,33 @@
     return m ? Object.assign({ id: id }, m) : null;
   }
 
+  function initVideoSwitch() {
+    var src = videoSource();
+    function mark() {
+      var cur = videoSource();
+      $$('[data-provider]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!cur && b.dataset.provider === cur.provider)); });
+    }
+    mark();
+    $$('[data-provider]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = settings();
+        s.videoProvider = b.dataset.provider;
+        LRN.store.save('settings', s);
+        mark();
+        // Плееры перерисовываются на выбранной площадке; уже запущенный — сразу с той же точки фрагмента.
+        $$('[data-player]').forEach(function (el) {
+          if (!el.closest('dialog') || el.closest('dialog').open) renderPlayer(el, el._moment, !!el.querySelector('iframe'));
+        });
+        LRN.events.emit({ verb: 'configured', object: 'settings/videoProvider', result: { value: b.dataset.provider } });
+      });
+    });
+    return src;
+  }
+
   function initVideo() {
     if (!D.video) return;
+    initVideoSwitch();
+    $$('[data-player-inline]').forEach(function (el) { renderPlayer(el, null, false); });
     var dlg = $('#lrn-video');
     var pagePlayer = $('.lrn-player--page');
     if (pagePlayer) {
