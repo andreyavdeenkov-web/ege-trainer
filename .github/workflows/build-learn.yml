@@ -1,0 +1,55 @@
+# Автоматическая пересборка учебника после правки контента (в том числе прямо на github.com).
+# Правите content/… или добавляете изображения в assets/media/… → сборщик проверяет контент,
+# пересобирает страницы учебника (courses/, economics/) и сохраняет их отдельным коммитом.
+# Если в тексте ошибка, запуск завершится красным крестиком, а в журнале будет написано, что исправить.
+name: Сборка учебника
+
+on:
+  push:
+    paths:
+      - 'content/**'
+      - 'assets/media/**'
+      - 'assets/learn/**'
+      - 'scripts/build-learn.js'
+      - 'scripts/learn/**'
+      - 'js/learn/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-learn-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Установка
+        run: npm ci
+      - name: Проверка контента и сборка страниц
+        run: node scripts/build-learn.js
+      - name: Сохранение страниц
+        run: |
+          git add -A courses economics
+          if git diff --cached --quiet; then echo "Страницы уже соответствуют контенту."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Учебник: пересборка страниц после правки контента"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed=yes" >> "$GITHUB_ENV"
+      # Коммит, сделанный этим запуском, может не запустить публикацию GitHub Pages сам: запрашиваем её явно.
+      - name: Публикация на сайте
+        if: env.pushed == 'yes' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

@@ -55,6 +55,8 @@ function load() {
         const file = path.join(tdir, s.file);
         const doc = md.parse(fs.readFileSync(file, 'utf8'), path.relative(ROOT, file));
         if (doc.meta.id !== s.id) errors.push(`${s.file}: id в паспорте (${doc.meta.id}) не совпадает с topic.yaml (${s.id})`);
+        // status: draft — файл есть, но раздел ещё не публикуется (на сайте — «готовится»).
+        if (s.status === 'draft') return { ...s, status: 'planned', draft: true, doc, file };
         return { ...s, status: 'published', doc, file };
       });
       topic.video = topic.resources.video ? readYaml(path.join(tdir, topic.resources.video)) : null;
