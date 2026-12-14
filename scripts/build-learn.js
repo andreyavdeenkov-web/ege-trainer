@@ -571,7 +571,7 @@ function stepId(st) { return st.id || `${st.kind}-${st.ref || st.kind}`; }
 
 /**
  * Этапы маршрута для страницы. Этап доступен, только если материал опубликован;
- * недоступный этап не бывает обязательным и показывается в строке «появятся позже».
+ * недоступный этап не бывает обязательным и не показывается, пока материал не опубликован.
  */
 function pathSteps(topic, page) {
   return ((topic.path && topic.path.steps) || []).map((st) => {
@@ -605,7 +605,6 @@ function pathBlock(topic, page, ctx) {
   const steps = pathSteps(topic, page);
   if (!steps.length) return '';
   const ready = steps.filter((x) => x.available);
-  const later = steps.filter((x) => !x.available);
   const required = ready.filter((x) => x.required);
   const total = required.every((x) => x.minutes) ? required.reduce((a, x) => a + x.minutes, 0) : 0;
   const first = required[0] || ready[0];
@@ -628,7 +627,6 @@ function pathBlock(topic, page, ctx) {
       <ol class="lrn-path__list">
         ${ready.map(row).join('\n        ')}
       </ol>
-      ${later.length ? `<p class="lrn-path__later"><strong>Появятся в маршруте позже:</strong> ${later.map((x) => esc(x.title)).join(' · ')}</p>` : ''}
     </section>`;
 }
 
@@ -653,7 +651,7 @@ function topicPage(site, topic) {
         <a class="lrn-btn lrn-btn--primary lrn-btn--lg" data-continue href="${first ? rel(page, P.section(topic, first)) : '#'}">Начать с учебника</a>
         ${topic.video ? `<a class="lrn-btn lrn-btn--ghost lrn-btn--lg" href="${rel(page, P.video(topic))}"><span aria-hidden="true">▶</span> Смотреть лекцию</a>` : ''}
       </div>
-      <p class="lrn-cover__note">Видеолекция и учебник — два самостоятельных способа освоить одну и ту же теорию. Выберите удобный или совмещайте: они связаны ссылками.</p>
+      <p class="lrn-cover__note">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию.</p>
     </section>
 
     ${pathBlock(topic, page, ctx)}
@@ -740,7 +738,7 @@ function videoPage(site, topic) {
     <header class="lrn-pagehead">
       <span class="lrn-sticker lrn-sticker--violet">Видеолекция</span>
       <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
-      <p class="lrn-pagehead__lead">Лекция и учебник опираются на одно теоретическое ядро, но не повторяют друг друга: выберите удобный способ освоения темы. Фрагменты лекции связаны с разделами учебника.</p>
+      <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию. Фрагменты лекции связаны с разделами учебника.</p>
     </header>
     <div class="lrn-videopage">
       <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
