@@ -163,7 +163,7 @@
       });
       $$('[data-route-status="' + s.id + '"]').forEach(function (el) {
         el.textContent = st.done === 0 ? (p.sections[s.id] ? 'начат' : 'не начат') : (st.done === st.total ? 'пройден ✓' : 'выполнено ' + st.pct + '%');
-        el.className = 'lrn-route__status' + (st.done === st.total ? ' is-done' : '');
+        el.className = 'lrn-path__status' + (st.done === st.total ? ' is-done' : '');
       });
       if (s.id !== SECTION) return;
       $$('[data-section-pct]').forEach(function (el) { el.textContent = st.pct + '%'; });
@@ -221,28 +221,55 @@
     else delete s.readAt;
   }
 
+  // Листья маршрута — шаги с отметкой: одиночные этапы и элементы групп (параграфы, лаборатории).
+  // Группа пройдена, когда пройдены её обязательные элементы (или все, если обязательных нет).
   function renderPath() {
     var box = $('[data-path]');
     if (!box) return;
     var p = LRN.progress.get(TOPIC);
-    var steps = $$('.lrn-path__step', box);
-    var next = null, req = 0, reqDone = 0;
-    steps.forEach(function (li) {
+    var leaves = $$('[data-step-check]', box).map(function (input) { return input.closest('[data-step]'); });
+    var next = null, req = 0, reqDone = 0, anyDone = false;
+    leaves.forEach(function (li) {
       var done = stepDone(p, li);
       var input = $('[data-step-check]', li);
       input.checked = done;
       input.disabled = false;
       li.classList.toggle('is-done', done);
+      if (done) anyDone = true;
       if (li.classList.contains('is-required')) { req++; if (done) reqDone++; }
       if (!done && !next && li.classList.contains('is-required')) next = li;
     });
-    if (!next) next = steps.filter(function (li) { return !li.classList.contains('is-done'); })[0] || null;
-    steps.forEach(function (li) {
-      var here = $('.lrn-path__here', li);
-      var isNext = li === next;
-      li.classList.toggle('is-next', isNext);
-      here.textContent = isNext ? (reqDone || $$('.is-done', box).length ? 'следующий шаг' : 'начните здесь') : '';
+    if (!next) next = leaves.filter(function (li) { return !li.classList.contains('is-done'); })[0] || null;
+    $$('[data-group]', box).forEach(function (g) {
+      var items = $$('.lrn-path__sub-item', g);
+      var ready = items.filter(function (li) { return $('[data-step-check]', li); });
+      var must = ready.filter(function (li) { return li.classList.contains('is-required'); });
+      var basis = must.length ? must : ready;
+      var doneN = items.filter(function (li) { return li.classList.contains('is-done'); }).length;
+      g.classList.toggle('is-done', basis.length > 0 && basis.every(function (li) { return li.classList.contains('is-done'); }));
+      var count = $('[data-group-count]', g);
+      if (count) count.textContent = count.getAttribute('data-label') + ' ' + doneN + ' из ' + items.length;
     });
+    var word = anyDone ? 'следующий шаг' : 'начните здесь';
+    $$('[data-step]', box).forEach(function (li) {
+      li.classList.remove('is-next');
+      var here = $('.lrn-path__here', li);
+      if (here && here.closest('[data-step]') === li) here.textContent = '';
+    });
+    if (next) {
+      next.classList.add('is-next');
+      $('.lrn-path__here', next).textContent = word;
+      var group = next.parentNode.closest('[data-group]');
+      if (group) {
+        // Группа ведёт к следующему элементу: ссылка в заголовке и подсказка.
+        group.classList.add('is-next');
+        var link = $('a.lrn-path__subtitle', next);
+        var title = $('a.lrn-path__title', group);
+        if (link && title) title.href = link.getAttribute('href');
+        var num = $('.lrn-num', next);
+        $('.lrn-path__here', group).textContent = word + (num ? ': параграф ' + num.textContent : '');
+      }
+    }
     var count = $('[data-path-count]', box);
     if (count) count.textContent = req && reqDone === req ? 'Обязательная часть пройдена ✓' : 'Пройдено: ' + reqDone + ' из ' + req;
   }

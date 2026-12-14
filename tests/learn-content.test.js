@@ -155,18 +155,25 @@ test('прогресс раздела считается по списку эл�
   assert.equal(st.pct, 67);
 });
 
-test('маршрут темы: неопубликованное не обязательно, ошибки в описании ловятся', () => {
+test('маршрут темы: единый список, учебник — все параграфы главы, неопубликованное не обязательно', () => {
   const { courses } = builder.load();
   const topic = courses[0].topics[0];
   const steps = builder.pathSteps(topic, builder.P.topic(topic));
-  assert.ok(steps.length > 0);
+  assert.deepEqual(steps.map((s) => s.kind), ['video', 'book', 'labs', 'practicum', 'sources', 'diary']);
+  const book = steps.find((s) => s.kind === 'book');
+  const paragraphs = topic.sections.filter((x) => x.file);
+  assert.deepEqual(book.children.map((c) => c.auto.section), paragraphs.map((x) => x.id), 'в учебнике все параграфы, практикума нет');
+  const leaves = builder.pathLeaves(steps);
+  leaves.forEach((s) => { if (!s.available) assert.equal(s.required, false, s.id); });
   steps.forEach((s) => { if (!s.available) assert.equal(s.required, false, s.id); });
-  const ppf = steps.find((s) => s.id === 'section-ppf');
+  const ppf = leaves.find((s) => s.id === 'section-ppf');
   assert.equal(ppf.available, false);
-  const first = steps.find((s) => s.id === 'section-why-choose');
+  const first = leaves.find((s) => s.id === 'section-why-choose');
   assert.ok(first.required && first.minutes > 0 && first.href);
-  const broken = { ...topic, path: { steps: [{ kind: 'section', ref: 'nope' }, { kind: 'quiz' }, { kind: 'lab', ref: 'choice', time: 'долго' }] } };
-  assert.equal(builder.pathErrors(broken).length, 3);
+  assert.equal(leaves.find((s) => s.id === 'section-choice').required, false);
+  assert.equal(leaves.find((s) => s.id === 'lab-choice').required, false);
+  const broken = { ...topic, path: { steps: [{ kind: 'section', ref: 'nope' }, { kind: 'quiz' }, { kind: 'lab', ref: 'choice', time: 'долго' }, { kind: 'book', items: { practicum: {} } }] } };
+  assert.equal(builder.pathErrors(broken).length, 4);
 });
 
 test('прогресс темы: отметки маршрута сохраняются и не ломают старые записи', () => {
