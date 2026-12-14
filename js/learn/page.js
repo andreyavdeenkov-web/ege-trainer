@@ -151,11 +151,12 @@
   function renderProgress() {
     if (!TOPIC) return;
     var p = LRN.progress.get(TOPIC);
-    var bookDone = 0, bookTotal = 0;
+    // Изучено параграфов: прочитанные (readAt) из всех параграфов главы, включая неопубликованные.
+    var studied = sectionsData().filter(function (s) { return s.paragraph && p.sections[s.id] && p.sections[s.id].readAt; }).length;
+    $$('[data-book-read]').forEach(function (el) { el.textContent = studied; });
     sectionsData().forEach(function (s) {
       if (s.status !== 'published') return;
       var st = LRN.progress.sectionState(p, s);
-      bookDone += st.done; bookTotal += st.total;
       $$('[data-ring="' + s.id + '"]').forEach(function (r) {
         r.style.setProperty('--p', st.pct);
         r.setAttribute('title', 'Выполнено ' + st.pct + '%');
@@ -186,8 +187,6 @@
         });
       });
     });
-    var bookPct = bookTotal ? Math.round(bookDone / bookTotal * 100) : 0;
-    $$('[data-book-pct]').forEach(function (el) { el.textContent = bookPct + '%'; });
     // «Продолжить» на странице темы.
     var cont = $('[data-continue]');
     if (cont && p.lastSection) {
@@ -313,6 +312,10 @@
         bottomBar.classList.toggle('is-hidden', dy > 0 && y > 160 && !nearEnd);
         lastY = y;
       }, { passive: true });
+      // Пока ученик работает с упражнением или лабораторией, панель не заслоняет кнопки.
+      article.addEventListener('focusin', function (e) {
+        if (e.target.matches('input, button, select, textarea, summary')) bottomBar.classList.add('is-hidden');
+      });
     }
   }
 

@@ -351,7 +351,7 @@ function topicData(site, topic, page) {
   return {
     topic: { id: topic.id, title: topic.title, href: rel(page, P.topic(topic)) },
     sections: topic.sections.map((s) => ({
-      id: s.id, number: s.number, title: s.title, status: s.status,
+      id: s.id, number: s.number, title: s.title, status: s.status, paragraph: Boolean(s.file),
       href: s.status === 'published' ? rel(page, P.section(topic, s)) : null,
       track: s.status === 'published' ? trackable(s.doc.blocks) : []
     })),
@@ -450,8 +450,8 @@ function sectionPage(site, topic, s) {
         ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], [`Раздел ${s.number}`]])}
         <p class="lrn-where">
           <a class="lrn-where__back" href="${rel(page, P.topic(topic))}"><span aria-hidden="true">←</span> К материалам темы</a>
-          <span class="lrn-where__pos">Раздел ${s.number} · ${pos}-й из ${paragraphs.length} в теме</span>
-          <span class="lrn-where__book" title="Доля выполненного во всех опубликованных разделах учебника">Учебник пройден на <b data-book-pct>0%</b></span>
+          <span class="lrn-where__pos">Параграф ${pos} из ${paragraphs.length}</span>
+          <span class="lrn-where__book" title="Параграф изучен, когда отмечено «Текст раздела прочитан». В счёт входят и ещё не опубликованные параграфы главы">Изучено <b data-book-read>0</b> из ${paragraphs.length}</span>
         </p>
         <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">${s.number}</span>${meta.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">${esc(meta.sticker)}</span>` : ''}</div>
         <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел ${s.number}. </span>${twoTone(meta.title, meta.accent)}</h1>
@@ -488,7 +488,7 @@ function sectionPage(site, topic, s) {
       </section>`;
 
   const bottom = `<nav class="lrn-bottombar" aria-label="Навигация по разделу">
-    <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false"><span aria-hidden="true">☰</span> Оглавление</button>
+    <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false" title="Оглавление"><span aria-hidden="true">☰</span> <span class="lrn-bottombar__label">Оглавление</span></button>
     <span class="lrn-bottombar__progress" data-bottom-progress aria-hidden="true">0%</span>
     ${prev && prev.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, prev))}" aria-label="Предыдущий раздел">←</a>` : '<span class="lrn-bottombar__btn is-disabled" aria-hidden="true">←</span>'}
     ${next && next.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, next))}" aria-label="Следующий раздел">→</a>` : '<span class="lrn-bottombar__btn is-disabled" title="Следующий раздел готовится" aria-hidden="true">→</span>'}
