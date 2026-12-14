@@ -1,0 +1,156 @@
+'use strict';
+
+/**
+ * Учебник: модель контента lrn-doc/1, разметка, лаборатория «Цена выбора»,
+ * хранилище прогресса и соответствие сгенерированных страниц контенту.
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const YAML = require('yaml');
+
+const builder = require('../scripts/build-learn.js');
+const md = require('../scripts/learn/markdown.js');
+const LRN = require('../js/learn/core.js');
+const choice = require('../js/learn/labs/choice.js');
+require('../js/learn/store.js');
+
+const root = path.join(__dirname, '..');
+const SECTION = path.join(root, 'content/economics/introduction/book/02-choice.md');
+
+const ctx = (extra) => Object.assign({
+  concept: (id) => (id === 'need' ? { title: 'Потребность' } : null),
+  ref: (r) => (r === 'lab/choice' ? { href: '../labs/choice/index.html' } : r === 'diary' ? { planned: true } : null),
+  errors: []
+}, extra);
+
+test('контент учебника проходит проверку, все страницы собираются', () => {
+  const { errors, files } = builder.build();
+  assert.deepEqual(errors, []);
+  assert.ok(Object.keys(files).includes('economics/introduction/book/choice/index.html'));
+});
+
+test('сгенерированные страницы соответствуют контенту (node scripts/build-learn.js)', () => {
+  const { files } = builder.build();
+  for (const [file, html] of Object.entries(files)) {
+    const full = path.join(root, file);
+    assert.ok(fs.existsSync(full), `нет файла ${file}`);
+    assert.equal(fs.readFileSync(full, 'utf8'), html, `устарела страница ${file}`);
+  }
+});
+
+test('Markdown ↔ дерево блоков: сериализация без потерь', () => {
+  const doc = md.parse(fs.readFileSync(SECTION, 'utf8'), '02-choice.md');
+  assert.equal(doc.schema, LRN.SCHEMA);
+  assert.ok(doc.blocks.length > 20);
+  const again = md.parse(md.serialize(doc), 'roundtrip');
+  assert.deepEqual(again, doc);
+  // Повторная сериализация стабильна.
+  assert.equal(md.serialize(again), md.serialize(doc));
+});
+
+test('строковые абзацы, похожие на разметку, переживают сериализацию', () => {
+  const doc = { schema: LRN.SCHEMA, meta: { title: 'Т' }, blocks: [
+    { type: 'paragraph', text: '## это не заголовок' },
+    { type: 'paragraph', text: '- и не список' },
+    { type: 'paragraph', text: '::: и не блок' }
+  ] };
+  assert.deepEqual(md.parse(md.serialize(doc), 't'), doc);
+});
+
+test('строчная разметка: выделения, термины, ссылки, без HTML', () => {
+  const c = ctx();
+  const html = LRN.inline('**жирный** *курсив* ==важно== [[нужды|need]] [лаб](ref:lab/choice) <b>x</b>', c);
+  assert.match(html, /<strong>жирный<\/strong>/);
+  assert.match(html, /<em>курсив<\/em>/);
+  assert.match(html, /<mark class="lrn-hl">важно<\/mark>/);
+  assert.match(html, /class="lrn-term"[^>]*data-concept="need"/);
+  assert.match(html, /href="\.\.\/labs\/choice\/index\.html"/);
+  assert.match(html, /&lt;b&gt;x&lt;\/b&gt;/);
+  assert.deepEqual(c.errors, []);
+});
+
+test('строчная разметка сообщает об ошибках автора', () => {
+  const c = ctx();
+  LRN.inline('[[x|nope]] [a](ref:lab/none) [b](javascript:alert(1)) **не закрыто', c);
+  assert.equal(c.errors.length, 4, c.errors.join('\n'));
+  const p = ctx();
+  const html = LRN.inline('[дневник](ref:diary)', p);
+  assert.match(html, /lrn-ref--planned/);
+  assert.doesNotMatch(html, /href=/);
+});
+
+test('проверка блоков: неизвестные поля и типы — ошибки', () => {
+  const errs = (b) => LRN.blocks.validate([b], ctx(), [], 'w');
+  assert.deepEqual(errs({ type: 'paragraph', text: 'ok' }), []);
+  assert.ok(errs({ type: 'paragraph', text: 'ok', extra: 1 }).length);
+  assert.ok(errs({ type: 'nope' }).length);
+  assert.ok(errs({ type: 'callout', kind: 'unknown', text: 'x' }).length);
+});
+
+test('видео: адреса встраивания YouTube (без cookie) и Rutube с таймкодом', () => {
+  assert.equal(LRN.parseTime('02:05'), 125);
+  assert.match(LRN.videoEmbedUrl('youtube', 'abc', 125), /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc\?start=125/);
+  assert.match(LRN.videoEmbedUrl('rutube', 'xyz', 60), /^https:\/\/rutube\.ru\/play\/embed\/xyz\?t=60/);
+});
+
+const lab = YAML.parse(fs.readFileSync(path.join(root, 'content/economics/introduction/labs/choice.yaml'), 'utf8'));
+const scenario = (id) => lab.scenarios.find((s) => s.id === id);
+
+test('лаборатория: параметры из контента проходят проверку движка', () => {
+  assert.deepEqual(choice.validate(lab), []);
+});
+
+test('лаборатория: ограниченность ресурсов', () => {
+  const s = scenario('bonus');
+  assert.equal(choice.model.feasible(s, ['headphones']), true);
+  assert.deepEqual(choice.model.shortfall(s, ['headphones', 'course']).map((x) => [x.id, x.missing]), [['money', 20000]]);
+});
+
+test('лаборатория: альтернативная стоимость — лучшая из отвергнутых, а не сумма', () => {
+  const f = scenario('farmer');
+  const cost = choice.model.opportunityCost(f, ['wheat']);
+  assert.equal(cost.by, 'condition');
+  assert.equal(cost.option.id, 'sunflower');
+  assert.equal(choice.model.sumOfForgone(f, ['wheat']), 700000);
+  const s = scenario('saturday');
+  assert.equal(choice.model.opportunityCost(s, ['courses']), null);
+  assert.equal(choice.model.opportunityCost(s, ['courses'], 'freelance').by, 'chooser');
+});
+
+function memoryAdapter() {
+  const m = new Map();
+  return {
+    get: (k) => (m.has(k) ? JSON.parse(m.get(k)) : null),
+    set: (k, v) => { m.set(k, JSON.stringify(v)); return true; },
+    remove: (k) => { m.delete(k); },
+    keys: () => [...m.keys()]
+  };
+}
+
+test('прогресс: экспорт, сброс и импорт', () => {
+  LRN.store.use(memoryAdapter());
+  LRN.progress.update('econ-intro', (p) => { p.sections.choice = { readAt: 'x' }; });
+  LRN.store.save('settings', { font: 'serif' });
+  LRN.events.emit({ verb: 'opened', object: 'econ-intro/book/choice' });
+  const file = LRN.transfer.exportData();
+  assert.equal(file.format, 'learn-progress');
+  assert.ok(!('outbox' in file.data), 'очередь событий не экспортируется');
+  LRN.transfer.reset();
+  assert.deepEqual(LRN.progress.get('econ-intro').sections, {});
+  assert.deepEqual(LRN.store.load('settings'), { font: 'serif' }, 'настройки сброс не затрагивает');
+  assert.deepEqual(LRN.transfer.importData(JSON.parse(JSON.stringify(file))), { ok: true, count: 2 });
+  assert.equal(LRN.progress.get('econ-intro').sections.choice.readAt, 'x');
+  assert.equal(LRN.transfer.importData({ format: 'other' }).ok, false);
+  assert.equal(LRN.transfer.importData({ format: 'learn-progress', version: 1, data: { 'topic:econ-intro': { bad: 1 } } }).ok, false);
+});
+
+test('прогресс раздела считается по списку элементов', () => {
+  const p = { sections: { choice: { readAt: 'x' } }, blocks: { 'choice/ex-goods': { done: true } }, labs: {} };
+  const st = LRN.progress.sectionState(p, { id: 'choice', track: [
+    { kind: 'read', id: 'read' }, { kind: 'exercise', id: 'ex-goods' }, { kind: 'lab', id: 'choice-lab', lab: 'choice' }
+  ] });
+  assert.equal(st.done, 2);
+  assert.equal(st.pct, 67);
+});

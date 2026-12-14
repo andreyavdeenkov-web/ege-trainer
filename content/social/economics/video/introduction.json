@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "video",
+  "id": "introduction",
+  "topic": "introduction",
+  "title": "Введение в экономику — видеолекция",
+  "sources": {},
+  "duration": "—",
+  "note": "Ссылки на видео будут добавлены позднее. Тайм-коды в прототипе условные.",
+  "moments": [
+    {
+      "id": "m-start",
+      "at": "00:00",
+      "title": "Задача на старте: наушники или горы?",
+      "section": "why-choose"
+    },
+    {
+      "id": "m-needs",
+      "at": "07:40",
+      "title": "Потребности и блага",
+      "section": "choice",
+      "anchor": "needs-goods"
+    },
+    {
+      "id": "m-goods-services",
+      "at": "10:05",
+      "title": "Товары и услуги",
+      "section": "choice",
+      "anchor": "goods-services"
+    },
+    {
+      "id": "m-scarcity",
+      "at": "12:20",
+      "title": "Ограниченность ресурсов",
+      "section": "choice",
+      "anchor": "scarcity"
+    },
+    {
+      "id": "m-alt-cost",
+      "at": "14:10",
+      "title": "Альтернативная стоимость",
+      "section": "choice",
+      "anchor": "alt-cost"
+    },
+    {
+      "id": "m-case",
+      "at": "16:30",
+      "title": "Мини-кейс: цена выбора",
+      "section": "choice",
+      "anchor": "choice-lab"
+    },
+    {
+      "id": "m-ppf",
+      "at": "19:00",
+      "title": "Кривая производственных возможностей",
+      "section": "ppf"
+    }
+  ]
+}

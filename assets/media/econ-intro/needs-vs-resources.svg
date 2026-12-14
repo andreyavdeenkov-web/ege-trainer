@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A88FF"/><stop offset="1" stop-color="#4F2BEA"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF58A"/><stop offset="1" stop-color="#B9C616"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F0A020"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#DCD6C8"/></pattern>
+</defs>
+<rect width="720" height="400" fill="#F5F1E6"/><rect width="720" height="400" fill="url(#dots)"/>
+<ellipse cx="360" cy="372" rx="170" ry="12" fill="#29213D" opacity=".12"/>
+<rect x="348" y="110" width="24" height="250" rx="6" fill="#29213D"/>
+<rect x="290" y="350" width="140" height="22" rx="11" fill="#29213D"/>
+<g transform="rotate(14 360 110)">
+<rect x="130" y="102" width="460" height="16" rx="8" fill="#29213D"/>
+<path d="M150 118 L110 230 M150 118 L190 230" stroke="#29213D" stroke-width="3"/>
+<path d="M570 118 L530 230 M570 118 L610 230" stroke="#29213D" stroke-width="3"/>
+</g>
+<circle cx="360" cy="110" r="18" fill="url(#l)" stroke="#29213D" stroke-width="4"/>
+<!-- левая чаша: потребности (ниже, тяжелее) -->
+<path d="M70 196 h176 a88 30 0 0 1 -176 0z" fill="url(#v)"/>
+<g>
+<rect x="96" y="118" width="54" height="70" rx="10" fill="#29213D"/><rect x="102" y="126" width="42" height="52" rx="5" fill="#9A88FF"/>
+<path d="M164 190 c-14-10-18-18-15-25 c3-6 11-6 15 0 c4-6 12-6 15 0 c3 7-1 15-15 25z" fill="url(#l)"/>
+<circle cx="214" cy="160" r="26" fill="url(#o)"/><path d="M204 160 l8 8 14-16" stroke="#29213D" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M118 112 l22-30 22 30z" fill="url(#l)" stroke="#29213D" stroke-width="3"/>
+<circle cx="182" cy="104" r="14" fill="#E4DEF2" stroke="#29213D" stroke-width="3"/><text x="182" y="110" font-family="Arial" font-weight="700" font-size="16" text-anchor="middle" fill="#29213D">+</text>
+</g>
+<rect x="92" y="246" width="132" height="34" rx="6" fill="#29213D" transform="rotate(-3 158 263)"/>
+<text x="158" y="270" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="17" letter-spacing="1" text-anchor="middle" fill="#D4E12F" transform="rotate(-3 158 263)">ПОТРЕБНОСТИ</text>
+<!-- правая чаша: ресурсы (выше, легче) -->
+<path d="M474 92 h176 a88 30 0 0 1 -176 0z" fill="url(#l)"/>
+<g>
+<ellipse cx="530" cy="88" rx="26" ry="9" fill="#C98A12"/><rect x="504" y="74" width="52" height="14" fill="url(#o)"/><ellipse cx="530" cy="74" rx="26" ry="9" fill="#FFE2A0"/>
+<path d="M584 40 h28 M588 40 c0 14 10 16 10 22 s-10 8-10 22 M608 40 c0 14-10 16-10 22 s10 8 10 22 M584 84 h28" stroke="#29213D" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<rect x="500" y="146" width="122" height="34" rx="6" fill="#4F2BEA" transform="rotate(3 561 163)"/>
+<text x="561" y="170" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="17" letter-spacing="1" text-anchor="middle" fill="#fff" transform="rotate(3 561 163)">РЕСУРСЫ</text>
+</svg>

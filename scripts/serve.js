@@ -15,12 +15,16 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  const file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
+  let file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
+  // Адрес папки (/economics/introduction/) → её index.html, как на GitHub Pages.
+  if (urlPath.endsWith('/') && urlPath !== '/') file = path.join(file, 'index.html');
   if (!file.startsWith(root + path.sep)) {
     res.writeHead(403).end('Forbidden');
     return;

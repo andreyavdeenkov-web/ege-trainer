@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "course",
+  "id": "ECO",
+  "slug": "economics",
+  "direction": "social",
+  "title": "Экономика",
+  "lead": "Как люди, фирмы и государства делают выбор, когда ресурсы ограничены, а потребности — нет.",
+  "icon": "firm",
+  "labTitle": "Лаборатория",
+  "topics": [
+    "introduction"
+  ]
+}

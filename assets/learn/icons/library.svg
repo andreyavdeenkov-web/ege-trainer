@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A88FF"/><stop offset="1" stop-color="#4F2BEA"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF58A"/><stop offset="1" stop-color="#B9C616"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DEF2"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F0A020"/></linearGradient>
+</defs><ellipse cx="24" cy="44" rx="15" ry="2.6" fill="#29213D" opacity=".14"/><rect x="8" y="11" width="8" height="29" rx="1.5" fill="url(#v)"/><rect x="17" y="15" width="8" height="25" rx="1.5" fill="url(#l)"/><rect x="27" y="12" width="8" height="28" rx="1.5" fill="url(#v)" transform="rotate(10 31 26)"/><rect x="6" y="39" width="34" height="2.5" rx="1" fill="#29213D"/></svg>

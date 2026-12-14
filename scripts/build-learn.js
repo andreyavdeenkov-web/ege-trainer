@@ -1,0 +1,804 @@
+'use strict';
+
+/**
+ * Подготовка страниц школы из авторского контента (content/).
+ *
+ *   node scripts/build-learn.js           — проверить контент и записать страницы
+ *   node scripts/build-learn.js --check   — проверить, что записанные страницы соответствуют контенту
+ *
+ * Контент → канонические документы (lrn-doc/1) → проверка по реестру блоков →
+ * статические HTML-страницы (текст читается без JavaScript) + данные для
+ * интерактивных блоков внутри страницы. Сгенерированные страницы вручную не правятся.
+ *
+ * Иерархия: Школа (content/school.yaml) → Курс (content/<курс>/course.yaml) →
+ * Тема (content/<курс>/<тема>/topic.yaml) → ресурсы темы: учебник (book/*.md),
+ * видеолекция (video.yaml), лаборатории (labs/*.yaml), практикум, первоисточники, дневник.
+ * Каждый ресурс описан один раз и связан с остальными по id (ref:…).
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const YAML = require('yaml');
+const LRN = require('../js/learn/core.js');
+require('../js/learn/blocks.js');
+require('../js/learn/labs/choice.js');
+const md = require('./learn/markdown.js');
+
+const ROOT = path.join(__dirname, '..');
+const CONTENT = path.join(ROOT, 'content');
+const esc = LRN.esc;
+
+const LAB_SCRIPTS = { 'choice-cost': 'js/learn/labs/choice.js' };
+
+function readYaml(file) {
+  return YAML.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/* ---------- Загрузка контента ---------- */
+
+function load() {
+  const errors = [];
+  const school = readYaml(path.join(CONTENT, 'school.yaml'));
+  const media = readYaml(path.join(CONTENT, 'media.yaml'));
+  const courses = school.courses.map((slug) => {
+    const dir = path.join(CONTENT, slug);
+    const course = readYaml(path.join(dir, 'course.yaml'));
+    course.dir = dir;
+    const glossaryFile = path.join(CONTENT, 'glossary', `${course.id}.yaml`);
+    course.glossary = fs.existsSync(glossaryFile) ? readYaml(glossaryFile) : [];
+    course.topics = course.topics.map((tslug) => {
+      const tdir = path.join(dir, tslug);
+      const topic = readYaml(path.join(tdir, 'topic.yaml'));
+      topic.dir = tdir;
+      topic.course = course;
+      topic.sections = topic.book.sections.map((s) => {
+        if (!s.file) return { ...s, status: s.status || 'planned' };
+        const file = path.join(tdir, s.file);
+        const doc = md.parse(fs.readFileSync(file, 'utf8'), path.relative(ROOT, file));
+        if (doc.meta.id !== s.id) errors.push(`${s.file}: id в паспорте (${doc.meta.id}) не совпадает с topic.yaml (${s.id})`);
+        return { ...s, status: 'published', doc, file };
+      });
+      topic.video = topic.resources.video ? readYaml(path.join(tdir, topic.resources.video)) : null;
+      topic.labs = (topic.resources.labs || []).map((f) => readYaml(path.join(tdir, f)));
+      return topic;
+    });
+    return course;
+  });
+  return { school, media, courses, errors };
+}
+
+/* ---------- Адреса ---------- */
+
+const P = {
+  school: () => 'courses/index.html',
+  course: (c) => `${c.slug}/index.html`,
+  glossary: (c) => `${c.slug}/glossary/index.html`,
+  topic: (t) => `${t.course.slug}/${t.slug}/index.html`,
+  section: (t, s) => `${t.course.slug}/${t.slug}/book/${s.id}/index.html`,
+  video: (t) => `${t.course.slug}/${t.slug}/video/index.html`,
+  lab: (t, l) => `${t.course.slug}/${t.slug}/labs/${l.id}/index.html`
+};
+
+/** Относительный адрес от страницы from к файлу to (оба — от корня сайта). */
+function rel(from, to) {
+  const r = path.posix.relative(path.posix.dirname(from), to);
+  return r || path.posix.basename(to);
+}
+
+/* ---------- Ссылки внутри темы (ref:…) ---------- */
+
+function resolver(topic, page) {
+  const course = topic.course;
+  return function ref(target) {
+    const [kind, rest = ''] = target.split(/\/(.*)/s);
+    const [id, anchor] = rest.split('#');
+    if (kind === 'book') {
+      const s = topic.sections.find((x) => x.id === id);
+      if (!s) return null;
+      if (s.status !== 'published') return { planned: true, title: s.title };
+      if (anchor && !LRN.blocks.collectIds(s.doc.blocks).includes(anchor)) return null;
+      return { href: rel(page, P.section(topic, s)) + (anchor ? '#' + anchor : ''), title: s.title };
+    }
+    if (kind === 'video') {
+      if (!topic.video) return null;
+      if (!id) return { href: rel(page, P.video(topic)), title: topic.video.title };
+      const m = topic.video.moments.find((x) => x.id === id);
+      if (!m) return null;
+      return { href: rel(page, P.video(topic)) + '#' + m.id, title: m.title, time: m.at, id: m.id };
+    }
+    if (kind === 'lab') {
+      const l = topic.labs.find((x) => x.id === id);
+      return l ? { href: rel(page, P.lab(topic, l)), title: l.title, id: l.id } : null;
+    }
+    if (kind === 'glossary') {
+      const c = course.glossary.find((x) => x.id === id);
+      return c ? { href: rel(page, P.glossary(course)) + '#' + c.id, title: c.term } : null;
+    }
+    if (['practicum', 'sources', 'diary'].includes(kind) && topic.resources[kind]) {
+      return topic.resources[kind].status === 'planned' ? { planned: true, title: topic.resources[kind].title } : null;
+    }
+    return null;
+  };
+}
+
+function renderCtx(site, topic, page, errors) {
+  const course = topic.course;
+  return {
+    errors,
+    asset: (p) => rel(page, p),
+    concept: (id) => {
+      const c = course.glossary.find((x) => x.id === id);
+      return c ? { href: rel(page, P.glossary(course)) + '#' + c.id, title: c.term } : null;
+    },
+    ref: resolver(topic, page),
+    media: (id) => site.media.find((m) => m.id === id) || null
+  };
+}
+
+/* ---------- Проверка ---------- */
+
+function validate(site) {
+  const errors = [...site.errors];
+  site.media.forEach((m) => {
+    ['id', 'file', 'alt', 'width', 'height', 'credit', 'license'].forEach((k) => {
+      if (m[k] === undefined || m[k] === '') errors.push(`media.yaml: ${m.id || '?'}: нет поля ${k}`);
+    });
+    if (m.file && !fs.existsSync(path.join(ROOT, m.file))) errors.push(`media.yaml: ${m.id}: нет файла ${m.file}`);
+  });
+  site.courses.forEach((course) => {
+    const ids = course.glossary.map((c) => c.id);
+    if (new Set(ids).size !== ids.length) errors.push(`словарь ${course.id}: id повторяются`);
+    course.glossary.forEach((c) => (c.related || []).forEach((r) => {
+      if (!ids.includes(r)) errors.push(`словарь ${course.id}: ${c.id}.related: нет понятия ${r}`);
+    }));
+    course.topics.forEach((topic) => {
+      topic.sections.filter((s) => s.status === 'published').forEach((s) => {
+        const where = path.relative(ROOT, s.file);
+        const ctx = renderCtx(site, topic, P.section(topic, s), []);
+        LRN.blocks.validate(s.doc.blocks, ctx, [], where).forEach((e) => errors.push(e));
+        const blockIds = LRN.blocks.collectIds(s.doc.blocks);
+        const dup = blockIds.filter((id, i) => blockIds.indexOf(id) !== i);
+        if (dup.length) errors.push(`${where}: повторяются id блоков: ${[...new Set(dup)].join(', ')}`);
+        ['id', 'title', 'lead'].forEach((k) => { if (!s.doc.meta[k]) errors.push(`${where}: в паспорте нет поля ${k}`); });
+        if (s.doc.meta.moment && !ctx.ref(s.doc.meta.moment)) errors.push(`${where}: нет фрагмента ${s.doc.meta.moment}`);
+        // Ошибки строчной разметки появляются при отрисовке.
+        const renderErrors = [];
+        LRN.blocks.render(s.doc.blocks, { ...ctx, errors: renderErrors });
+        renderErrors.forEach((e) => errors.push(`${where}: ${e}`));
+      });
+      if (topic.video) {
+        const v = topic.video;
+        if (!['youtube', 'rutube'].includes(v.provider)) errors.push(`${topic.id}/video: provider — youtube или rutube`);
+        v.moments.forEach((m) => {
+          if (LRN.parseTime(m.at) === null) errors.push(`${topic.id}/video: ${m.id}: некорректное время ${m.at}`);
+          const ref = resolver(topic, P.video(topic))(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`);
+          if (!ref) errors.push(`${topic.id}/video: ${m.id}: нет раздела или якоря ${m.section}#${m.anchor}`);
+        });
+      }
+      topic.labs.forEach((lab) => {
+        const engine = LRN.labs.get(lab.engine);
+        if (!engine) { errors.push(`${topic.id}/labs/${lab.id}: неизвестный движок ${lab.engine}`); return; }
+        const { id, engine: _e, ...params } = lab;
+        const ctx = renderCtx(site, topic, P.lab(topic, lab), []);
+        const where = `${topic.id}/labs/${lab.id}`;
+        LRN.validateFields(engine.fields, params, ctx, where).forEach((e) => errors.push(e));
+        engine.validate(params).forEach((e) => errors.push(`${where}: ${e}`));
+      });
+    });
+  });
+  return errors;
+}
+
+/* ---------- Шаблоны ---------- */
+
+function json(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+const SETTINGS_BOOT = `(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;}catch(e){}})();`;
+
+function layout(site, page, opts) {
+  const a = (p) => rel(page, p);
+  const brand = site.school.brand;
+  return `<!DOCTYPE html>
+<html lang="ru" data-lrn-font="manrope">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(opts.title)} — ${esc(brand.name)}</title>
+  <meta name="description" content="${esc(opts.description || site.school.lead)}">
+  <meta name="theme-color" content="#6046E0">
+  <meta property="og:title" content="${esc(opts.title)}">
+  <meta property="og:description" content="${esc(opts.description || site.school.lead)}">
+  <meta property="og:site_name" content="${esc(brand.name)} — ${esc(brand.tagline)}">
+  <meta name="generator" content="scripts/build-learn.js — страница генерируется из content/, вручную не правится">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236046E0'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='%23D4E12F' text-anchor='middle'%3EАА%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="${a('assets/fonts/manrope-cyrillic-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${a('css/styles.css')}">
+  <link rel="stylesheet" href="${a('css/learn.css')}">
+  <script>${SETTINGS_BOOT}</script>
+</head>
+<body class="lrn lrn--${opts.kind}">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="topbar lrn-topbar">
+    <div class="topbar__inner lrn-topbar__inner">
+      <a class="brand lrn-brand" href="${a(P.school())}" aria-label="${esc(brand.name)} — ${esc(brand.tagline)}: школа">
+        <span class="brand__logo lrn-brand__logo" aria-hidden="true">АА</span>
+        <span class="brand__text">
+          <span class="brand__title">${esc(brand.name)}</span>
+          <span class="brand__subtitle">${esc(brand.tagline)}</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Направления">
+        <a class="site-nav__link" href="${a(P.school())}" aria-current="page">Курсы</a>
+        <a class="site-nav__link" href="${a('index.html')}">ЕГЭ</a>
+        <a class="site-nav__link" href="${a('olympiad.html')}">Олимпиады</a>
+      </nav>
+      <button type="button" class="lrn-iconbtn lrn-settings-btn" data-open="settings" aria-haspopup="dialog" aria-label="Настройки чтения и прогресс">
+        <span aria-hidden="true">Aa</span>
+      </button>
+    </div>
+  </header>
+${opts.body}
+  <footer class="footer lrn-footer">
+    <p>${esc(brand.name)} — ${esc(brand.tagline)}</p>
+    <p class="lrn-footer__note">Прототип интерактивного учебника. Тексты и иллюстрации временные.</p>
+  </footer>
+${settingsDialog()}
+  <script type="application/json" id="lrn-data">${json({ base: rel(page, 'index.html').replace(/index\.html$/, ''), ...(opts.data || {}) })}</script>
+${(opts.scripts || []).map((s) => `  <script src="${a(s)}"></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+
+function settingsDialog() {
+  const fonts = [
+    ['manrope', 'А. Manrope', 'Как в презентации: геометрический гротеск, единый с заголовками'],
+    ['golos', 'Б. Golos Text', 'Гротеск для длинного чтения, создан для кириллицы'],
+    ['literata', 'В. Literata', 'Книжная антиква для экрана, спокойный ритм длинного текста'],
+    ['ptserif', 'Г. PT Serif', 'Классическая антиква ParaType, привычная по учебникам']
+  ];
+  return `  <dialog class="lrn-dialog" id="lrn-settings" aria-labelledby="lrn-settings-title">
+    <form method="dialog" class="lrn-dialog__inner">
+      <header class="lrn-dialog__head">
+        <h2 id="lrn-settings-title">Настройки чтения</h2>
+        <button class="lrn-iconbtn" value="close" aria-label="Закрыть">✕</button>
+      </header>
+      <fieldset class="lrn-set">
+        <legend>Шрифт основного текста <span class="lrn-proto-tag">варианты на выбор</span></legend>
+        ${fonts.map(([id, name, note]) => `<label class="lrn-set__font" data-font-sample="${id}">
+          <input type="radio" name="font" value="${id}">
+          <span class="lrn-set__font-name">${name}</span>
+          <span class="lrn-set__font-sample">Альтернативная стоимость — ценность лучшей из отвергнутых альтернатив.</span>
+          <span class="lrn-set__font-note">${note}</span>
+        </label>`).join('\n        ')}
+      </fieldset>
+      <fieldset class="lrn-set lrn-set--row">
+        <legend>Размер текста</legend>
+        <label><input type="radio" name="size" value="s"><span>Меньше</span></label>
+        <label><input type="radio" name="size" value="m"><span>Обычный</span></label>
+        <label><input type="radio" name="size" value="l"><span>Крупнее</span></label>
+      </fieldset>
+      <fieldset class="lrn-set lrn-set--row">
+        <legend>Тема</legend>
+        <label><input type="radio" name="theme" value="auto"><span>Как в системе</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Светлая</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Тёмная</span></label>
+      </fieldset>
+      <section class="lrn-set lrn-set--progress" aria-labelledby="lrn-progress-title">
+        <h3 id="lrn-progress-title">Мой прогресс</h3>
+        <p class="lrn-set__note">Прогресс хранится только в этом браузере. Сохраните копию, чтобы перенести его на другое устройство или не потерять при очистке браузера.</p>
+        <div class="lrn-set__actions">
+          <button type="button" class="lrn-btn lrn-btn--ghost" data-action="export">Сохранить копию прогресса</button>
+          <label class="lrn-btn lrn-btn--ghost lrn-file">Загрузить из файла<input type="file" accept="application/json,.json" data-action="import"></label>
+          <button type="button" class="lrn-btn lrn-btn--ghost lrn-btn--danger" data-action="reset">Сбросить прогресс</button>
+        </div>
+        <p class="lrn-set__status" data-progress-status role="status" aria-live="polite"></p>
+      </section>
+    </form>
+  </dialog>`;
+}
+
+function crumbs(page, items) {
+  return `<nav class="lrn-crumbs" aria-label="Вы здесь"><ol>${items.map((it, i) => (i === items.length - 1
+    ? `<li><span aria-current="page">${esc(it[0])}</span></li>`
+    : `<li><a href="${rel(page, it[1])}">${esc(it[0])}</a></li>`)).join('')}</ol></nav>`;
+}
+
+function icon(page, name, cls = 'lrn-icon', size = 48) {
+  return `<img class="${cls}" src="${rel(page, `assets/learn/icons/${name}.svg`)}" alt="" width="${size}" height="${size}" decoding="async">`;
+}
+
+/** Двухцветный заголовок: акцентная часть — фиолетовым (как на слайдах). */
+function twoTone(title, accent) {
+  if (!accent || !title.includes(accent)) return esc(title);
+  const i = title.indexOf(accent);
+  return `${esc(title.slice(0, i))}<span class="lrn-accent">${esc(accent)}</span>${esc(title.slice(i + accent.length))}`;
+}
+
+function words(blocks) {
+  let text = '';
+  const walk = (list) => list.forEach((b) => {
+    Object.values(b).forEach((v) => {
+      if (typeof v === 'string') text += ' ' + v;
+      else if (Array.isArray(v)) v.forEach((x) => { if (typeof x === 'string') text += ' ' + x; else if (x && typeof x === 'object') walk([x]); });
+      else if (v && typeof v === 'object') walk([v]);
+    });
+  });
+  walk(blocks);
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+/* ---------- Данные темы для браузера ---------- */
+
+function topicData(site, topic, page) {
+  const course = topic.course;
+  return {
+    topic: { id: topic.id, title: topic.title, href: rel(page, P.topic(topic)) },
+    sections: topic.sections.map((s) => ({
+      id: s.id, number: s.number, title: s.title, status: s.status,
+      href: s.status === 'published' ? rel(page, P.section(topic, s)) : null,
+      track: s.status === 'published' ? trackable(s.doc.blocks) : []
+    })),
+    labs: topic.labs.map((l) => ({ id: l.id, title: l.title, href: rel(page, P.lab(topic, l)) })),
+    glossary: Object.fromEntries(course.glossary.map((c) => [c.id, {
+      term: c.term, definition: c.definition, href: rel(page, P.glossary(course)) + '#' + c.id
+    }])),
+    video: topic.video && {
+      provider: topic.video.provider, videoId: topic.video.videoId, title: topic.video.title,
+      href: rel(page, P.video(topic)),
+      moments: Object.fromEntries(topic.video.moments.map((m) => [m.id, {
+        at: m.at, sec: LRN.parseTime(m.at), title: m.title,
+        section: m.section, href: resolver(topic, page)(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`)
+      }]))
+    }
+  };
+}
+
+/** Что учитывается в прогрессе раздела: чтение и каждый интерактивный блок. */
+function trackable(blocks) {
+  const out = [{ id: 'read', kind: 'read', title: 'Текст раздела прочитан' }];
+  blocks.forEach((b) => {
+    if (b.type === 'flow') out.push({ id: b.id, kind: 'flow', title: 'Схема: ' + b.title });
+    if (b.type === 'exercise') out.push({ id: b.id, kind: 'exercise', title: 'Упражнение: ' + b.title });
+    if (b.type === 'lab') out.push({ id: b.id, kind: 'lab', title: 'Лаборатория', lab: b.lab.split('/')[1] });
+  });
+  return out;
+}
+
+function interactiveData(blocks, ctx) {
+  const out = {};
+  blocks.forEach((b) => {
+    if (b.type === 'exercise') {
+      out[b.id] = {
+        kind: b.kind,
+        fingerprint: LRN.fingerprint({ c: b.categories, i: b.items.map((it) => [it.id, it.text, it.category]) }),
+        categories: b.categories.map((c) => ({ id: c.id, label: c.label })),
+        items: b.items.map((it) => ({ id: it.id, category: it.category, explanation: LRN.inline(it.explanation, ctx) }))
+      };
+    }
+    if (b.type === 'flow') out[b.id] = { steps: b.steps.map((s) => s.id), perspectives: (b.perspectives || []).map((p) => p.id) };
+  });
+  return out;
+}
+
+const SCRIPTS = ['js/olymp/normalize.js', 'js/olymp/types.js', 'js/learn/core.js', 'js/learn/store.js', 'js/learn/page.js'];
+
+/* ---------- Страницы ---------- */
+
+function sectionPage(site, topic, s) {
+  const page = P.section(topic, s);
+  const course = topic.course;
+  const ctx = renderCtx(site, topic, page, []);
+  const meta = s.doc.meta;
+  const body = LRN.blocks.render(s.doc.blocks, ctx);
+  const minutes = Math.max(1, Math.round(words(s.doc.blocks) / 170));
+  const subToc = s.doc.blocks.filter((b) => b.type === 'heading' && b.level === 2);
+  const moment = meta.moment && ctx.ref(meta.moment);
+  const idx = topic.sections.indexOf(s);
+  const prev = topic.sections[idx - 1];
+  const next = topic.sections[idx + 1];
+  const labs = s.doc.blocks.filter((b) => b.type === 'lab');
+
+  const toc = `<nav class="lrn-toc" id="lrn-toc" aria-label="Оглавление темы">
+      <div class="lrn-toc__head">
+        <a class="lrn-toc__topic" href="${rel(page, P.topic(topic))}"><span class="lrn-toc__kicker">${esc(course.title)} · тема ${topic.number}</span>${esc(topic.title)}</a>
+        <button type="button" class="lrn-iconbtn lrn-toc__close" data-close="toc" aria-label="Закрыть оглавление">✕</button>
+      </div>
+      <p class="lrn-toc__label">Учебник</p>
+      <ol class="lrn-toc__list">
+        ${topic.sections.map((x) => {
+          const cur = x === s;
+          const inner = `<span class="lrn-num">${x.number}</span><span class="lrn-toc__title">${esc(x.title)}</span>` +
+            (x.status === 'published' ? `<span class="lrn-ring" data-ring="${x.id}" aria-hidden="true"></span>` : '<span class="lrn-toc__soon">готовится</span>');
+          const link = x.status === 'published'
+            ? `<a class="lrn-toc__link" href="${rel(page, P.section(topic, x))}"${cur ? ' aria-current="page"' : ''}>${inner}</a>`
+            : `<span class="lrn-toc__link is-planned">${inner}</span>`;
+          const sub = cur ? `<ol class="lrn-toc__sub">${subToc.map((h) => `<li><a href="#${h.id}" data-spy="${h.id}">${LRN.inline(h.text, ctx)}</a></li>`).join('')}</ol>` : '';
+          return `<li class="lrn-toc__item${cur ? ' is-current' : ''}${x.status !== 'published' ? ' is-planned' : ''}">${link}${sub}</li>`;
+        }).join('\n        ')}
+      </ol>
+      <p class="lrn-toc__label">Ресурсы темы</p>
+      <ul class="lrn-toc__res">
+        ${topic.video ? `<li><a href="${rel(page, P.video(topic))}">${icon(page, 'video', 'lrn-toc__icon', 28)}Видеолекция</a></li>` : ''}
+        ${topic.labs.map((l) => `<li><a href="${rel(page, P.lab(topic, l))}">${icon(page, 'lab', 'lrn-toc__icon', 28)}Лаборатория «${esc(l.title)}»</a></li>`).join('')}
+        <li><a href="${rel(page, P.glossary(course))}">${icon(page, 'book', 'lrn-toc__icon', 28)}Словарь понятий</a></li>
+        <li><span class="is-planned">${icon(page, 'practicum', 'lrn-toc__icon', 28)}Практикум <span class="lrn-toc__soon">готовится</span></span></li>
+        <li><span class="is-planned">${icon(page, 'diary', 'lrn-toc__icon', 28)}Дневник <span class="lrn-toc__soon">готовится</span></span></li>
+      </ul>
+    </nav>`;
+
+  const hero = `<header class="lrn-hero">
+        ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], [`Раздел ${s.number}`]])}
+        <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">${s.number}</span>${meta.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">${esc(meta.sticker)}</span>` : ''}</div>
+        <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел ${s.number}. </span>${twoTone(meta.title, meta.accent)}</h1>
+        <p class="lrn-hero__lead">${LRN.inline(meta.lead, ctx)}</p>
+        <ul class="lrn-hero__meta">
+          <li>≈ ${minutes} ${plural(minutes, 'минута', 'минуты', 'минут')} чтения</li>
+          ${moment ? `<li><a class="lrn-hero__video" href="${esc(moment.href)}" data-moment="${esc(meta.moment)}"><span aria-hidden="true">▶</span> Эта тема в видеолекции · с ${esc(moment.time)}</a></li>` : ''}
+          ${labs.length ? `<li><a href="#${labs[0].id}">Лаборатория в разделе</a></li>` : ''}
+        </ul>
+        ${meta.goals ? `<details class="lrn-goals" open><summary><span class="lrn-sticker lrn-sticker--ink">Цели раздела</span><span class="lrn-goals__hint">После раздела вы сможете</span></summary><ul>${meta.goals.map((g) => `<li>${LRN.inline(g, ctx)}</li>`).join('')}</ul></details>` : ''}
+        ${meta.demo ? `<p class="lrn-demo" role="note"><strong>Прототип.</strong> ${esc(meta.demo)}</p>` : ''}
+      </header>`;
+
+  const endCard = (x, label) => x
+    ? (x.status === 'published'
+      ? `<a class="lrn-next__card" href="${rel(page, P.section(topic, x))}"><span class="lrn-next__kicker">${label}</span><span class="lrn-num">${x.number}</span> ${esc(x.title)}</a>`
+      : `<div class="lrn-next__card is-planned"><span class="lrn-next__kicker">${label} · готовится</span><span class="lrn-num">${x.number}</span> ${esc(x.title)}</div>`)
+    : '';
+
+  const end = `<section class="lrn-end" aria-labelledby="lrn-end-title">
+        <h2 id="lrn-end-title" class="lrn-end__title">Что дальше</h2>
+        <div class="lrn-end__progress" data-section-progress>
+          <p class="lrn-end__label">Прогресс раздела</p>
+          <ul class="lrn-checklist" data-checklist></ul>
+        </div>
+        <div class="lrn-next">
+          ${endCard(prev, 'Предыдущий раздел')}
+          ${endCard(next, 'Следующий раздел')}
+          ${labs.map((b) => { const l = ctx.ref(b.lab); return `<a class="lrn-next__card lrn-next__card--lab" href="${esc(l.href)}"><span class="lrn-next__kicker">Лаборатория целиком</span>${esc(l.title)} — все сценарии</a>`; }).join('')}
+          ${topic.video ? `<a class="lrn-next__card lrn-next__card--video" href="${rel(page, P.video(topic))}"><span class="lrn-next__kicker">Видеолекция</span>Посмотреть тему в формате лекции</a>` : ''}
+          <div class="lrn-next__card is-planned"><span class="lrn-next__kicker">Практикум · готовится</span>Итоговый практикум темы</div>
+        </div>
+      </section>`;
+
+  const bottom = `<nav class="lrn-bottombar" aria-label="Навигация по разделу">
+    <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false"><span aria-hidden="true">☰</span> Оглавление</button>
+    <span class="lrn-bottombar__progress" data-bottom-progress aria-hidden="true">0%</span>
+    ${prev && prev.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, prev))}" aria-label="Предыдущий раздел">←</a>` : '<span class="lrn-bottombar__btn is-disabled" aria-hidden="true">←</span>'}
+    ${next && next.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, next))}" aria-label="Следующий раздел">→</a>` : '<span class="lrn-bottombar__btn is-disabled" title="Следующий раздел готовится" aria-hidden="true">→</span>'}
+  </nav>`;
+
+  const html = `  <div class="lrn-readbar" aria-hidden="true"><div class="lrn-readbar__fill" data-readbar></div></div>
+  <div class="lrn-shell">
+    ${toc}
+    <div class="lrn-scrim" data-close="toc" hidden></div>
+    <main class="lrn-main" id="main" tabindex="-1">
+      ${hero}
+      <article class="lrn-article" data-article>
+${body}
+      </article>
+      ${end}
+    </main>
+    <aside class="lrn-rail" aria-label="Прогресс раздела">
+      <div class="lrn-rail__card">
+        <p class="lrn-rail__label">В этом разделе</p>
+        <div class="lrn-rail__ring"><span class="lrn-ring lrn-ring--lg" data-ring="${s.id}"></span><span class="lrn-rail__pct" data-section-pct>0%</span></div>
+        <ul class="lrn-checklist lrn-checklist--rail" data-checklist></ul>
+      </div>
+    </aside>
+  </div>
+  ${bottom}
+${videoDialog()}
+  <div class="lrn-pop" id="lrn-pop" role="dialog" aria-modal="false" aria-labelledby="lrn-pop-term" hidden>
+    <p class="lrn-pop__kicker">Понятие</p>
+    <p class="lrn-pop__term" id="lrn-pop-term"></p>
+    <p class="lrn-pop__def"></p>
+    <div class="lrn-pop__actions"><a class="lrn-pop__more" href="#">В словаре →</a><button type="button" class="lrn-iconbtn" data-close="pop" aria-label="Закрыть">✕</button></div>
+  </div>`;
+
+  return layout(site, page, {
+    kind: 'section', title: `${s.number}. ${meta.title}`, description: LRN.plain(meta.lead), body: html,
+    data: { page: { kind: 'section', section: s.id }, ...topicData(site, topic, page), blocks: interactiveData(s.doc.blocks, ctx), labParams: labParams(topic, s.doc.blocks), labScripts: labScripts(page) },
+    scripts: SCRIPTS
+  });
+}
+
+function labParams(topic, blocks) {
+  const out = {};
+  blocks.filter((b) => b.type === 'lab').forEach((b) => {
+    const lab = topic.labs.find((l) => `lab/${l.id}` === b.lab);
+    out[lab.id] = lab;
+  });
+  return out;
+}
+
+function labScripts(page) {
+  return Object.fromEntries(Object.entries(LAB_SCRIPTS).map(([k, v]) => [k, rel(page, v)]));
+}
+
+function videoDialog() {
+  return `  <dialog class="lrn-dialog lrn-dialog--video" id="lrn-video" aria-labelledby="lrn-video-title">
+    <div class="lrn-dialog__inner">
+      <header class="lrn-dialog__head">
+        <h2 id="lrn-video-title">Видеолекция</h2>
+        <button type="button" class="lrn-iconbtn" data-close="video" aria-label="Закрыть">✕</button>
+      </header>
+      <div class="lrn-player" data-player></div>
+      <p class="lrn-video__moment" data-moment-info></p>
+      <a class="lrn-video__all" data-video-page href="#">Все фрагменты лекции и связи с учебником →</a>
+    </div>
+  </dialog>`;
+}
+
+function topicPage(site, topic) {
+  const page = P.topic(topic);
+  const course = topic.course;
+  const ctx = renderCtx(site, topic, page, []);
+  const res = topic.resources;
+  const first = topic.sections.find((x) => x.status === 'published');
+  const card = (iconName, title, text, href, extra = '') => href
+    ? `<a class="lrn-res" href="${href}">${icon(page, iconName, 'lrn-res__icon', 56)}<span class="lrn-res__title">${title}</span><span class="lrn-res__text">${text}</span>${extra}</a>`
+    : `<div class="lrn-res is-planned">${icon(page, iconName, 'lrn-res__icon', 56)}<span class="lrn-res__title">${title}</span><span class="lrn-res__text">${text}</span><span class="lrn-res__soon">готовится</span></div>`;
+  const html = `  <main class="lrn-page" id="main" tabindex="-1">
+    <section class="lrn-cover">
+      ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title]])}
+      <p class="lrn-cover__kicker"><span class="lrn-num">${topic.number}</span> ${esc(course.title)} · тема ${topic.number}</p>
+      <h1 class="lrn-cover__title">${esc(topic.title)}</h1>
+      <p class="lrn-cover__lead">${esc(topic.lead)}</p>
+      <div class="lrn-cover__stickers" aria-hidden="true">${(topic.stickers || []).map((t, i) => `<span class="lrn-sticker ${i % 2 ? 'lrn-sticker--paper' : 'lrn-sticker--ink'}">${esc(t)}</span>`).join('')}</div>
+      <img class="lrn-cover__art" src="${rel(page, 'assets/learn/icons/firm.svg')}" alt="" width="160" height="160">
+      <div class="lrn-cover__actions">
+        <a class="lrn-btn lrn-btn--primary lrn-btn--lg" data-continue href="${first ? rel(page, P.section(topic, first)) : '#'}">Начать с учебника</a>
+        ${topic.video ? `<a class="lrn-btn lrn-btn--ghost lrn-btn--lg" href="${rel(page, P.video(topic))}"><span aria-hidden="true">▶</span> Смотреть лекцию</a>` : ''}
+      </div>
+      <p class="lrn-cover__note">Видеолекция и учебник — два самостоятельных способа освоить одну и ту же теорию. Выберите удобный или совмещайте: они связаны ссылками.</p>
+    </section>
+
+    <section class="lrn-band" aria-labelledby="res-title">
+      <h2 class="lrn-band__title" id="res-title">Ресурсы <span class="lrn-accent">темы</span></h2>
+      <div class="lrn-res-grid">
+        ${card('book', 'Интерактивный учебник', `${topic.sections.length} разделов · текст, схемы, упражнения`, first ? '#book' : null)}
+        ${card('video', 'Видеолекция', topic.video && topic.video.videoId ? 'Лекция с тайм-кодами разделов' : 'Тайм-коды и связи с учебником; ссылка на видео — скоро', topic.video ? rel(page, P.video(topic)) : null)}
+        ${topic.labs.map((l) => card('lab', `Лаборатория «${esc(l.title)}»`, LRN.inline(l.lead || '', ctx), rel(page, P.lab(topic, l)))).join('')}
+        ${card('practicum', res.practicum ? esc(res.practicum.title) : 'Практикум', 'Фундаментальный учебный практикум по теме', null)}
+        ${card('library', res.sources ? esc(res.sources.title) : 'Первоисточники', 'Фрагменты текстов и вопросы к ним', null)}
+        ${card('diary', res.diary ? esc(res.diary.title) : 'Дневник', 'Рефлексия и записи по ходу обучения', null)}
+      </div>
+    </section>
+
+    <section class="lrn-band" id="book" aria-labelledby="route-title">
+      <h2 class="lrn-band__title" id="route-title">Маршрут <span class="lrn-accent">учебника</span></h2>
+      <ol class="lrn-route">
+        ${topic.sections.map((x) => {
+          const inner = `<span class="lrn-num">${x.number}</span><span class="lrn-route__title">${esc(x.title)}</span>` +
+            (x.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-route__sticker">${esc(x.sticker)}</span>` : '') +
+            (x.status === 'published' ? `<span class="lrn-route__status" data-route-status="${x.id}"></span>` : '<span class="lrn-route__soon">готовится</span>');
+          return `<li class="lrn-route__item${x.status !== 'published' ? ' is-planned' : ''}${x.id === 'practicum' ? ' is-separate' : ''}">${x.status === 'published' ? `<a href="${rel(page, P.section(topic, x))}">${inner}</a>` : `<span>${inner}</span>`}</li>`;
+        }).join('\n        ')}
+      </ol>
+    </section>
+
+    <section class="lrn-band lrn-band--exam" aria-labelledby="exam-title">
+      <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
+      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса. Практикумы по этой теме появятся там после утверждения банка заданий.</p>
+      <a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>
+    </section>
+  </main>`;
+  return layout(site, page, {
+    kind: 'topic', title: topic.title, description: topic.lead, body: html,
+    data: { page: { kind: 'topic' }, ...topicData(site, topic, page) }, scripts: SCRIPTS
+  });
+}
+
+function labPage(site, topic, lab) {
+  const page = P.lab(topic, lab);
+  const course = topic.course;
+  const ctx = renderCtx(site, topic, page, []);
+  const usedIn = [];
+  topic.sections.filter((s) => s.status === 'published').forEach((s) => {
+    s.doc.blocks.filter((b) => b.type === 'lab' && b.lab === `lab/${lab.id}`).forEach((b) => {
+      usedIn.push(`<li><a href="${rel(page, P.section(topic, s))}#${b.id}">Учебник · раздел ${s.number}. ${esc(s.title)}</a></li>`);
+    });
+  });
+  (topic.video ? topic.video.moments : []).filter((m) => m.anchor && topic.sections.some((s) => s.doc && LRN.blocks.collectIds(s.doc.blocks).includes(m.anchor) && s.doc.blocks.some((b) => b.type === 'lab' && b.id === m.anchor)))
+    .forEach((m) => usedIn.push(`<li><a href="${rel(page, P.video(topic))}#${m.id}" data-moment="video/${m.id}">Видеолекция · ${esc(m.at)} · ${esc(m.title)}</a></li>`));
+  const html = `  <main class="lrn-page lrn-page--narrow" id="main" tabindex="-1">
+    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Лаборатории', P.topic(topic) + '#res-title'], [lab.title]])}
+    <header class="lrn-pagehead">
+      <span class="lrn-sticker lrn-sticker--violet">Лаборатория</span>
+      <h1 class="lrn-pagehead__title">${esc(lab.title)}</h1>
+      <p class="lrn-pagehead__lead">${LRN.inline(lab.lead || '', ctx)}</p>
+    </header>
+    <section class="lrn-labbox lrn-labbox--page lrn-block" data-kind="lab" data-block="lab-page" data-lab="${esc(lab.id)}" aria-label="${esc(lab.title)}">
+      <div class="lrn-lab" data-lab-root><noscript><p class="lrn-noscript">Лаборатория работает при включённом JavaScript.</p></noscript></div>
+      <p class="lrn-block__status" data-status aria-live="polite"></p>
+    </section>
+    <section class="lrn-related" aria-labelledby="rel-title">
+      <h2 id="rel-title" class="lrn-related__title">Эта лаборатория встречается</h2>
+      <ul>${usedIn.join('')}</ul>
+      <p class="lrn-related__note">Это один и тот же компонент: параметры описаны один раз, а прогресс общий для всех мест, где он встроен.</p>
+    </section>
+  </main>`;
+  return layout(site, page, {
+    kind: 'lab', title: `Лаборатория «${lab.title}»`, description: LRN.plain(lab.lead || ''), body: html + '\n' + videoDialog(),
+    data: { page: { kind: 'lab', lab: lab.id }, ...topicData(site, topic, page), blocks: {}, labParams: { [lab.id]: lab }, labScripts: labScripts(page) },
+    scripts: SCRIPTS
+  });
+}
+
+function videoPage(site, topic) {
+  const page = P.video(topic);
+  const course = topic.course;
+  const v = topic.video;
+  const ref = resolver(topic, page);
+  const html = `  <main class="lrn-page" id="main" tabindex="-1">
+    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], [topic.title, P.topic(topic)], ['Видеолекция']])}
+    <header class="lrn-pagehead">
+      <span class="lrn-sticker lrn-sticker--violet">Видеолекция</span>
+      <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
+      <p class="lrn-pagehead__lead">Лекция и учебник опираются на одно теоретическое ядро, но не повторяют друг друга: выберите удобный способ освоения темы. Фрагменты лекции связаны с разделами учебника.</p>
+    </header>
+    <div class="lrn-videopage">
+      <div class="lrn-player lrn-player--page" data-player data-start="0"></div>
+      <section class="lrn-moments" aria-labelledby="mom-title">
+        <h2 id="mom-title" class="lrn-moments__title">Фрагменты лекции</h2>
+        <ol class="lrn-moments__list">
+          ${v.moments.map((m) => {
+            const r = ref(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`);
+            const s = topic.sections.find((x) => x.id === m.section);
+            return `<li class="lrn-moment" id="${esc(m.id)}">
+            <button type="button" class="lrn-moment__time" data-seek="${LRN.parseTime(m.at)}" aria-label="Смотреть с ${esc(m.at)}: ${esc(m.title)}">▶ ${esc(m.at)}</button>
+            <span class="lrn-moment__title">${esc(m.title)}</span>
+            ${r && !r.planned ? `<a class="lrn-moment__link" href="${esc(r.href)}">Читать в учебнике: раздел ${s.number}</a>` : `<span class="lrn-moment__soon">Раздел ${s.number} учебника готовится</span>`}
+          </li>`;
+          }).join('\n          ')}
+        </ol>
+      </section>
+    </div>
+  </main>`;
+  return layout(site, page, {
+    kind: 'video', title: `Видеолекция «${topic.title}»`, description: topic.lead, body: html,
+    data: { page: { kind: 'video' }, ...topicData(site, topic, page) }, scripts: SCRIPTS
+  });
+}
+
+function glossaryPage(site, course) {
+  const page = P.glossary(course);
+  const uses = {};
+  course.topics.forEach((topic) => topic.sections.filter((s) => s.status === 'published').forEach((s) => {
+    const found = new Set();
+    const scan = (v) => {
+      if (typeof v === 'string') { for (const m of v.matchAll(/\[\[[^\]|]*\|([a-z0-9-]+)\]\]/g)) found.add(m[1]); }
+      else if (Array.isArray(v)) v.forEach(scan);
+      else if (v && typeof v === 'object') Object.values(v).forEach(scan);
+    };
+    scan(s.doc.blocks);
+    s.doc.blocks.filter((b) => b.type === 'definition' && b.concept).forEach((b) => found.add(b.concept));
+    found.forEach((id) => (uses[id] = uses[id] || []).push(`<a href="${rel(page, P.section(topic, s))}">${esc(topic.title)} · раздел ${s.number}</a>`));
+  }));
+  const sorted = [...course.glossary].sort((a, b) => a.term.localeCompare(b.term, 'ru'));
+  const html = `  <main class="lrn-page lrn-page--narrow" id="main" tabindex="-1">
+    ${crumbs(page, [['Школа', P.school()], [course.title, P.course(course)], ['Словарь понятий']])}
+    <header class="lrn-pagehead">
+      <span class="lrn-sticker lrn-sticker--lime">Словарь</span>
+      <h1 class="lrn-pagehead__title">Понятия курса «${esc(course.title)}»</h1>
+      <p class="lrn-pagehead__lead">Единый словарь курса: те же определения показываются во всплывающих подсказках учебника.</p>
+    </header>
+    <dl class="lrn-glossary">
+      ${sorted.map((c) => `<div class="lrn-glossary__item" id="${esc(c.id)}">
+        <dt>${esc(c.term)}${c.synonyms ? ` <span class="lrn-glossary__syn">(${c.synonyms.map(esc).join(', ')})</span>` : ''}</dt>
+        <dd><p>${esc(c.definition)}</p>
+          ${(c.related || []).length ? `<p class="lrn-glossary__rel">Связанные понятия: ${c.related.map((r) => { const x = course.glossary.find((g) => g.id === r); return `<a href="#${r}">${esc(x.term)}</a>`; }).join(', ')}</p>` : ''}
+          ${uses[c.id] ? `<p class="lrn-glossary__uses">Где встречается: ${uses[c.id].join(', ')}</p>` : ''}</dd>
+      </div>`).join('\n      ')}
+    </dl>
+  </main>`;
+  return layout(site, page, { kind: 'glossary', title: `Словарь — ${course.title}`, body: html, data: { page: { kind: 'glossary' } }, scripts: SCRIPTS });
+}
+
+function coursePage(site, course) {
+  const page = P.course(course);
+  const html = `  <main class="lrn-page" id="main" tabindex="-1">
+    ${crumbs(page, [['Школа', P.school()], [course.title]])}
+    <header class="lrn-pagehead lrn-pagehead--course">
+      ${icon(page, course.icon || 'book', 'lrn-pagehead__art', 96)}
+      <span class="lrn-sticker lrn-sticker--violet">Курс</span>
+      <h1 class="lrn-pagehead__title">${esc(course.title)}</h1>
+      <p class="lrn-pagehead__lead">${esc(course.lead)}</p>
+    </header>
+    <ol class="lrn-topics">
+      ${course.topics.map((t) => `<li><a class="lrn-topic" href="${rel(page, P.topic(t))}">
+        <span class="lrn-num lrn-num--lg">${t.number}</span>
+        <span class="lrn-topic__title">${esc(t.title)}</span>
+        <span class="lrn-topic__lead">${esc(t.lead)}</span>
+        <span class="lrn-topic__res">Учебник · ${t.video ? 'видеолекция · ' : ''}${t.labs.length} ${plural(t.labs.length, 'лаборатория', 'лаборатории', 'лабораторий')}</span>
+      </a></li>`).join('')}
+      <li class="lrn-topics__more">Следующие темы курса готовятся.</li>
+    </ol>
+    <p class="lrn-course-links"><a href="${rel(page, P.glossary(course))}">Словарь понятий курса →</a></p>
+  </main>`;
+  return layout(site, page, { kind: 'course', title: course.title, description: course.lead, body: html, data: { page: { kind: 'course' } }, scripts: SCRIPTS });
+}
+
+function schoolPage(site) {
+  const page = P.school();
+  const s = site.school;
+  const html = `  <main class="lrn-page" id="main" tabindex="-1">
+    <section class="lrn-cover lrn-cover--school">
+      <p class="lrn-cover__kicker">${esc(s.brand.name)}</p>
+      <h1 class="lrn-cover__title">${esc(s.brand.tagline)}</h1>
+      <p class="lrn-cover__lead">${esc(s.lead)}</p>
+      <img class="lrn-cover__art" src="${rel(page, 'assets/learn/icons/state.svg')}" alt="" width="160" height="160">
+    </section>
+    <section class="lrn-band" aria-labelledby="courses-title">
+      <h2 class="lrn-band__title" id="courses-title">Курсы <span class="lrn-accent">школы</span></h2>
+      <div class="lrn-res-grid">
+        ${site.courses.map((c) => `<a class="lrn-res" href="${rel(page, P.course(c))}">${icon(page, c.icon || 'book', 'lrn-res__icon', 56)}<span class="lrn-res__title">${esc(c.title)}</span><span class="lrn-res__text">${esc(c.lead)}</span></a>`).join('')}
+        <div class="lrn-res is-planned">${icon(page, 'book', 'lrn-res__icon', 56)}<span class="lrn-res__title">Следующие курсы</span><span class="lrn-res__text">Философия, социология, политология, право</span><span class="lrn-res__soon">готовятся</span></div>
+      </div>
+    </section>
+    <section class="lrn-band" aria-labelledby="dir-title">
+      <h2 class="lrn-band__title" id="dir-title">Специализированные <span class="lrn-accent">направления</span></h2>
+      <div class="lrn-res-grid">
+        ${s.directions.map((d) => `<a class="lrn-res" href="${rel(page, d.href)}">${icon(page, d.icon, 'lrn-res__icon', 56)}<span class="lrn-res__title">${esc(d.title)}</span><span class="lrn-res__text">${esc(d.text)}</span></a>`).join('')}
+      </div>
+    </section>
+  </main>`;
+  return layout(site, page, { kind: 'school', title: s.title, body: html, data: { page: { kind: 'school' } }, scripts: SCRIPTS });
+}
+
+/* ---------- Сборка ---------- */
+
+function build() {
+  const site = load();
+  const errors = validate(site);
+  if (errors.length) return { errors, files: {} };
+  const files = {};
+  files[P.school()] = schoolPage(site);
+  site.courses.forEach((course) => {
+    files[P.course(course)] = coursePage(site, course);
+    files[P.glossary(course)] = glossaryPage(site, course);
+    course.topics.forEach((topic) => {
+      files[P.topic(topic)] = topicPage(site, topic);
+      if (topic.video) files[P.video(topic)] = videoPage(site, topic);
+      topic.labs.forEach((lab) => { files[P.lab(topic, lab)] = labPage(site, topic, lab); });
+      topic.sections.filter((s) => s.status === 'published').forEach((s) => { files[P.section(topic, s)] = sectionPage(site, topic, s); });
+    });
+  });
+  return { errors, files, site };
+}
+
+if (require.main === module) {
+  const check = process.argv.includes('--check');
+  const { errors, files } = build();
+  if (errors.length) {
+    console.error(`Контент содержит ошибки (${errors.length}):\n- ` + errors.join('\n- '));
+    process.exit(1);
+  }
+  let stale = 0;
+  for (const [file, html] of Object.entries(files)) {
+    const full = path.join(ROOT, file);
+    const current = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
+    if (current === html) continue;
+    if (check) { console.error(`Устарела страница: ${file}`); stale++; continue; }
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, html);
+    console.log(`записано: ${file}`);
+  }
+  if (check && stale) {
+    console.error('Запустите: node scripts/build-learn.js');
+    process.exit(1);
+  }
+  console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
+}
+
+module.exports = { build, load, validate, P, rel };
