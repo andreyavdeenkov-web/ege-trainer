@@ -23,9 +23,9 @@ sources:
 poster: assets/media/econ-intro/lecture-what-is-economics.jpg  # оригинальная обложка ролика на YouTube
 workbook:
   file: assets/media/econ-intro/econ-intro-workbook.pdf
-  pages: 8
+  pages: 12
   title: Рабочий конспект
-  text: Распечатайте конспект или откройте его рядом с видео. Заполняйте по ходу просмотра.
+  text: Распечатайте конспект или заполняйте его прямо в PDF во время просмотра лекции. Не забудьте сохранить свои ответы.
 showMoments: false  # тайм-коды ниже условные; включить, когда будут реальные
 duration: "—"
 moments:
