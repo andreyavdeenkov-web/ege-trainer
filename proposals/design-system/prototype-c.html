@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>C · Результаты практикума — прототип дизайн-системы</title>
+  <meta name="theme-color" content="#6046E0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236046E0'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='%23D4E12F' text-anchor='middle'%3EАА%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/shell.js"></script>
+</head>
+<body>
+  <a class="aa-skip" href="#main">Перейти к содержанию</a>
+  <!-- Единая шапка: одна разметка для всех направлений; меняется только aria-current -->
+  <header class="aa-header">
+    <div class="aa-header__inner">
+      <a class="aa-brand" href="../../courses/index.html" aria-label="Андрей Авдеенков — Философия и социальные науки: главная школы">
+        <span class="aa-brand__logo" aria-hidden="true">АА</span>
+        <span class="aa-brand__text"><span class="aa-brand__title">Андрей Авдеенков</span><span class="aa-brand__subtitle">Философия и социальные науки</span></span>
+      </a>
+      <nav class="aa-nav" aria-label="Направления">
+        <a class="aa-nav__link" href="../../courses/index.html">Курсы</a>
+        <a class="aa-nav__link" href="../../index.html" aria-current="page">ЕГЭ</a>
+        <a class="aa-nav__link" href="../../olympiad.html">Олимпиады</a>
+      </nav>
+      <button type="button" class="aa-iconbtn aa-theme" data-mode="auto" aria-label="Тема оформления"><svg data-icon="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+  <main class="aa-page" id="main" tabindex="-1">
+    <div id="proto-c">
+      <section class="aa-cover" aria-labelledby="c-title">
+        <div class="aa-result">
+          <div class="aa-ring" id="c-ring" aria-hidden="true"><span class="aa-ring__value" id="c-pct">0%<small>результат</small></span></div>
+          <div>
+            <p class="aa-kicker"><span class="aa-sticker aa-sticker--ink">Практикум завершён</span> <span id="c-context"></span></p>
+            <h1 class="visually-hidden" id="c-title">Результаты практикума</h1>
+            <p class="aa-result__score" id="c-score"></p>
+            <p class="aa-result__message" id="c-message"></p>
+            <p class="aa-result__fixed">Результат зафиксирован 15.12 в 20:57 · одна попытка</p>
+            <div class="aa-tiles">
+              <div class="aa-tile aa-tile--full"><p class="aa-tile__value" id="c-full">0</p><p class="aa-tile__label">полностью верно</p></div>
+              <div class="aa-tile aa-tile--partial"><p class="aa-tile__value" id="c-partial">0</p><p class="aa-tile__label">частично верно</p></div>
+              <div class="aa-tile aa-tile--none"><p class="aa-tile__value" id="c-none">0</p><p class="aa-tile__label">без баллов</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="aa-map" id="c-map" aria-label="Задания практикума по результату"></div>
+      </section>
+
+      <section class="aa-band aa-materials" aria-labelledby="c-mat" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center">
+        <img src="../../assets/learn/icons/book.svg" alt="" width="56" height="56">
+        <div>
+          <h2 class="aa-materials__title" id="c-mat">Вернуться <span class="aa-accent">к материалам</span></h2>
+          <p class="aa-materials__lead">Перечитайте разборы ниже, а затем повторите тему: видеолекция, интерактивный учебник, рабочий конспект.</p>
+        </div>
+        <a class="aa-btn aa-btn--primary" href="../../economics/introduction/index.html">К теме «Введение в экономику» →</a>
+      </section>
+
+      <section class="aa-band" aria-labelledby="c-review">
+        <div class="aa-reviewhead">
+          <h2 class="aa-band__title" id="c-review">Разбор <span class="aa-accent">заданий</span></h2>
+          <div class="aa-seg" role="radiogroup" aria-label="Какие задания показать">
+            <label class="aa-seg__item"><input type="radio" name="c-filter" value="all"><span id="c-all-label">Все задания</span></label>
+            <label class="aa-seg__item"><input type="radio" name="c-filter" value="mistakes" checked><span id="c-mis-label">Только с ошибками</span></label>
+          </div>
+          <button type="button" class="aa-btn aa-btn--sm aa-btn--quiet" id="c-expand">Развернуть все</button>
+        </div>
+        <ol class="aa-reviewlist" id="c-list"></ol>
+      </section>
+      <div class="aa-result__actions" style="justify-content:center;margin-top:32px">
+        <a class="aa-btn aa-btn--ghost aa-btn--lg" href="prototype-a.html">К выбору практикума</a>
+      </div>
+    </div>
+  </main>
+  <!-- Единый подвал -->
+  <footer class="aa-footer">
+    <div class="aa-footer__inner">
+      <div class="aa-footer__brand">
+        <a class="aa-brand" href="../../courses/index.html" aria-label="Андрей Авдеенков — Философия и социальные науки: главная школы">
+        <span class="aa-brand__logo" aria-hidden="true">АА</span>
+        <span class="aa-brand__text"><span class="aa-brand__title">Андрей Авдеенков</span><span class="aa-brand__subtitle">Философия и социальные науки</span></span>
+      </a>
+        <p class="aa-footer__about">Авторская школа философии и социальных наук: курсы, видеолекции, интерактивные учебники, лаборатории, практикумы ЕГЭ и олимпиад.</p>
+      </div>
+      <div>
+        <p class="aa-footer__title">Направления</p>
+        <ul class="aa-footer__list">
+          <li><a href="../../courses/index.html">Курсы</a></li>
+          <li><a href="../../index.html" aria-current="page">ЕГЭ</a></li>
+          <li><a href="../../olympiad.html">Олимпиады</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="aa-footer__title">Курсы</p>
+        <ul class="aa-footer__list">
+          <li><a href="../../economics/index.html">Экономика</a></li>
+          <li><a href="../../economics/glossary/index.html">Глоссарий</a></li>
+        </ul>
+      </div>
+      <div class="aa-footer__bottom"><span>© 2026 Андрей Авдеенков</span><span>Прототип дизайн-системы · не опубликован</span></div>
+    </div>
+  </footer>
+  <script src="../../js/registry.js"></script>
+  <script src="../../js/scoring.js"></script>
+  <script src="../../data/tasks/society/general.js"></script>
+  <script src="../../data/tasks/society/activity.js"></script>
+  <script src="../../data/tasks/society/cognition.js"></script>
+  <script src="../../data/tasks/society/science.js"></script>
+  <script src="../../data/tasks/society/scientific-cognition.js"></script>
+  <script src="../../data/tasks/society/scientific-cognition-2.js"></script>
+  <script src="../../data/tasks/society/society-system.js"></script>
+  <script src="../../data/tasks/society/society-types.js"></script>
+  <script src="../../data/tasks/society/society-types-training.js"></script>
+  <script src="../../data/tasks/economy/introduction.js"></script>
+  <script src="../../data/tasks/economy/general.js"></script>
+  <script src="../../data/tasks/social/stratification.js"></script>
+  <script src="../../data/tasks/social/mobility.js"></script>
+  <script src="../../data/tasks/social/family.js"></script>
+  <script src="../../data/tasks/social/family-2.js"></script>
+  <script src="../../data/tasks/politics/general.js"></script>
+  <script src="../../data/tasks/law/general.js"></script>
+  <script src="../../data/practicums.js"></script>
+  <script src="js/proto.js"></script>
+</body>
+</html>
