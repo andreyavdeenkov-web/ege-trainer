@@ -39,7 +39,9 @@ test('формат сужает пул; сумма по форматам рав�
 
 test('фильтр формата учитывает раздел и тему', () => {
   assert.deepEqual(ids(EGE.getPool('OBS', 'OBS-ACT', 'exclude-two')), ['OBS-ACT-001']);
-  assert.equal(EGE.getPool('ECO', 'all', 'exclude-two').length, 0);
+  // В «Экономике» два лишних — только у «Введения в экономику» (ECO-INT-001, 004, 009).
+  assert.deepEqual(ids(EGE.getPool('ECO', 'all', 'exclude-two')), ['ECO-INT-001', 'ECO-INT-004', 'ECO-INT-009']);
+  assert.equal(EGE.getPool('ECO', 'ECO-GEN', 'exclude-two').length, 0);
   assert.equal(EGE.getPool('SOC', 'SOC-FAM', 'multiple').length, 16);
   assert.equal(EGE.getPool('SOC', 'SOC-FAM', 'exclude-two').length, 5);
   assert.equal(EGE.getPool('SOC', 'SOC-FAM', 'matching').length, 10);

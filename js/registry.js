@@ -62,6 +62,9 @@
       title: 'Экономика',
       color: '#0ea5e9',
       topics: [
+        // learnUrl — страница темы в интерактивном учебнике (путь от корня сайта): ссылка
+        // «Материалы темы» на карточке практикума, в практикуме и в итогах.
+        { id: 'ECO-INT', title: 'Введение в экономику', learnUrl: 'economics/introduction/index.html' },
         { id: 'ECO-GEN', title: 'Общие вопросы', general: true }
       ]
     },

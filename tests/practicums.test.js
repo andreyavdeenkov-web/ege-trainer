@@ -90,6 +90,11 @@ const PUBLISHED = {
   'SOC-FAM-P02': {
     topic: 'SOC-FAM', number: 2, shuffle: true, max: 28,
     taskIds: ['SOC-FAM-002', 'SOC-FAM-003', 'SOC-FAM-006', 'SOC-FAM-007', 'SOC-FAM-016', 'SOC-FAM-018', 'SOC-FAM-021', 'SOC-FAM-023', 'SOC-FAM-025', 'SOC-FAM-026', 'SOC-FAM-033', 'SOC-FAM-035', 'SOC-FAM-036', 'SOC-FAM-039', 'SOC-FAM-040']
+  },
+  // «Экономика → Введение в экономику»: задания 1–15 документа преподавателя в его порядке.
+  'ECO-INT-P01': {
+    topic: 'ECO-INT', number: 1, shuffle: false, max: 27,
+    taskIds: Array.from({ length: 15 }, (_, i) => 'ECO-INT-' + String(i + 1).padStart(3, '0'))
   }
 };
 
@@ -152,7 +157,7 @@ test('у каждого практикума: постоянный уникал�
   }
 });
 
-test('опубликованы ровно одиннадцать практикумов с утверждённым составом', () => {
+test('опубликованы ровно двенадцать практикумов с утверждённым составом', () => {
   const published = EGE.practicums.filter((p) => p.status === 'published');
   assert.deepEqual(ids(published).sort(), Object.keys(PUBLISHED).sort());
   for (const [id, want] of Object.entries(PUBLISHED)) {
@@ -275,8 +280,9 @@ test('задание входит не больше чем в один дейс�
 test('ученик видит только темы и разделы с опубликованными практикумами', () => {
   assert.deepEqual(ids(EGE.getAvailableTopics('OBS')), ['OBS-ACT', 'OBS-COG', 'OBS-SCK', 'OBS-SYS', 'OBS-TYP']);
   assert.deepEqual(ids(EGE.getAvailableTopics('SOC')), ['SOC-FAM']);
-  for (const section of ['ECO', 'POL', 'LAW']) assert.deepEqual(ids(EGE.getAvailableTopics(section)), [], section);
-  assert.deepEqual(ids(EGE.getAvailableSections()), ['OBS', 'SOC']);
+  assert.deepEqual(ids(EGE.getAvailableTopics('ECO')), ['ECO-INT']);
+  for (const section of ['POL', 'LAW']) assert.deepEqual(ids(EGE.getAvailableTopics(section)), [], section);
+  assert.deepEqual(ids(EGE.getAvailableSections()), ['OBS', 'ECO', 'SOC']);
   // Темы с заданиями, но без практикума, скрыты.
   assert.ok(EGE.getTasksByTopic('SOC-STR').length > 0);
   assert.ok(!ids(EGE.getAvailableTopics('SOC')).includes('SOC-STR'));

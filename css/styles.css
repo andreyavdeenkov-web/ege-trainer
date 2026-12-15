@@ -433,6 +433,23 @@ button, input { font: inherit; color: inherit; }
 
 /* ===== Прогресс ===== */
 .quiz-title { margin-bottom: 10px; font-weight: 700; color: var(--text-muted); }
+/* Заголовок практикума и ненавязчивая ссылка на материалы темы в учебнике */
+.quiz-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
+.quiz-head .learn-link { margin-bottom: 10px; }
+.learn-link {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.learn-link:hover { color: var(--primary); text-decoration-color: currentColor; }
+.learn-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.practicum-card__learn { font-size: 14px; }
+.result__learn { margin-top: 10px; }
+/* Практикум, на который ведёт ссылка из учебника (index.html?practicum=…) */
+.practicum-card.is-target { border-color: var(--topic-color, var(--primary)); box-shadow: 0 0 0 4px var(--focus); }
 .progress { margin-bottom: 16px; }
 .progress__row {
   display: flex;

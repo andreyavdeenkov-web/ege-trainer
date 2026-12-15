@@ -23,6 +23,8 @@ require('../js/learn/blocks.js');
 require('../js/learn/labs/choice.js');
 const md = require('./learn/markdown.js');
 
+const vm = require('node:vm');
+
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
 const esc = LRN.esc;
@@ -235,6 +237,7 @@ function validate(site) {
         });
       }
       pathErrors(topic).forEach((e) => errors.push(e));
+      examErrors(topic).forEach((e) => errors.push(e));
       topic.labs.forEach((lab) => {
         const engine = LRN.labs.get(lab.engine);
         if (!engine) { errors.push(`${topic.id}/labs/${lab.id}: неизвестный движок ${lab.engine}`); return; }
@@ -923,6 +926,84 @@ function lectureBlock(topic, page) {
     </section>`;
 }
 
+/* ---------- Подготовка к ЕГЭ ---------- */
+
+/**
+ * Практикумы тренажёра ЕГЭ (index.html): реестр data/practicums.js с заданиями, загруженный
+ * так же, как в браузере (скрипты в порядке index.html). Нужен, чтобы карточка на странице
+ * темы ссылалась только на опубликованный практикум и показывала его число заданий и максимум.
+ * Сами задания на страницы учебника не попадают.
+ */
+let egeCache = null;
+function ege() {
+  if (egeCache) return egeCache;
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const data = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1])
+    .filter((s) => s.startsWith('data/tasks/') || s === 'data/practicums.js');
+  const context = vm.createContext({});
+  context.globalThis = context;
+  for (const src of ['js/registry.js', 'js/scoring.js', ...data]) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, src), 'utf8'), context, { filename: src });
+  }
+  egeCache = context.EGE;
+  return egeCache;
+}
+
+const EXAM_FIELDS = ['id', 'title', 'text', 'button'];
+
+/** Ошибки в topic.yaml → exam: практикум должен существовать и быть опубликован. */
+function examErrors(topic) {
+  const where = `${topic.id}/topic.yaml → exam`;
+  const exam = topic.exam;
+  if (!exam) return [];
+  const out = [];
+  if (!Array.isArray(exam.practicums) || !exam.practicums.length) return [`${where}: practicums — список практикумов`];
+  exam.practicums.forEach((x, i) => {
+    const at = `${where}: практикум ${i + 1}`;
+    Object.keys(x).forEach((k) => { if (!EXAM_FIELDS.includes(k)) out.push(`${at}: неизвестное поле ${k}`); });
+    ['id', 'title', 'text', 'button'].forEach((k) => { if (!x[k]) out.push(`${at}: нет поля ${k}`); });
+    const p = x.id && ege().getPracticum(x.id);
+    if (x.id && !p) out.push(`${at}: в тренажёре ЕГЭ нет практикума ${x.id} (data/practicums.js)`);
+    else if (p && !ege().isPracticumReady(p)) out.push(`${at}: практикум ${x.id} не опубликован`);
+  });
+  return out;
+}
+
+function tasksWord(n) {
+  const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? 'задание' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'задания' : 'заданий';
+}
+
+/**
+ * Блок «Подготовка к ЕГЭ»: карточки практикумов тренажёра (topic.yaml → exam.practicums).
+ * Кнопка ведёт в тренажёр (index.html?practicum=ID): там открывается тема с карточкой практикума.
+ */
+function examBlock(topic, page) {
+  const list = ((topic.exam && topic.exam.practicums) || []).filter((x) => ege().getPracticum(x.id));
+  const cards = list.map((x) => {
+    const p = ege().getPracticum(x.id);
+    const n = p.taskIds.length;
+    const max = ege().getPracticumMaxScore(p);
+    const meta = `Тренажёр ЕГЭ · до ${max} ${ege().scoring.pluralPoints(max)}`;
+    return `<article class="lrn-exam-card" aria-labelledby="exam-${esc(x.id)}">
+          ${icon(page, 'practicum', 'lrn-exam-card__icon', 56)}
+          <div class="lrn-exam-card__body">
+            <p class="lrn-exam-card__meta">${esc(meta)}</p>
+            <h3 class="lrn-exam-card__title" id="exam-${esc(x.id)}">${esc(x.title)}</h3>
+            <p class="lrn-exam-card__text">${esc(x.text)}</p>
+            <p class="lrn-exam-card__actions"><a class="lrn-btn lrn-btn--primary" href="${rel(page, 'index.html')}?practicum=${encodeURIComponent(x.id)}">${esc(x.button)}</a></p>
+          </div>
+        </article>`;
+  }).join('\n        ');
+  return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
+      <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
+      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса.${cards ? '' : ' Практикумы по этой теме появятся там после утверждения банка заданий.'}</p>
+      ${cards ? `<div class="lrn-exam">
+        ${cards}
+      </div>` : `<a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>`}
+    </section>`;
+}
+
 function topicPage(site, topic) {
   const page = P.topic(topic);
   const course = topic.course;
@@ -951,11 +1032,7 @@ function topicPage(site, topic) {
 
     ${toolsBlock(course, page)}
 
-    <section class="lrn-band lrn-band--exam" aria-labelledby="exam-title">
-      <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
-      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса. Практикумы по этой теме появятся там после утверждения банка заданий.</p>
-      <a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>
-    </section>
+    ${examBlock(topic, page)}
   </main>`;
   return layout(site, page, {
     kind: 'topic', title: topic.title, description: topic.lead, body: html,
@@ -1181,4 +1258,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves };
+module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves, examErrors };
