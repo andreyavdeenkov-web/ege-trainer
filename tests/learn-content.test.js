@@ -28,7 +28,46 @@ const ctx = (extra) => Object.assign({
 test('контент учебника проходит проверку, все страницы собираются', () => {
   const { errors, files } = builder.build();
   assert.deepEqual(errors, []);
-  assert.ok(Object.keys(files).includes('economics/introduction/book/choice/index.html'));
+  assert.ok(Object.keys(files).includes('economics/introduction/book/why-choose/index.html'));
+});
+
+test('ученик видит только опубликованные параграфы: черновики и демонстрационные тексты скрыты, но сохранены', () => {
+  const { courses } = builder.load();
+  const topic = courses[0].topics[0];
+  // Все параграфы главы остаются в контенте: идентификаторы, файлы, настройки.
+  assert.deepEqual(topic.allSections.map((s) => s.id), ['why-choose', 'economy', 'choice', 'ppf', 'science', 'levels', 'factors', 'practicum']);
+  topic.allSections.filter((s) => s.file).forEach((s) => assert.ok(s.doc && fs.existsSync(s.file), s.id));
+  assert.equal(topic.allSections.find((s) => s.id === 'choice').demo, true);
+  assert.equal(topic.allSections.find((s) => s.id === 'ppf').draft, true);
+  // На сайте — только опубликованные.
+  assert.deepEqual(topic.sections.map((s) => s.id), ['why-choose', 'economy']);
+  const { files } = builder.build();
+  const pages = Object.keys(files);
+  ['choice', 'ppf', 'science', 'levels', 'factors'].forEach((id) => assert.ok(!pages.includes(`economics/introduction/book/${id}/index.html`), id));
+  const hidden = ['Блага, ограниченность ресурсов', 'Кривая производственных возможностей', 'Уровни и субъекты экономики', 'Факторы производства и факторные доходы'];
+  ['economics/introduction/index.html', 'economics/introduction/book/why-choose/index.html', 'economics/introduction/book/economy/index.html', 'economics/introduction/video/index.html']
+    .forEach((f) => {
+      const visible = files[f].replace(/<script[\s\S]*?<\/script>/g, '');
+      hidden.forEach((t) => assert.ok(!visible.includes(t), `${f}: ${t}`));
+    });
+  const hub = files['economics/introduction/index.html'];
+  assert.ok(!/опубликовано \d/.test(hub) && !/готовятся \d/.test(hub));
+  assert.match(hub, /Развернуть список параграфов/);
+  assert.match(hub, /Свернуть список параграфов/);
+  const bookStep = hub.slice(hub.indexOf('data-group="book"'), hub.indexOf('</li>', hub.indexOf('data-group="book"')));
+  assert.ok(!bookStep.includes('обязательно'), 'у учебника нет плашки «обязательно»');
+  // Данные для прогресса — только доступные параграфы.
+  const data = JSON.parse(hub.match(/<script type="application\/json" id="lrn-data">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(data.sections.map((s) => s.id), ['why-choose', 'economy']);
+});
+
+test('практикум ЕГЭ на странице темы: формулировки из общего шаблона, ссылка на тренажёр', () => {
+  const { files } = builder.build();
+  const hub = files['economics/introduction/index.html'];
+  assert.match(hub, /Практикум: <span class="lrn-accent">задания ЕГЭ<\/span>/);
+  assert.match(hub, /Закрепите изученный материал, выполняя задания в формате ЕГЭ по обществознанию\./);
+  assert.match(hub, /<a class="lrn-btn lrn-btn--ghost" href="\.\.\/\.\.\/index\.html">Перейти к заданиям ЕГЭ<\/a>/);
+  assert.ok(!hub.includes('Отдельный блок'));
 });
 
 test('сгенерированные страницы соответствуют контенту (node scripts/build-learn.js)', () => {
@@ -155,22 +194,22 @@ test('прогресс раздела считается по списку эл�
   assert.equal(st.pct, 67);
 });
 
-test('маршрут темы: единый список, учебник — все параграфы главы, неопубликованное не обязательно', () => {
+test('маршрут темы: единый список, учебник — опубликованные параграфы главы', () => {
   const { courses } = builder.load();
   const topic = courses[0].topics[0];
   const steps = builder.pathSteps(topic, builder.P.topic(topic));
   assert.deepEqual(steps.map((s) => s.kind), ['video', 'book', 'labs', 'practicum', 'sources', 'diary']);
   const book = steps.find((s) => s.kind === 'book');
   const paragraphs = topic.sections.filter((x) => x.file);
-  assert.deepEqual(book.children.map((c) => c.auto.section), paragraphs.map((x) => x.id), 'в учебнике все параграфы, практикума нет');
+  assert.deepEqual(book.children.map((c) => c.auto.section), paragraphs.map((x) => x.id), 'в учебнике опубликованные параграфы, практикума нет');
+  assert.ok(book.children.every((c) => c.available));
   const leaves = builder.pathLeaves(steps);
   leaves.forEach((s) => { if (!s.available) assert.equal(s.required, false, s.id); });
   steps.forEach((s) => { if (!s.available) assert.equal(s.required, false, s.id); });
-  const ppf = leaves.find((s) => s.id === 'section-ppf');
-  assert.equal(ppf.available, false);
+  assert.equal(leaves.find((s) => s.id === 'section-ppf'), undefined);
   const first = leaves.find((s) => s.id === 'section-why-choose');
   assert.ok(first.required && first.minutes > 0 && first.href);
-  assert.equal(leaves.find((s) => s.id === 'section-choice').required, false);
+  assert.equal(leaves.find((s) => s.id === 'section-choice'), undefined);
   assert.equal(leaves.find((s) => s.id === 'lab-choice').required, false);
   const broken = { ...topic, path: { steps: [{ kind: 'section', ref: 'nope' }, { kind: 'quiz' }, { kind: 'lab', ref: 'choice', time: 'долго' }, { kind: 'book', items: { practicum: {} } }] } };
   assert.equal(builder.pathErrors(broken).length, 4);

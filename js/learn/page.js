@@ -151,7 +151,8 @@
   function renderProgress() {
     if (!TOPIC) return;
     var p = LRN.progress.get(TOPIC);
-    // Изучено параграфов: прочитанные (readAt) из всех параграфов главы, включая неопубликованные.
+    // Изучено параграфов: прочитанные (readAt) из опубликованных параграфов главы. Отметки
+    // скрытых параграфов не удаляются и снова учитываются, когда параграф опубликуют.
     var studied = sectionsData().filter(function (s) { return s.paragraph && p.sections[s.id] && p.sections[s.id].readAt; }).length;
     $$('[data-book-read]').forEach(function (el) { el.textContent = studied; });
     sectionsData().forEach(function (s) {
