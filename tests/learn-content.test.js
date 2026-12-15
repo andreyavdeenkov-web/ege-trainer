@@ -53,6 +53,7 @@ test('ученик видит только опубликованные пара
   const hub = files['economics/introduction/index.html'];
   assert.ok(!/опубликовано \d/.test(hub) && !/готовятся \d/.test(hub));
   assert.match(hub, /Развернуть список параграфов/);
+  assert.ok(!hub.includes('к параграфу 2'), 'подписи не ссылаются на скрытые параграфы');
   assert.match(hub, /Свернуть список параграфов/);
   const bookStep = hub.slice(hub.indexOf('data-group="book"'), hub.indexOf('</li>', hub.indexOf('data-group="book"')));
   assert.ok(!bookStep.includes('обязательно'), 'у учебника нет плашки «обязательно»');
@@ -61,13 +62,24 @@ test('ученик видит только опубликованные пара
   assert.deepEqual(data.sections.map((s) => s.id), ['why-choose', 'economy']);
 });
 
-test('практикум ЕГЭ на странице темы: формулировки из общего шаблона, ссылка на тренажёр', () => {
-  const { files } = builder.build();
+test('экзаменационный практикум: общий заголовок из school.yaml не затирает настройки практикума темы', () => {
+  const { files, site } = builder.build();
   const hub = files['economics/introduction/index.html'];
-  assert.match(hub, /Практикум: <span class="lrn-accent">задания ЕГЭ<\/span>/);
-  assert.match(hub, /Закрепите изученный материал, выполняя задания в формате ЕГЭ по обществознанию\./);
-  assert.match(hub, /<a class="lrn-btn lrn-btn--ghost" href="\.\.\/\.\.\/index\.html">Перейти к заданиям ЕГЭ<\/a>/);
-  assert.ok(!hub.includes('Отдельный блок'));
+  assert.ok(!/Отдельный блок|Практикум: задания ЕГЭ|Практикум:\s*<span/.test(hub));
+  assert.match(hub, /id="exam-title">Экзаменационный <span class="lrn-accent">практикум<\/span>/);
+  const topic = site.courses[0].topics[0];
+  // Общий шаблон — только заголовок и вступление блока; карточка практикума — из topic.yaml.
+  assert.deepEqual(Object.keys(site.school.examPracticum).sort(), ['accent', 'text', 'title']);
+  assert.deepEqual(topic.exam.practicums[0], { id: 'ECO-INT-P01', title: 'Практикум № 1',
+    text: '15 заданий в формате ЕГЭ с автоматической проверкой и подробным разбором ответов', button: 'Решать задания' });
+  // Тема может заменить заголовок и вступление; лишние поля ловятся.
+  assert.deepEqual(builder.examErrors({ ...topic, exam: { ...topic.exam, title: 'Свой', text: 'Своё' } }), []);
+  assert.match(builder.examErrors({ ...topic, exam: { ...topic.exam, button: 'x' } }).join(), /неизвестное поле button/);
+  // Тема без практикумов — без блока: старой общей ссылки на тренажёр нет.
+  assert.equal(builder.examBlock(site, { ...topic, exam: undefined }, builder.P.topic(topic)), '');
+  const own = builder.examBlock(site, { ...topic, exam: { ...topic.exam, text: 'Своё вступление.' } }, builder.P.topic(topic));
+  assert.match(own, /<p>Своё вступление\.<\/p>/);
+  assert.match(own, /\?practicum=ECO-INT-P01">Решать задания<\/a>/);
 });
 
 test('сгенерированные страницы соответствуют контенту (node scripts/build-learn.js)', () => {
@@ -250,4 +262,28 @@ test('рабочий конспект: карточка с миниатюрой 
     // Сам PDF не предзагружается: ни preload/prefetch, ни встраивания.
     assert.doesNotMatch(html, /<link[^>]+\.pdf|<(iframe|embed|object)[^>]+\.pdf/);
   }
+});
+
+test('подготовка к ЕГЭ: карточка «Практикум № 1» ведёт в тренажёр, задания на странице темы не дублируются', () => {
+  const { files, site } = builder.build();
+  const html = files['economics/introduction/index.html'];
+  const band = html.match(/<section class="lrn-band lrn-band--exam"[\s\S]*?<\/section>/)[0];
+  assert.match(band, /<h3 class="lrn-exam-card__title" id="exam-ECO-INT-P01">Практикум № 1<\/h3>/);
+  assert.match(band, /<p class="lrn-exam-card__text">15 заданий в формате ЕГЭ с автоматической проверкой и подробным разбором ответов<\/p>/);
+  assert.match(band, /<a class="lrn-btn lrn-btn--primary" href="\.\.\/\.\.\/index\.html\?practicum=ECO-INT-P01">Решать задания<\/a>/);
+  assert.match(band, /Тренажёр ЕГЭ · до 27 баллов/);
+  assert.match(band, /<h2 class="lrn-band__title" id="exam-title">Экзаменационный <span class="lrn-accent">практикум<\/span><\/h2>/);
+  assert.match(band, /<p>Закрепите изученный материал, решая задания в формате ЕГЭ\.<\/p>/);
+  assert.doesNotMatch(band, /Отдельный блок|появятся там после утверждения|отдельно от фундаментального курса/);
+  // Задания живут только в тренажёре: ни условий, ни вариантов на странице темы.
+  for (const phrase of ['за исключением двух', 'Установите соответствие', 'Выберите верные суждения', 'факторный доход – рента']) {
+    assert.ok(!html.includes(phrase), phrase);
+  }
+  // Ссылка на несуществующий или неопубликованный практикум останавливает сборку.
+  const topic = site.courses[0].topics[0];
+  const bad = (x) => builder.examErrors({ ...topic, exam: { practicums: [{ ...topic.exam.practicums[0], ...x }] } });
+  assert.deepEqual(builder.examErrors(topic), []);
+  assert.match(bad({ id: 'ECO-INT-P09' }).join(), /нет практикума ECO-INT-P09/);
+  assert.match(bad({ button: '' }).join(), /нет поля button/);
+  assert.match(bad({ href: 'x' }).join(), /неизвестное поле href/);
 });

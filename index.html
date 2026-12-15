@@ -88,7 +88,11 @@
         </div>
       </div>
 
-      <p class="quiz-title" id="quiz-title" hidden></p>
+      <div class="quiz-head">
+        <p class="quiz-title" id="quiz-title" hidden></p>
+        <!-- Материалы темы в учебнике (у тем с learnUrl): открываются в новой вкладке, практикум не прерывается -->
+        <a class="learn-link" id="quiz-learn" href="#" target="_blank" rel="noopener" hidden>Материалы темы: лекция, учебник, конспект<span class="learn-link__go" aria-hidden="true"> ↗</span></a>
+      </div>
 
       <div class="progress">
         <div class="progress__row">
@@ -144,6 +148,7 @@
         </div>
         <h2 class="result__title" id="result-title">Практикум завершён</h2>
         <p class="result__context" id="result-context"></p>
+        <p class="result__learn" id="result-learn" hidden><a class="learn-link" id="result-learn-link" href="#">Вернуться к материалам темы: видеолекция, учебник, конспект →</a></p>
         <p class="result__score" id="result-score"></p>
         <p class="result__message" id="result-message"></p>
         <p class="result__fixed" id="result-fixed" hidden></p>
@@ -201,6 +206,7 @@
   <script src="data/tasks/society/society-system.js"></script>
   <script src="data/tasks/society/society-types.js"></script>
   <script src="data/tasks/society/society-types-training.js"></script>
+  <script src="data/tasks/economy/introduction.js"></script>
   <script src="data/tasks/economy/general.js"></script>
   <script src="data/tasks/social/stratification.js"></script>
   <script src="data/tasks/social/mobility.js"></script>
