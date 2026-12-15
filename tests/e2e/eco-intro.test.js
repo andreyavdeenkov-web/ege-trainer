@@ -117,6 +117,8 @@ for (const config of CONFIGS) {
     await page.goto(TOPIC);
     const examCard = page.locator('.lrn-band--exam .lrn-exam-card');
     assert.equal(await examCard.count(), 1);
+    assert.equal(await page.textContent('#exam-title'), 'Экзаменационный практикум');
+    assert.equal(await page.locator('.lrn-band--exam > p').textContent(), 'Закрепите изученный материал, решая задания в формате ЕГЭ.');
     assert.equal(await examCard.locator('.lrn-exam-card__title').textContent(), 'Практикум № 1');
     assert.equal(await examCard.locator('.lrn-exam-card__text').textContent(),
       '15 заданий в формате ЕГЭ с автоматической проверкой и подробным разбором ответов');
@@ -185,6 +187,9 @@ for (const config of CONFIGS) {
       const notes = await page.locator('#task-notes').innerText();
       for (const part of ['Как решать', 'Проверяемое знание', 'Типичная ошибка']) assert.ok(notes.includes(part), `№ ${n}: ${part}`);
       if (n === 1 || n === 4 || n === 9) assert.ok(notes.includes('Общий признак ряда'), `№ ${n}`);
+      // Происхождение заданий не установлено: подписи «Авторское задание» нет.
+      assert.equal(await page.locator('#task-notes .task-notes__source').count(), 0, `№ ${n}: подпись источника`);
+      assert.ok(!notes.includes('Авторское задание'), `№ ${n}`);
       await noHorizontalScroll(page, `задание ${n}`);
       if (n === 2 || n === 6 || n === 1) await shot(page, config, `04-task-${n}-review`, { fullPage: true });
       await page.click('#next-btn');

@@ -42,7 +42,8 @@ test('ECO-INT: 15 заданий в порядке документа, ключ�
     assert.equal(S.getTaskType(task), typeOf(n), `№ ${n}: формат`);
     assert.equal(keyOf(task), KEYS[i], `№ ${n}: ключ`);
     assert.equal(task.kimTask, KIM[typeOf(n)], `№ ${n}: позиция КИМ`);
-    assert.equal(task.source.kind, 'author', `№ ${n}`);
+    // Происхождение не установлено: «Авторское задание» не показывается.
+    assert.equal(task.source.kind, 'unattributed', `№ ${n}`);
     assert.equal(task.source.ref, `Введение в экономику, практикум № 1, задание ${n}`, `№ ${n}`);
     assert.equal(task.source.adapted, true, `№ ${n}`);
   });
@@ -159,4 +160,28 @@ test('ECO-INT: полное и нулевое прохождение практ�
     assert.equal(A.totalScore(attempt), total);
     assert.equal(A.maxScore ? A.maxScore(attempt) : A.answeredMaxScore(attempt), 27);
   }
+});
+
+test('ECO-INT: правки преподавателя от 15.12.2026 — формулировки уточнены, ключи прежние', () => {
+  const t = (n) => EGE.getTask(id(n));
+  assert.equal(t(13).statements[4].text, 'Капитал как фактор производства включает в себя созданные человеком здания, оборудование, транспорт и т.п.');
+  assert.deepEqual(Array.from(t(8).columns), ['Примеры', 'Стадии экономической деятельности']);
+  assert.equal(t(8).items[0].text, 'проживание туриста в гостинице');
+  assert.equal(t(8).items[2].text, 'поездка пассажира в общественном транспорте');
+  assert.equal(t(5).items[4].text, 'часть зерна нового урожая была безвозмездно передана в фонд государственных резервов');
+  assert.match(t(5).items[4].explanation, /безвозмездно/);
+  assert.equal(keyOf(t(5)), '13112');
+  assert.equal(keyOf(t(8)), '21231');
+  assert.equal(keyOf(t(13)), '135');
+  // Во всех формулировках только кириллица (в документе в задании 14 буквы А и В были латинскими).
+  for (const task of EGE.getTasksByTopic('ECO-INT')) {
+    const texts = [task.question, task.instruction || '', ...(task.columns || []), ...(task.options || []),
+      ...(task.items || []).map((i) => i.text), ...(task.statements || []).map((s) => s.text)];
+    texts.forEach((x) => assert.doesNotMatch(x, /[A-Za-z]/, `${task.id}: латиница в «${x}»`));
+  }
+});
+
+test('ECO-INT: подпись «Авторское задание» не показывается — происхождение не установлено', () => {
+  const V = require('./helpers/ege.js').loadWithView();
+  for (const task of EGE.getTasksByTopic('ECO-INT')) assert.equal(V.taskView.sourceLabel ? V.taskView.sourceLabel(task) : null, null, task.id);
 });

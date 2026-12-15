@@ -20,7 +20,7 @@ test('версия схемы банка и справочники', () => {
   // Форматы фильтра совпадают с типами заданий оценивания.
   assert.deepEqual(Array.from(EGE.FORMATS.slice(1), (f) => f.id), Array.from(EGE.scoring.TYPES));
   assert.deepEqual(Array.from(EGE.DIFFICULTY_LEVELS), [1, 2, 3]);
-  assert.deepEqual(Array.from(EGE.SOURCE_KINDS), ['original', 'author']);
+  assert.deepEqual(Array.from(EGE.SOURCE_KINDS), ['original', 'author', 'unattributed']);
 });
 
 test('метаданные всех заданий банка корректны', () => {

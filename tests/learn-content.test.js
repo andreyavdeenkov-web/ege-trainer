@@ -221,7 +221,9 @@ test('подготовка к ЕГЭ: карточка «Практикум № 
   assert.match(band, /<p class="lrn-exam-card__text">15 заданий в формате ЕГЭ с автоматической проверкой и подробным разбором ответов<\/p>/);
   assert.match(band, /<a class="lrn-btn lrn-btn--primary" href="\.\.\/\.\.\/index\.html\?practicum=ECO-INT-P01">Решать задания<\/a>/);
   assert.match(band, /Тренажёр ЕГЭ · до 27 баллов/);
-  assert.doesNotMatch(band, /появятся там после утверждения/);
+  assert.match(band, /<h2 class="lrn-band__title" id="exam-title">Экзаменационный <span class="lrn-accent">практикум<\/span><\/h2>/);
+  assert.match(band, /<p>Закрепите изученный материал, решая задания в формате ЕГЭ\.<\/p>/);
+  assert.doesNotMatch(band, /Отдельный блок|появятся там после утверждения|отдельно от фундаментального курса/);
   // Задания живут только в тренажёре: ни условий, ни вариантов на странице темы.
   for (const phrase of ['за исключением двух', 'Установите соответствие', 'Выберите верные суждения', 'факторный доход – рента']) {
     assert.ok(!html.includes(phrase), phrase);

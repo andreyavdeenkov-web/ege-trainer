@@ -995,12 +995,20 @@ function examBlock(topic, page) {
           </div>
         </article>`;
   }).join('\n        ');
-  return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
+  // С карточками — «Экзаменационный практикум»; пока практикумов нет — прежний блок о тренажёре ЕГЭ.
+  if (!cards) {
+    return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
       <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
-      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса.${cards ? '' : ' Практикумы по этой теме появятся там после утверждения банка заданий.'}</p>
-      ${cards ? `<div class="lrn-exam">
+      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса. Практикумы по этой теме появятся там после утверждения банка заданий.</p>
+      <a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>
+    </section>`;
+  }
+  return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
+      <h2 class="lrn-band__title" id="exam-title">Экзаменационный <span class="lrn-accent">практикум</span></h2>
+      <p>Закрепите изученный материал, решая задания в формате ЕГЭ.</p>
+      <div class="lrn-exam">
         ${cards}
-      </div>` : `<a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>`}
+      </div>
     </section>`;
 }
 
