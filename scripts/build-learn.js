@@ -52,15 +52,21 @@ function load() {
       const topic = readYaml(path.join(tdir, 'topic.yaml'));
       topic.dir = tdir;
       topic.course = course;
-      topic.sections = topic.book.sections.map((s) => {
+      topic.allSections = topic.book.sections.map((s) => {
         if (!s.file) return { ...s, status: s.status || 'planned' };
         const file = path.join(tdir, s.file);
         const doc = md.parse(fs.readFileSync(file, 'utf8'), path.relative(ROOT, file));
         if (doc.meta.id !== s.id) errors.push(`${s.file}: id в паспорте (${doc.meta.id}) не совпадает с topic.yaml (${s.id})`);
-        // status: draft — файл есть, но раздел ещё не публикуется (на сайте — «готовится»).
+        // status: draft — файл есть, но раздел ещё не публикуется.
         if (s.status === 'draft') return { ...s, status: 'planned', draft: true, doc, file };
+        // demo: в паспорте — демонстрационный текст; на сайт попадает только после замены авторским.
+        if (doc.meta.demo) return { ...s, status: 'planned', demo: true, doc, file };
         return { ...s, status: 'published', doc, file };
       });
+      // Ученик видит только опубликованные параграфы: черновики, демонстрационные тексты
+      // и запланированные разделы остаются в репозитории (allSections), но не выводятся
+      // ни в списках, ни в навигации, ни в прогрессе. Опубликовали — появились сами.
+      topic.sections = topic.allSections.filter((s) => s.status === 'published');
       topic.video = topic.resources.video ? normalizeVideo(readYaml(path.join(tdir, topic.resources.video))) : null;
       topic.labs = (topic.resources.labs || []).map((f) => readYaml(path.join(tdir, f)));
       return topic;
@@ -145,7 +151,7 @@ function resolver(topic, page) {
     const [kind, rest = ''] = target.split(/\/(.*)/s);
     const [id, anchor] = rest.split('#');
     if (kind === 'book') {
-      const s = topic.sections.find((x) => x.id === id);
+      const s = topic.allSections.find((x) => x.id === id);
       if (!s) return null;
       if (s.status !== 'published') return { planned: true, title: s.title };
       if (anchor && !LRN.blocks.collectIds(s.doc.blocks).includes(anchor)) return null;
@@ -448,11 +454,14 @@ function topicData(site, topic, page) {
       href: rel(page, P.video(topic)),
       moments: Object.fromEntries(topic.video.moments.map((m) => [m.id, {
         at: m.at, sec: LRN.parseTime(m.at), title: m.title,
-        section: m.section, href: resolver(topic, page)(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`)
+        section: m.section, href: momentHref(resolver(topic, page)(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`))
       }]))
     }
   };
 }
+
+// Ссылка тайм-кода на учебник; у неопубликованного параграфа — пусто (название не раскрывается).
+const momentHref = (r) => (r && !r.planned ? r : null);
 
 /** Что учитывается в прогрессе раздела: чтение и каждый интерактивный блок. */
 function trackable(blocks) {
@@ -535,7 +544,7 @@ function sectionPage(site, topic, s) {
         <p class="lrn-where">
           <a class="lrn-where__back" href="${rel(page, P.topic(topic))}"><span aria-hidden="true">←</span> К материалам темы</a>
           <span class="lrn-where__pos">Параграф ${pos} из ${paragraphs.length}</span>
-          <span class="lrn-where__book" title="Параграф изучен, когда отмечено «Текст раздела прочитан». В счёт входят и ещё не опубликованные параграфы главы">Изучено <b data-book-read>0</b> из ${paragraphs.length}</span>
+          <span class="lrn-where__book" title="Параграф изучен, когда отмечено «Текст раздела прочитан»">Изучено <b data-book-read>0</b> из ${paragraphs.length}</span>
         </p>
         <div class="lrn-hero__top"><span class="lrn-num lrn-num--lg" aria-hidden="true">${s.number}</span>${meta.sticker ? `<span class="lrn-sticker lrn-sticker--lime lrn-hero__sticker">${esc(meta.sticker)}</span>` : ''}</div>
         <h1 class="lrn-hero__title"><span class="visually-hidden">Раздел ${s.number}. </span>${twoTone(meta.title, meta.accent)}</h1>
@@ -575,7 +584,7 @@ function sectionPage(site, topic, s) {
     <button type="button" class="lrn-bottombar__btn" data-open="toc" aria-controls="lrn-toc" aria-expanded="false" title="Оглавление"><span aria-hidden="true">☰</span> <span class="lrn-bottombar__label">Оглавление</span></button>
     <span class="lrn-bottombar__progress" data-bottom-progress aria-hidden="true">0%</span>
     ${prev && prev.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, prev))}" aria-label="Предыдущий раздел">←</a>` : '<span class="lrn-bottombar__btn is-disabled" aria-hidden="true">←</span>'}
-    ${next && next.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, next))}" aria-label="Следующий раздел">→</a>` : '<span class="lrn-bottombar__btn is-disabled" title="Следующий раздел готовится" aria-hidden="true">→</span>'}
+    ${next && next.status === 'published' ? `<a class="lrn-bottombar__btn" href="${rel(page, P.section(topic, next))}" aria-label="Следующий раздел">→</a>` : '<span class="lrn-bottombar__btn is-disabled" aria-hidden="true">→</span>'}
   </nav>`;
 
   const html = `  <div class="lrn-readbar" aria-hidden="true"><div class="lrn-readbar__fill" data-readbar></div></div>
@@ -665,11 +674,11 @@ function pathErrors(topic) {
   steps.forEach((st, i) => {
     const at = `${where}: этап ${i + 1}`;
     if (!PATH_KINDS[st.kind]) out.push(`${at}: kind — одно из ${Object.keys(PATH_KINDS).join(', ')}`);
-    if (st.kind === 'section' && !topic.sections.some((x) => x.id === st.ref)) out.push(`${at}: нет раздела ${st.ref}`);
+    if (st.kind === 'section' && !topic.allSections.some((x) => x.id === st.ref)) out.push(`${at}: нет раздела ${st.ref}`);
     if (st.kind === 'lab' && !topic.labs.some((x) => x.id === st.ref)) out.push(`${at}: нет лаборатории ${st.ref}`);
     if (st.time !== undefined && !(Number.isInteger(st.time) && st.time > 0)) out.push(`${at}: time — число минут`);
     Object.keys(st.items || {}).forEach((ref) => {
-      if (st.kind === 'book' && !topic.sections.some((x) => x.id === ref && x.file)) out.push(`${at}: items — нет параграфа ${ref}`);
+      if (st.kind === 'book' && !topic.allSections.some((x) => x.id === ref && x.file)) out.push(`${at}: items — нет параграфа ${ref}`);
       if (st.kind === 'labs' && !topic.labs.some((x) => x.id === ref)) out.push(`${at}: items — нет лаборатории ${ref}`);
       if (st.kind !== 'book' && st.kind !== 'labs') out.push(`${at}: items бывают только у book и labs`);
     });
@@ -709,7 +718,7 @@ function pathSteps(topic, page) {
         minutes: st.time || (timed.length && timed.every((c) => c.minutes) ? timed.reduce((a, c) => a + c.minutes, 0) : null) };
     }
     if (st.kind === 'section') {
-      const leaf = sectionLeaf(topic.sections.find((y) => y.id === st.ref), st);
+      const leaf = sectionLeaf(topic.allSections.find((y) => y.id === st.ref), st);
       return { ...leaf, id: base.id, title: st.title || `Параграф ${leaf.number}. ${leaf.title}` };
     }
     if (st.kind === 'lab') {
@@ -737,7 +746,7 @@ function pathLeaves(steps) {
 
 function pathBlock(topic, page, ctx) {
   // Неопубликованные этапы на странице ученика не показываются (полная архитектура остаётся в topic.yaml);
-  // path.showPlanned: true — показать их с пометкой «готовится». Параграфы учебника видны всегда.
+  // path.showPlanned: true — показать их с пометкой «готовится». В учебнике — только опубликованные параграфы.
   const steps = pathSteps(topic, page).filter((x) => x.available || topic.path.showPlanned);
   if (!steps.length) return '';
   const leaves = pathLeaves(steps).filter((x) => x.available);
@@ -745,8 +754,9 @@ function pathBlock(topic, page, ctx) {
   const total = required.every((x) => x.minutes) ? required.reduce((a, x) => a + x.minutes, 0) : 0;
   const cls = (x) => (x.available ? (x.required ? ' is-required' : ' is-optional') : ' is-planned');
   const auto = (x) => (x.auto.section ? ` data-auto-section="${x.auto.section}"` : '') + (x.auto.lab ? ` data-auto-lab="${x.auto.lab}"` : '');
+  // У интерактивного учебника плашки «обязательно» нет: он основа темы, а не отдельное требование.
   const tag = (x) => (!x.available ? '<span class="lrn-sticker lrn-sticker--paper">готовится</span>'
-    : x.required ? '<span class="lrn-sticker lrn-sticker--lime">обязательно</span>' : '<span class="lrn-sticker lrn-sticker--paper">дополнительно</span>');
+    : x.required ? (x.kind === 'book' ? '' : '<span class="lrn-sticker lrn-sticker--lime">обязательно</span>') : '<span class="lrn-sticker lrn-sticker--paper">дополнительно</span>');
   const title = (x, c) => (x.href ? `<a class="${c}" href="${x.href}">${esc(x.title)}</a>` : `<span class="${c}">${esc(x.title)}</span>`);
   const check = (x, word) => (x.available ? `<label class="lrn-path__check"><input type="checkbox" data-step-check="${x.id}" disabled><span>${word}</span></label>` : '');
   const note = (x) => (x.note ? `<span class="lrn-path__note">${LRN.inline(x.note, ctx)}</span>` : '');
@@ -766,12 +776,13 @@ function pathBlock(topic, page, ctx) {
     const list = `<ol class="lrn-path__sub">
             ${x.children.map((c) => sub(c, x)).join('\n            ')}
           </ol>`;
-    if (x.children.length <= GROUP_OPEN_MAX) return `<div class="lrn-path__more">${list}</div>`;
-    const ready = x.children.filter((c) => c.available).length;
-    const soon = x.children.length - ready;
-    const what = x.kind === 'book' ? plural(x.children.length, 'параграф', 'параграфа', 'параграфов') : plural(x.children.length, 'элемент', 'элемента', 'элементов');
+    // Список параграфов учебника сворачивается всегда; другие группы — когда элементов больше GROUP_OPEN_MAX.
+    if (x.kind !== 'book' && x.children.length <= GROUP_OPEN_MAX) return `<div class="lrn-path__more">${list}</div>`;
+    const [open, close] = x.kind === 'book'
+      ? ['Развернуть список параграфов', 'Свернуть список параграфов']
+      : [`Все ${x.children.length} ${plural(x.children.length, 'элемент', 'элемента', 'элементов')}`, 'Свернуть список'];
     return `<details class="lrn-path__more">
-          <summary><span class="lrn-path__more-open">Все ${x.children.length} ${what}</span><span class="lrn-path__more-close">Свернуть список</span>${soon ? `<span class="lrn-path__more-meta">опубликовано ${ready}, ${plural(soon, 'готовится', 'готовятся', 'готовятся')} ${soon}</span>` : ''}</summary>
+          <summary><span class="lrn-path__more-open">${open}</span><span class="lrn-path__more-close">${close}</span></summary>
           ${list}
         </details>`;
   };
@@ -926,7 +937,7 @@ function lectureBlock(topic, page) {
     </section>`;
 }
 
-/* ---------- Подготовка к ЕГЭ ---------- */
+/* ---------- Экзаменационный практикум ---------- */
 
 /**
  * Практикумы тренажёра ЕГЭ (index.html): реестр data/practicums.js с заданиями, загруженный
@@ -950,6 +961,8 @@ function ege() {
 }
 
 const EXAM_FIELDS = ['id', 'title', 'text', 'button'];
+// Поля самого блока в topic.yaml → exam (заголовок и вступление); по умолчанию — school.yaml → examPracticum.
+const EXAM_BLOCK_FIELDS = ['practicums', 'title', 'accent', 'text'];
 
 /** Ошибки в topic.yaml → exam: практикум должен существовать и быть опубликован. */
 function examErrors(topic) {
@@ -957,7 +970,8 @@ function examErrors(topic) {
   const exam = topic.exam;
   if (!exam) return [];
   const out = [];
-  if (!Array.isArray(exam.practicums) || !exam.practicums.length) return [`${where}: practicums — список практикумов`];
+  Object.keys(exam).forEach((k) => { if (!EXAM_BLOCK_FIELDS.includes(k)) out.push(`${where}: неизвестное поле ${k}`); });
+  if (!Array.isArray(exam.practicums) || !exam.practicums.length) return [...out, `${where}: practicums — список практикумов`];
   exam.practicums.forEach((x, i) => {
     const at = `${where}: практикум ${i + 1}`;
     Object.keys(x).forEach((k) => { if (!EXAM_FIELDS.includes(k)) out.push(`${at}: неизвестное поле ${k}`); });
@@ -975,10 +989,13 @@ function tasksWord(n) {
 }
 
 /**
- * Блок «Подготовка к ЕГЭ»: карточки практикумов тренажёра (topic.yaml → exam.practicums).
+ * Блок «Экзаменационный практикум»: карточки практикумов тренажёра (topic.yaml → exam.practicums).
  * Кнопка ведёт в тренажёр (index.html?practicum=ID): там открывается тема с карточкой практикума.
+ * Заголовок и вступление — общий шаблон school.yaml → examPracticum; тема может заменить их
+ * (exam.title, exam.accent, exam.text). Карточки практикумов задаёт только тема.
+ * Пока у темы нет опубликованных практикумов, блок не показывается.
  */
-function examBlock(topic, page) {
+function examBlock(site, topic, page) {
   const list = ((topic.exam && topic.exam.practicums) || []).filter((x) => ege().getPracticum(x.id));
   const cards = list.map((x) => {
     const p = ege().getPracticum(x.id);
@@ -995,17 +1012,12 @@ function examBlock(topic, page) {
           </div>
         </article>`;
   }).join('\n        ');
-  // С карточками — «Экзаменационный практикум»; пока практикумов нет — прежний блок о тренажёре ЕГЭ.
-  if (!cards) {
-    return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
-      <h2 class="lrn-band__title" id="exam-title">Отдельный блок: <span class="lrn-accent">подготовка к ЕГЭ</span></h2>
-      <p>Экзаменационные задания по экономике размещаются в тренажёре ЕГЭ, отдельно от фундаментального курса. Практикумы по этой теме появятся там после утверждения банка заданий.</p>
-      <a class="lrn-btn lrn-btn--ghost" href="${rel(page, 'index.html')}">Открыть тренажёр ЕГЭ</a>
-    </section>`;
-  }
+  if (!cards) return '';
+  const { practicums, ...own } = topic.exam || {};
+  const head = { ...(site.school.examPracticum || {}), ...own };
   return `<section class="lrn-band lrn-band--exam" id="exam" aria-labelledby="exam-title">
-      <h2 class="lrn-band__title" id="exam-title">Экзаменационный <span class="lrn-accent">практикум</span></h2>
-      <p>Закрепите изученный материал, решая задания в формате ЕГЭ.</p>
+      <h2 class="lrn-band__title" id="exam-title">${esc(head.title)}${head.accent ? ` <span class="lrn-accent">${esc(head.accent)}</span>` : ''}</h2>
+      ${head.text ? `<p>${esc(head.text)}</p>` : ''}
       <div class="lrn-exam">
         ${cards}
       </div>
@@ -1040,7 +1052,7 @@ function topicPage(site, topic) {
 
     ${toolsBlock(course, page)}
 
-    ${examBlock(topic, page)}
+    ${examBlock(site, topic, page)}
   </main>`;
   return layout(site, page, {
     kind: 'topic', title: topic.title, description: topic.lead, body: html,
@@ -1071,11 +1083,11 @@ function labPage(site, topic, lab) {
       <div class="lrn-lab" data-lab-root><noscript><p class="lrn-noscript">Лаборатория работает при включённом JavaScript.</p></noscript></div>
       <p class="lrn-block__status" data-status aria-live="polite"></p>
     </section>
-    <section class="lrn-related" aria-labelledby="rel-title">
+    ${usedIn.length ? `<section class="lrn-related" aria-labelledby="rel-title">
       <h2 id="rel-title" class="lrn-related__title">Эта лаборатория встречается</h2>
       <ul>${usedIn.join('')}</ul>
       <p class="lrn-related__note">Это один и тот же компонент: параметры описаны один раз, а прогресс общий для всех мест, где он встроен.</p>
-    </section>
+    </section>` : ''}
   </main>`;
   return layout(site, page, {
     kind: 'lab', title: `Лаборатория «${lab.title}»`, description: LRN.plain(lab.lead || ''), body: html + '\n' + videoDialog(),
@@ -1242,7 +1254,7 @@ function build() {
 
 if (require.main === module) {
   const check = process.argv.includes('--check');
-  const { errors, files } = build();
+  const { errors, files, site } = build();
   if (errors.length) {
     console.error(`Контент содержит ошибки (${errors.length}):\n- ` + errors.join('\n- '));
     process.exit(1);
@@ -1259,6 +1271,16 @@ if (require.main === module) {
     fs.writeFileSync(full, html);
     console.log(`записано: ${file}`);
   }
+  // Страница параграфа, снятого с публикации (черновик, демонстрационный текст), убирается с сайта;
+  // исходный файл параграфа в content/ остаётся. Удаляются только страницы параграфов из topic.yaml.
+  site.courses.forEach((course) => course.topics.forEach((topic) => topic.allSections.forEach((s) => {
+    const file = P.section(topic, s);
+    if (files[file] || !fs.existsSync(path.join(ROOT, file))) return;
+    if (check) { console.error(`Лишняя страница неопубликованного параграфа: ${file}`); stale++; return; }
+    fs.unlinkSync(path.join(ROOT, file));
+    try { fs.rmdirSync(path.dirname(path.join(ROOT, file))); } catch (e) { /* в папке есть другие файлы */ }
+    console.log(`снято с публикации: ${file}`);
+  })));
   if (check && stale) {
     console.error('Запустите: node scripts/build-learn.js');
     process.exit(1);
@@ -1266,4 +1288,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves, examErrors };
+module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves, examErrors, examBlock };

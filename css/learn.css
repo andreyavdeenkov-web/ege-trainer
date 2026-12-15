@@ -721,7 +721,7 @@ a.lrn-pager__card:hover { background: var(--lime-soft); transform: translate(-1p
 .lrn-cover__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .lrn-cover__note { margin: 18px 0 10px; max-width: 62ch; font-size: 14.5px; color: var(--text-muted); line-height: 1.5; }
 .lrn-band { margin-top: 40px; }
-/* Подготовка к ЕГЭ: карточки практикумов тренажёра (topic.yaml → exam) */
+/* Экзаменационный практикум: карточки практикумов тренажёра (topic.yaml → exam) */
 .lrn-exam { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 16px; }
 .lrn-exam-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px; border-radius: 18px; background: var(--surface); border: 2px solid var(--ink); box-shadow: var(--shadow-hard); }
 .lrn-exam-card__icon { width: 56px; height: 56px; }

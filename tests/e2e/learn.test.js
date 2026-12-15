@@ -15,7 +15,9 @@ const { chromium } = require('playwright');
 const root = path.join(__dirname, '..', '..');
 const port = 19000 + Math.floor(Math.random() * 1000);
 const base = `http://localhost:${port}/`;
-const SECTION = base + 'economics/introduction/book/choice/index.html';
+// Опубликованный параграф с упражнениями и понятиями словаря; лаборатория проверяется на своей странице.
+const SECTION = base + 'economics/introduction/book/economy/index.html';
+const LAB = base + 'economics/introduction/labs/choice/index.html';
 
 let server;
 let browser;
@@ -45,12 +47,12 @@ async function noHorizontalScroll(page) {
   assert.ok(over <= 1, `горизонтальная прокрутка: ${over}px`);
 }
 
-test('раздел на компьютере: упражнение, схема, глоссарий, лаборатория, видео, прогресс', async () => {
+test('раздел на компьютере: упражнение, глоссарий, лаборатория, видео, прогресс', async () => {
   const { context, page, errors } = await open({ viewport: { width: 1280, height: 900 } });
   await page.goto(SECTION);
   await noHorizontalScroll(page);
 
-  // Упражнение: все ответы «экономическое» → часть верна, есть объяснения и повтор.
+  // Упражнение: всем ответам — первая категория → часть верна, есть объяснения и повтор.
   const ex = page.locator('.lrn-ex').first();
   const items = ex.locator('.lrn-ex__item');
   const n = await items.count();
@@ -61,18 +63,24 @@ test('раздел на компьютере: упражнение, схема, 
   await ex.locator('[data-action=retry]').click();
   assert.equal(await ex.locator('input[type=radio]:checked').count(), 0);
 
-  // Схема: открытие шага закрывает другие, ситуации переключаются.
-  const flow = page.locator('.lrn-flow');
-  await flow.locator('.lrn-flow__btn').nth(2).click();
-  assert.equal(await flow.locator('.lrn-flow__btn[aria-expanded=true]').count(), 1);
-  await flow.locator('[data-persp]').nth(1).click();
+  // Всплывающие определения словаря — там, где в опубликованном тексте размечены понятия.
+  const term = page.locator('.lrn-term');
+  if (await term.count()) {
+    await term.first().click();
+    await assert.doesNotReject(page.locator('.lrn-pop').waitFor({ state: 'visible' }));
+    await page.keyboard.press('Escape');
+  }
 
-  // Глоссарий.
-  await page.locator('.lrn-term').first().click();
-  await assert.doesNotReject(page.locator('.lrn-pop').waitFor({ state: 'visible' }));
-  await page.keyboard.press('Escape');
+  // Видео: момент лекции открывает плеер. Пока тайм-коды скрыты (showMoments: false), ссылок на фрагменты нет.
+  const momentLinks = page.locator('.lrn-vm a, .lrn-vm button, .lrn-h-video');
+  if (await momentLinks.count()) {
+    await momentLinks.first().click();
+    await assert.doesNotReject(page.locator('dialog[open]').waitFor());
+    await page.keyboard.press('Escape');
+  }
 
   // Лаборатория: сценарий «Фермер» до конца, ловушка «сумма упущенного».
+  await page.goto(LAB);
   const lab = page.locator('.lrn-labbox');
   await lab.scrollIntoViewIfNeeded();
   await lab.getByRole('button', { name: 'Фермер' }).click();
@@ -84,17 +92,9 @@ test('раздел на компьютере: упражнение, схема, 
   await lab.getByRole('button', { name: 'Нет, только лучшая альтернатива' }).click();
   await assert.doesNotReject(lab.locator('.lab-trap__fb.is-right').waitFor());
 
-  // Видео: момент лекции открывает плеер. Пока тайм-коды скрыты (showMoments: false), ссылок на фрагменты нет.
-  const momentLinks = page.locator('.lrn-vm a, .lrn-vm button, .lrn-h-video');
-  if (await momentLinks.count()) {
-    await momentLinks.first().click();
-    await assert.doesNotReject(page.locator('dialog[open]').waitFor());
-    await page.keyboard.press('Escape');
-  }
-
   // Прогресс сохранён и экспортируется.
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('learn:v1:topic:econ-intro')));
-  assert.ok(stored.blocks['choice/ex-goods'], 'нет прогресса упражнения');
+  assert.ok(stored.blocks['economy/ex-meanings'], 'нет прогресса упражнения');
   assert.ok(stored.labs.choice && stored.labs.choice.completed.includes('farmer'), 'нет прогресса лаборатории');
   await page.locator('[data-open=settings], [aria-controls=lrn-settings]').first().click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-action=export]').click()]);
@@ -104,16 +104,15 @@ test('раздел на компьютере: упражнение, схема, 
   await context.close();
 });
 
-test('раздел на смартфоне: оглавление, схема-аккордеон, без прокрутки вбок', async () => {
+test('раздел на смартфоне: оглавление, без прокрутки вбок', async () => {
   const { context, page, errors } = await open({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   await page.goto(SECTION);
   await noHorizontalScroll(page);
   await page.locator('.lrn-bottombar [data-open=toc]').click();
-  await assert.doesNotReject(page.locator('#lrn-toc').getByText('Выбор и его цена').waitFor({ state: 'visible' }));
+  await assert.doesNotReject(page.locator('#lrn-toc').getByText('Почему нам приходится выбирать?').waitFor({ state: 'visible' }));
+  // В оглавлении — только опубликованные параграфы.
+  assert.equal(await page.locator('#lrn-toc .lrn-toc__list > li').count(), 2);
   await page.keyboard.press('Escape');
-  const flow = page.locator('.lrn-flow');
-  await flow.locator('.lrn-flow__btn').nth(1).click();
-  await assert.doesNotReject(flow.locator('.lrn-flow__body:visible').first().waitFor());
   await noHorizontalScroll(page);
   assert.deepEqual(errors, []);
   await context.close();
