@@ -354,9 +354,12 @@
       if (finished) { LRN.events.emit({ verb: 'read', object: TOPIC + '/book/' + SECTION }); renderProgress(); }
     }
     var checkTimer = null;
+    // Самая нижняя точка, до которой докручивали, запоминается на каждом событии прокрутки (это дёшево),
+    // поэтому быстрый пролёт до конца и возврат наверх тоже засчитываются.
+    var maxY = window.scrollY;
     function check() {
       checkTimer = null;
-      var r = ratioAt(window.scrollY);
+      var r = ratioAt(Math.max(maxY, window.scrollY));
       if (r > maxRead) maxRead = r;
       save(false);
     }
@@ -381,13 +384,15 @@
     }
     window.addEventListener('resize', function () { cacheGeometry(); if (bar && !useTimeline) paintBar(); check(); });
     window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > maxY) maxY = y;
       if (bar && !useTimeline && !barTicking) { barTicking = true; requestAnimationFrame(paintBar); }
       if (!checkTimer) checkTimer = setTimeout(check, 250);
     }, { passive: true });
     // Перед уходом со страницы несохранённый остаток записывается сразу.
     function flush() {
       if (checkTimer) { clearTimeout(checkTimer); checkTimer = null; }
-      var r = ratioAt(window.scrollY);
+      var r = ratioAt(Math.max(maxY, window.scrollY));
       if (r > maxRead) maxRead = r;
       save(true);
     }
