@@ -112,7 +112,9 @@
 
 /* ===== Шапка ===== */
 .lrn-topbar .topbar__inner, .lrn-topbar__inner { max-width: 1400px; }
-.lrn-topbar { background: color-mix(in srgb, var(--surface) 90%, transparent); }
+/* Шапка учебника без размытия подложки: размытие пересчитывается в каждом кадре прокрутки
+   и было самой дорогой операцией отрисовки; плотный фон 96% сохраняет читаемость поверх иллюстраций. */
+.lrn-topbar { background: color-mix(in srgb, var(--surface) 96%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .lrn-brand { text-decoration: none; color: inherit !important; }
 .lrn-brand__logo { background: var(--primary); color: var(--lime); border-radius: 10px; font-family: var(--font-ui); }
 .lrn .brand__title { font-weight: 800; letter-spacing: -0.01em; }
