@@ -776,30 +776,51 @@ a.lrn-res:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-har
 .lrn-workbook__sheet img { position: relative; display: block; width: 100%; height: auto; border-radius: 4px; background: #FFFFFF;
   box-shadow: 0 1px 2px rgba(41, 33, 61, 0.2), 0 12px 24px -8px rgba(41, 33, 61, 0.45); }
 .lrn-workbook__cover:hover .lrn-workbook__sheet, .lrn-workbook__cover:focus-visible .lrn-workbook__sheet { transform: rotate(0deg) translateY(-3px); }
+.lrn-workbook__cover:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
 .lrn-workbook.has-cover .lrn-workbook__body { padding: 16px 18px 18px; }
 .lrn-workbook__meta { margin: 0 0 8px; font: 800 13px/1.2 var(--font-ui); color: var(--primary); }
 .lrn-workbook.has-cover .lrn-workbook__title { margin-bottom: 2px; font-size: 19px; }
 .lrn-videopage__side { display: grid; gap: 18px; align-content: start; }
-/* Рядом с плеером только конспект: плееру — две трети ширины */
-@media (min-width: 901px) { .lrn-lecture__grid.has-workbook { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); } }
-@media (min-width: 981px) { .lrn-videopage.has-workbook { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); } }
-@media (max-width: 900px) {
-  /* Под плеером: миниатюра слева, текст и кнопки справа */
-  .lrn-workbook.has-cover { grid-template-columns: 148px minmax(0, 1fr); }
-  .lrn-workbook__cover { padding: 16px 14px; border-bottom: 0; border-right: 2px solid var(--ink); }
-  .lrn-workbook__sheet { width: 100%; max-width: 112px; }
+/* Плеер не уменьшается ради конспекта: карточка стоит под плеером той же ширины (миниатюра слева),
+   а справа — только если рядом с плеером полной ширины (860 / 900 px) остаётся не меньше 280 px. */
+.lrn-lecture, .lrn-videoarea { container: lrn-lecture / inline-size; }
+.lrn-lecture__grid.has-workbook { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.lrn-videopage.has-workbook { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.lrn-workbook.has-cover { grid-template-columns: 200px minmax(0, 1fr); }
+.lrn-workbook.has-cover .lrn-workbook__cover { padding: 18px 16px; border-bottom: 0; border-right: 2px solid var(--ink); }
+.lrn-workbook.has-cover .lrn-workbook__sheet { width: 100%; max-width: 128px; }
+.lrn-workbook.has-cover .lrn-workbook__body { align-self: center; padding: 20px 24px; }
+/* Карточка в колонке (справа от плеера или рядом с тайм-кодами): миниатюра сверху */
+.lrn-videopage:not(.has-workbook) .lrn-videopage__side .lrn-workbook.has-cover { grid-template-columns: minmax(0, 1fr); }
+.lrn-videopage:not(.has-workbook) .lrn-videopage__side .lrn-workbook__cover { padding: 18px 20px; border-right: 0; border-bottom: 2px solid var(--ink); }
+.lrn-videopage:not(.has-workbook) .lrn-videopage__side .lrn-workbook__sheet { width: min(132px, 46%); }
+.lrn-videopage:not(.has-workbook) .lrn-videopage__side .lrn-workbook__body { align-self: start; padding: 16px 18px 18px; }
+@container lrn-lecture (min-width: 1164px) {
+  .lrn-lecture__grid.has-workbook { grid-template-columns: 860px minmax(280px, 1fr); max-width: none; }
+  .lrn-lecture__side .lrn-workbook.has-cover { grid-template-columns: minmax(0, 1fr); }
+  .lrn-lecture__side .lrn-workbook__cover { padding: 18px 20px; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .lrn-lecture__side .lrn-workbook__sheet { width: min(132px, 46%); }
+  .lrn-lecture__side .lrn-workbook__body { align-self: start; padding: 16px 18px 18px; }
 }
-@media (min-width: 901px) and (max-width: 980px) {
-  .lrn-videopage .lrn-workbook.has-cover { grid-template-columns: 148px minmax(0, 1fr); }
-  .lrn-videopage .lrn-workbook__cover { padding: 16px 14px; border-bottom: 0; border-right: 2px solid var(--ink); }
-  .lrn-videopage .lrn-workbook__sheet { width: 100%; max-width: 112px; }
+@container lrn-lecture (min-width: 1204px) {
+  .lrn-videopage.has-workbook { grid-template-columns: 900px minmax(280px, 1fr); max-width: none; }
+  .lrn-videopage__side .lrn-workbook.has-cover { grid-template-columns: minmax(0, 1fr); }
+  .lrn-videopage__side .lrn-workbook__cover { padding: 18px 20px; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .lrn-videopage__side .lrn-workbook__sheet { width: min(132px, 46%); }
+  .lrn-videopage__side .lrn-workbook__body { align-self: start; padding: 16px 18px 18px; }
+}
+@media (max-width: 600px) {
+  .lrn-workbook.has-cover { grid-template-columns: 148px minmax(0, 1fr); }
+  .lrn-workbook.has-cover .lrn-workbook__cover { padding: 16px 14px; }
+  .lrn-workbook.has-cover .lrn-workbook__sheet { max-width: 112px; }
+  .lrn-workbook.has-cover .lrn-workbook__body { padding: 16px 18px; }
 }
 @media (max-width: 480px) {
   /* Узкий телефон: миниатюра сверху, кнопки в один ряд */
-  .lrn-workbook.has-cover, .lrn-videopage .lrn-workbook.has-cover { grid-template-columns: minmax(0, 1fr); }
-  .lrn-workbook__cover { padding: 16px 14px 14px; border-right: 0; border-bottom: 2px solid var(--ink); }
-  .lrn-workbook__sheet { width: 104px; max-width: none; }
-  .lrn-workbook.has-cover .lrn-workbook__body { padding: 14px 16px 16px; }
+  .lrn-workbook.has-cover, .lrn-videopage .lrn-videopage__side .lrn-workbook.has-cover { grid-template-columns: minmax(0, 1fr); }
+  .lrn-workbook.has-cover .lrn-workbook__cover, .lrn-videopage .lrn-videopage__side .lrn-workbook__cover { padding: 16px 14px 14px; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .lrn-workbook.has-cover .lrn-workbook__sheet, .lrn-videopage .lrn-videopage__side .lrn-workbook__sheet { width: 104px; max-width: none; }
+  .lrn-workbook.has-cover .lrn-workbook__body, .lrn-videopage .lrn-videopage__side .lrn-workbook__body { align-self: start; padding: 14px 16px 16px; }
   .lrn-workbook.has-cover .lrn-workbook__title { font-size: 18px; }
   .lrn-workbook__text { font-size: 14px; }
 }

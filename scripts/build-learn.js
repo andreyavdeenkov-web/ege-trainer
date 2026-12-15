@@ -886,7 +886,7 @@ function workbookCard(v, page) {
   const downloadAttr = w.download ? `download="${esc(w.download)}"` : 'download';
   const size = w.coverSize || { width: 210, height: 297 };
   const cover = w.cover
-    ? `<a class="lrn-workbook__cover" href="${href}" target="_blank" rel="noopener" aria-label="${esc(w.title)}: открыть PDF в новой вкладке" tabindex="-1">
+    ? `<a class="lrn-workbook__cover" href="${href}" target="_blank" rel="noopener" aria-label="${esc(w.title)}: открыть PDF в новой вкладке">
             <span class="lrn-workbook__sheet"><img src="${rel(page, w.cover)}" alt="" width="${size.width}" height="${size.height}" loading="lazy" decoding="async"></span>
           </a>`
     : icon(page, 'practicum', 'lrn-workbook__icon', 48);
@@ -1030,6 +1030,7 @@ function videoPage(site, topic) {
       <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
       <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию.${v.showMoments ? ' Фрагменты лекции связаны с разделами учебника.' : ''}</p>
     </header>
+    <div class="lrn-videoarea">
     <div class="lrn-videopage${v.showMoments || v.workbook ? '' : ' is-single'}${!v.showMoments && v.workbook && v.workbook.cover ? ' has-workbook' : ''}">
       <div class="lrn-videopage__main">
         <div class="lrn-player lrn-player--page" data-player data-start="0">${posterHtml(v, page, true)}</div>
@@ -1039,6 +1040,7 @@ function videoPage(site, topic) {
         ${workbookCard(v, page)}
         ${v.showMoments ? momentsList(topic, page) : ''}
       </div>` : ''}
+    </div>
     </div>
   </main>`;
   return layout(site, page, {
