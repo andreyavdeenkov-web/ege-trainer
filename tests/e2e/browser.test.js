@@ -183,7 +183,7 @@ for (const config of CONFIGS) {
     assert.ok(await page.locator('#topic-field').isHidden());
     assert.ok(await page.locator('#practicum-field').isHidden());
     assert.equal(await noteOf(page, 'section', 'OBS'), '5 тем');
-    assert.equal(await noteOf(page, 'section', 'ECO'), 'Практикумы готовятся');
+    assert.equal(await noteOf(page, 'section', 'ECO'), '1 тема');
     await assertNoHorizontalScroll(page, 'старт');
     await shot(page, config, '1-start');
 
@@ -254,7 +254,7 @@ for (const config of CONFIGS) {
     assert.ok(await card(page, 'SOC-FAM-P01').isVisible());
 
     // Разделы без готовых практикумов — понятное сообщение, ни тем, ни практикумов.
-    for (const [id, title] of [['ECO', 'Экономика'], ['POL', 'Политика'], ['LAW', 'Право']]) {
+    for (const [id, title] of [['POL', 'Политика'], ['LAW', 'Право']]) {
       assert.equal(await noteOf(page, 'section', id), 'Практикумы готовятся', id);
       await pick(page, 'section', id);
       assert.ok(await page.locator('#topic-field').isHidden(), id);
@@ -305,7 +305,8 @@ for (const config of CONFIGS) {
       if (section) assert.ok(await radio(page, 'section', section).isChecked(), where);
       assert.equal(await page.locator('input[name="topic"]:checked').count(), 0, where);
       assert.ok(await page.locator('#practicum-field').isHidden(), where);
-      assert.equal(await page.locator('#section-empty').isVisible(), section === 'ECO', where);
+      // В «Экономике» есть тема с практикумом: сообщения «готовятся» нет, тему нужно выбрать.
+      assert.equal(await page.locator('#section-empty').isVisible(), false, where);
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -663,7 +664,8 @@ test('клавиатура: раздел, тема и практикум выб�
   // Стрелки внутри группы меняют раздел, темы обновляются.
   await page.keyboard.press('ArrowRight');
   assert.ok(await radio(page, 'section', 'ECO').isChecked());
-  assert.ok(await page.locator('#section-empty').isVisible());
+  assert.ok(await page.locator('#section-empty').isHidden());
+  assert.ok(await page.locator('input[name="topic"][value="ECO-INT"]').isVisible());
   await page.keyboard.press('ArrowLeft');
   assert.ok(await radio(page, 'section', 'OBS').isChecked());
   // Tab — к темам, Space — выбрать тему.

@@ -93,6 +93,7 @@
     exitConfirm: $('exit-confirm'),
 
     quizTitle: $('quiz-title'),
+    quizLearn: $('quiz-learn'),
     progressLabel: $('progress-label'),
     progressBar: $('progress-bar'),
     progressFill: $('progress-fill'),
@@ -120,6 +121,8 @@
     resultScore: $('result-score'),
     resultMessage: $('result-message'),
     resultContext: $('result-context'),
+    resultLearn: $('result-learn'),
+    resultLearnLink: $('result-learn-link'),
     resultFixed: $('result-fixed'),
     resultNote: $('result-note'),
     reviewTitle: $('review-title'),
@@ -133,6 +136,12 @@
   };
 
   var settings = loadSettings();
+  /**
+   * Практикум из ссылки index.html?practicum=ID (например, с карточки «Практикум № 1» на
+   * странице темы учебника): раздел и тема выбираются, карточка практикума подсвечивается.
+   * Практикум не начинается сам — одна попытка начинается только кнопкой в карточке.
+   */
+  var linkedPracticum = practicumFromLink();
 
   var state = {
     attempt: null,  // текущая попытка (см. js/attempt.js)
@@ -205,6 +214,34 @@
       }
     } catch (e) { /* хранилище недоступно — используем значения по умолчанию */ }
     return result;
+  }
+
+  function practicumFromLink() {
+    if (preview) return null;
+    var id = null;
+    try { id = new URLSearchParams(window.location.search).get('practicum'); } catch (e) { return null; }
+    var practicum = id ? EGE.getPracticum(id) : null;
+    if (!practicum || !EGE.isPracticumReady(practicum) || !isValidTopic(practicum.section, practicum.topic)) return null;
+    settings.section = practicum.section;
+    settings.topic = practicum.topic;
+    saveSettings();
+    return practicum;
+  }
+
+  /** Подсвечивает карточку практикума из ссылки и прокручивает к ней (один раз, при открытии страницы). */
+  function focusLinkedPracticum() {
+    if (!linkedPracticum) return;
+    var card = ui.practicumOptions.querySelector('[data-practicum="' + linkedPracticum.id + '"]');
+    linkedPracticum = null;
+    if (!card) return;
+    card.classList.add('is-target');
+    if (typeof card.scrollIntoView === 'function') card.scrollIntoView({ block: 'center' });
+  }
+
+  /** Страница темы в учебнике (поле темы learnUrl) — для ссылки «Материалы темы» или null. */
+  function learnHref(practicum) {
+    var topic = practicum ? EGE.getTopic(practicum.topic) : null;
+    return topic && topic.learnUrl ? topic.learnUrl : null;
   }
 
   function saveSettings() {
@@ -403,6 +440,14 @@
     card.appendChild(head);
     card.appendChild(el('p', 'practicum-card__meta',
       tasks + ' ' + tasksWord(tasks) + ' · максимум ' + max + ' ' + scoring.pluralPoints(max)));
+    var learn = learnHref(practicum);
+    if (learn) {
+      var learnLine = el('p', 'practicum-card__learn');
+      var learnLink = el('a', 'learn-link', 'Материалы темы: видеолекция, учебник, конспект');
+      learnLink.href = learn;
+      learnLine.appendChild(learnLink);
+      card.appendChild(learnLine);
+    }
     return { card: card, head: head, titleId: titleId, actions: el('div', 'practicum-card__actions') };
   }
 
@@ -931,6 +976,11 @@
 
     ui.quizTitle.hidden = !state.practicum;
     ui.quizTitle.textContent = state.practicum ? practicumLabel(state.practicum) : '';
+    var learn = learnHref(state.practicum);
+    if (ui.quizLearn) {
+      ui.quizLearn.hidden = !learn;
+      if (learn) ui.quizLearn.href = learn;
+    }
 
     ui.taskTopic.textContent = view.topicLabel(task);
     ui.taskTopic.style.setProperty('--topic-color', EGE.getSection(task.section).color);
@@ -1176,6 +1226,11 @@
     if (ui.resultContext) {
       ui.resultContext.hidden = !state.practicum;
       ui.resultContext.textContent = state.practicum ? practicumLabel(state.practicum) : '';
+    }
+    if (ui.resultLearn) {
+      var learn = learnHref(state.practicum);
+      ui.resultLearn.hidden = !learn;
+      if (learn) ui.resultLearnLink.href = learn;
     }
     if (ui.resultFixed) {
       ui.resultFixed.hidden = !state.practicum;
@@ -1428,4 +1483,5 @@
   }
   if (!preview) migrateLegacyAttempts();
   showStart();
+  focusLinkedPracticum();
 })();

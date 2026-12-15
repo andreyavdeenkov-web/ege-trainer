@@ -88,7 +88,11 @@
         </div>
       </div>
 
-      <p class="quiz-title" id="quiz-title" hidden></p>
+      <div class="quiz-head">
+        <p class="quiz-title" id="quiz-title" hidden></p>
+        <!-- Материалы темы в учебнике (у тем с learnUrl): открываются в новой вкладке, практикум не прерывается -->
+        <a class="learn-link" id="quiz-learn" href="#" target="_blank" rel="noopener" hidden>Материалы темы: лекция, учебник, конспект<span class="learn-link__go" aria-hidden="true"> ↗</span></a>
+      </div>
 
       <div class="progress">
         <div class="progress__row">

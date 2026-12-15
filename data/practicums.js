@@ -215,5 +215,22 @@ EGE.addPracticums([
       'SOC-FAM-037', 'SOC-FAM-038', 'SOC-FAM-039', 'SOC-FAM-040', 'SOC-FAM-041',
       'SOC-FAM-042'
     ]
+  },
+  {
+    // «Экономика → Введение в экономику», Практикум № 1 — 15 заданий документа преподавателя
+    // «Понятие „экономика“: тестовые задания (ДЗ) с ответами» в его порядке
+    // (ECO-INT-001…015 = задания 1–15). Тренировочный: проверка и разбор после каждого задания.
+    // Позиции КИМ: 3 задания позиции 1, 5 — позиции 5, 7 — позиции 6; максимум 27 баллов.
+    // На него ведёт карточка «Практикум № 1» на странице темы учебника
+    // (content/economics/introduction/topic.yaml → exam): index.html?practicum=ECO-INT-P01.
+    id: 'ECO-INT-P01',
+    topic: 'ECO-INT',
+    number: 1,
+    status: 'published',
+    taskIds: [
+      'ECO-INT-001', 'ECO-INT-002', 'ECO-INT-003', 'ECO-INT-004', 'ECO-INT-005',
+      'ECO-INT-006', 'ECO-INT-007', 'ECO-INT-008', 'ECO-INT-009', 'ECO-INT-010',
+      'ECO-INT-011', 'ECO-INT-012', 'ECO-INT-013', 'ECO-INT-014', 'ECO-INT-015'
+    ]
   }
 ]);

@@ -253,6 +253,8 @@
     var src = task.source;
     if (!src) return null;
     if (src.kind === 'author') return 'Авторское задание';
+    // Происхождение не установлено: авторство не приписывается, подписи нет.
+    if (src.kind === 'unattributed') return null;
     if (src.kind !== 'original' || !src.title) return null;
     var parts = [src.title];
     if (src.authors) parts.push(src.authors);
