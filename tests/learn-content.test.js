@@ -196,3 +196,19 @@ test('видеолекция: ссылки YouTube и VK Видео распоз
   const topic = courses[0].topics[0];
   assert.ok(Array.isArray(topic.video.sources));
 });
+
+test('рабочий конспект: карточка с миниатюрой на странице темы и видеолекции, PDF не подгружается', () => {
+  const { files } = builder.build();
+  for (const file of ['economics/introduction/index.html', 'economics/introduction/video/index.html']) {
+    const html = files[file];
+    const card = html.match(/<div class="lrn-workbook has-cover">[\s\S]*?<\/div>\s*<\/div>/);
+    assert.ok(card, `${file}: нет карточки конспекта с миниатюрой`);
+    assert.match(card[0], /<img src="[^"]*econ-intro-workbook-cover\.webp" alt="" width="\d+" height="\d+" loading="lazy"/);
+    assert.match(card[0], /PDF · 8 страниц/);
+    assert.match(card[0], /class="lrn-workbook__cover" href="[^"]*econ-intro-workbook\.pdf" target="_blank" rel="noopener"/);
+    assert.match(card[0], />Открыть<\/a>/);
+    assert.match(card[0], /href="[^"]*econ-intro-workbook\.pdf" download>Скачать<\/a>/);
+    // Сам PDF не предзагружается: ни preload/prefetch, ни встраивания.
+    assert.doesNotMatch(html, /<link[^>]+\.pdf|<(iframe|embed|object)[^>]+\.pdf/);
+  }
+});

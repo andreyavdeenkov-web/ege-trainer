@@ -82,7 +82,17 @@ function normalizeVideo(v) {
   const wb = typeof v.workbook === 'string' ? { file: v.workbook } : v.workbook;
   if (wb && wb.file) {
     const full = path.join(ROOT, wb.file);
-    v.workbook = { title: wb.title || 'Рабочий конспект лекции', file: wb.file, exists: fs.existsSync(full), size: fs.existsSync(full) ? fs.statSync(full).size : 0 };
+    // Миниатюра первой страницы: поле cover или файл <имя PDF>-cover.webp рядом с PDF.
+    const autoCover = wb.file.replace(/\.pdf$/i, '') + '-cover.webp';
+    const cover = wb.cover || (fs.existsSync(path.join(ROOT, autoCover)) ? autoCover : null);
+    v.workbook = {
+      title: wb.title || 'Рабочий конспект', file: wb.file, pages: wb.pages,
+      text: wb.text || 'Распечатайте конспект или откройте его рядом с видео. Заполняйте по ходу просмотра.',
+      download: wb.download || null,
+      exists: fs.existsSync(full), size: fs.existsSync(full) ? fs.statSync(full).size : 0,
+      cover, coverExists: !cover || fs.existsSync(path.join(ROOT, cover)),
+      coverSize: cover && fs.existsSync(path.join(ROOT, cover)) ? imageSize(path.join(ROOT, cover)) : null
+    };
   } else v.workbook = null;
   v.posterExists = !v.poster || fs.existsSync(path.join(ROOT, v.poster));
   v.posterSet = v.poster && v.posterExists ? posterVariants(v.poster) : [];
@@ -216,6 +226,8 @@ function validate(site) {
         if (!v.posterExists) errors.push(`${topic.id}/video: poster — нет файла ${v.poster}`);
         if (v.workbook && !v.workbook.exists) errors.push(`${topic.id}/video: workbook — нет файла ${v.workbook.file}`);
         if (v.workbook && !/\.pdf$/i.test(v.workbook.file)) errors.push(`${topic.id}/video: workbook — нужен PDF`);
+        if (v.workbook && v.workbook.pages !== undefined && !(Number.isInteger(v.workbook.pages) && v.workbook.pages > 0)) errors.push(`${topic.id}/video: workbook.pages — целое число страниц`);
+        if (v.workbook && !v.workbook.coverExists) errors.push(`${topic.id}/video: workbook.cover — нет файла ${v.workbook.cover}`);
         v.moments.forEach((m) => {
           if (LRN.parseTime(m.at) === null) errors.push(`${topic.id}/video: ${m.id}: некорректное время ${m.at}`);
           const ref = resolver(topic, P.video(topic))(`book/${m.section}${m.anchor ? '#' + m.anchor : ''}`);
@@ -251,6 +263,9 @@ function mediaWarnings(site) {
     if (v && v.poster && v.posterExists && size(v.poster) > MEDIA_WARN_BYTES && !v.posterSet.length) {
       warnings.push(`${topic.id}/video: обложка ${v.poster} весит ${kb(size(v.poster))}, а облегчённых копий (-640/-1280 .avif/.webp) рядом нет`);
     }
+    const wb = v && v.workbook;
+    if (wb && wb.cover && wb.coverExists && size(wb.cover) > MEDIA_WARN_BYTES) warnings.push(`${topic.id}/video: миниатюра конспекта ${wb.cover} весит ${kb(size(wb.cover))}; сделайте её заново: python3 scripts/pdf-cover.py ${wb.file}`);
+    if (wb && wb.exists && !wb.cover) warnings.push(`${topic.id}/video: у конспекта нет миниатюры первой страницы — python3 scripts/pdf-cover.py ${wb.file}`);
   }));
   return warnings;
 }
@@ -831,16 +846,57 @@ function fileSize(n) {
   return Math.max(1, Math.round(n / 1024)) + ' КБ';
 }
 
+// Размер картинки по заголовку файла (WebP, PNG, JPEG) — для width/height миниатюры без сдвигов страницы.
+function imageSize(file) {
+  const b = fs.readFileSync(file);
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return { width: 1 + (n & 0x3fff), height: 1 + ((n >> 14) & 0x3fff) }; }
+    if (kind === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  }
+  if (b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i < b.length - 9;) {
+      const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+function pagesLabel(n) {
+  const m10 = n % 10, m100 = n % 100;
+  const word = m10 === 1 && m100 !== 11 ? 'страница' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'страницы' : 'страниц';
+  return `${n} ${word}`;
+}
+
+/**
+ * Карточка рабочего конспекта: миниатюра первой страницы, название, «PDF · N страниц», описание,
+ * кнопки «Открыть» (новая вкладка) и «Скачать». Сам PDF до нажатия не загружается.
+ * Всё берётся из video.yaml → workbook (file, title, pages, text, cover, download).
+ */
 function workbookCard(v, page) {
   const w = v.workbook;
   if (!w) return '';
   const href = rel(page, w.file);
-  return `<div class="lrn-workbook">
-          ${icon(page, 'practicum', 'lrn-workbook__icon', 48)}
+  const meta = ['PDF', w.pages ? pagesLabel(w.pages) : (w.size ? fileSize(w.size) : '')].filter(Boolean).join(' · ');
+  // Имя файла при скачивании — как у PDF на сайте (латиница надёжно сохраняется во всех браузерах) или поле download.
+  const downloadAttr = w.download ? `download="${esc(w.download)}"` : 'download';
+  const size = w.coverSize || { width: 210, height: 297 };
+  const cover = w.cover
+    ? `<a class="lrn-workbook__cover" href="${href}" target="_blank" rel="noopener" aria-label="${esc(w.title)}: открыть PDF в новой вкладке" tabindex="-1">
+            <span class="lrn-workbook__sheet"><img src="${rel(page, w.cover)}" alt="" width="${size.width}" height="${size.height}" loading="lazy" decoding="async"></span>
+          </a>`
+    : icon(page, 'practicum', 'lrn-workbook__icon', 48);
+  return `<div class="lrn-workbook${w.cover ? ' has-cover' : ''}">
+          ${cover}
           <div class="lrn-workbook__body">
             <p class="lrn-workbook__title">${esc(w.title)}</p>
-            <p class="lrn-workbook__text">PDF${w.size ? ', ' + fileSize(w.size) : ''}. Распечатайте или откройте рядом с видео и заполняйте по ходу лекции.</p>
-            <p class="lrn-workbook__actions"><a class="lrn-btn lrn-btn--primary" href="${href}" target="_blank" rel="noopener">Открыть</a><a class="lrn-btn lrn-btn--ghost" href="${href}" download>Скачать</a></p>
+            <p class="lrn-workbook__meta">${esc(meta)}</p>
+            <p class="lrn-workbook__text">${esc(w.text)}</p>
+            <p class="lrn-workbook__actions"><a class="lrn-btn lrn-btn--primary" href="${href}" target="_blank" rel="noopener">Открыть</a><a class="lrn-btn lrn-btn--ghost" href="${href}" ${downloadAttr}>Скачать</a></p>
           </div>
         </div>`;
 }
@@ -855,7 +911,7 @@ function lectureBlock(topic, page) {
   ].filter(Boolean).join('\n          ');
   return `<section class="lrn-band lrn-lecture" id="lecture" aria-labelledby="lecture-title">
       <h2 class="lrn-band__title" id="lecture-title">Видеолекция <span class="lrn-accent">темы</span></h2>
-      <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}${side ? '' : ' is-noside'}">
+      <div class="lrn-lecture__grid${v.ready ? '' : ' is-noplayer'}${side ? '' : ' is-noside'}${v.workbook && v.workbook.cover ? ' has-workbook' : ''}">
         ${v.ready ? `<div class="lrn-lecture__main">
           <div class="lrn-player lrn-player--inline" data-player data-player-inline>${posterHtml(v, page, false)}</div>
           ${videoSwitch(v)}
@@ -974,13 +1030,15 @@ function videoPage(site, topic) {
       <h1 class="lrn-pagehead__title">${esc(topic.title)}</h1>
       <p class="lrn-pagehead__lead">Видеолекция и интерактивный учебник дополняют друг друга. Видеолекция помогает понять основные идеи темы, а учебник — углубить знания, исследовать новые примеры и самостоятельно применить изученное. Лаборатории и практические задания позволяют перейти от понимания теории к её использованию.${v.showMoments ? ' Фрагменты лекции связаны с разделами учебника.' : ''}</p>
     </header>
-    <div class="lrn-videopage${v.showMoments ? '' : ' is-single'}">
+    <div class="lrn-videopage${v.showMoments || v.workbook ? '' : ' is-single'}${!v.showMoments && v.workbook && v.workbook.cover ? ' has-workbook' : ''}">
       <div class="lrn-videopage__main">
         <div class="lrn-player lrn-player--page" data-player data-start="0">${posterHtml(v, page, true)}</div>
         ${videoSwitch(v)}
-        ${workbookCard(v, page)}
       </div>
-      ${v.showMoments ? momentsList(topic, page) : ''}
+      ${v.showMoments || v.workbook ? `<div class="lrn-videopage__side">
+        ${workbookCard(v, page)}
+        ${v.showMoments ? momentsList(topic, page) : ''}
+      </div>` : ''}
     </div>
   </main>`;
   return layout(site, page, {

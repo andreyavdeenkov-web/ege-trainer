@@ -6,7 +6,14 @@
 #   rutube: id ролика. Площадка без ссылки в плеере не показывается.
 # Первая площадка в списке открывается по умолчанию; выбор ученика запоминается.
 # poster — обложка плеера (путь от корня сайта); без неё плеер показывает фирменный фон.
-# workbook — рабочий конспект лекции в PDF: путь от корня сайта, например assets/media/econ-intro/econ-intro-workbook.pdf.
+# workbook — рабочий конспект лекции (карточка рядом с плеером на странице темы и на странице видеолекции):
+#   file  — PDF, путь от корня сайта (обязательно);
+#   pages — число страниц, на карточке «PDF · 8 страниц»;
+#   title — название на карточке (по умолчанию «Рабочий конспект»);
+#   text  — описание под названием;
+#   cover — миниатюра первой страницы (WebP); если не указана, берётся <имя PDF>-cover.webp рядом с PDF.
+#           Сделать её из настоящего PDF: python3 scripts/pdf-cover.py <путь к PDF>
+#   download — имя файла при скачивании, латиницей (по умолчанию — имя PDF на сайте).
 # showMoments: false — тайм-коды (moments) не показываются ни на сайте, ни в учебнике, пока не заданы реальные.
 id: lecture
 title: Что такое экономика?
@@ -14,7 +21,11 @@ sources:
   youtube: https://www.youtube.com/watch?v=lxSrz5nGOWo
   vk: https://vkvideo.ru/video-190929564_456239124
 poster: assets/media/econ-intro/lecture-what-is-economics.jpg  # оригинальная обложка ролика на YouTube
-workbook: null
+workbook:
+  file: assets/media/econ-intro/econ-intro-workbook.pdf
+  pages: 8
+  title: Рабочий конспект
+  text: Распечатайте конспект или откройте его рядом с видео. Заполняйте по ходу просмотра.
 showMoments: false  # тайм-коды ниже условные; включить, когда будут реальные
 duration: "—"
 moments:
