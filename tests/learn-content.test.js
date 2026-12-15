@@ -204,7 +204,7 @@ test('рабочий конспект: карточка с миниатюрой 
     const card = html.match(/<div class="lrn-workbook has-cover">[\s\S]*?<\/div>\s*<\/div>/);
     assert.ok(card, `${file}: нет карточки конспекта с миниатюрой`);
     assert.match(card[0], /<img src="[^"]*econ-intro-workbook-cover\.webp" alt="" width="\d+" height="\d+" loading="lazy"/);
-    assert.match(card[0], /PDF · 8 страниц/);
+    assert.match(card[0], /PDF · 12 страниц/);
     assert.match(card[0], /class="lrn-workbook__cover" href="[^"]*econ-intro-workbook\.pdf" target="_blank" rel="noopener"/);
     assert.match(card[0], />Открыть<\/a>/);
     assert.match(card[0], /href="[^"]*econ-intro-workbook\.pdf" download>Скачать<\/a>/);
