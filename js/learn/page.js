@@ -300,33 +300,106 @@
     LRN.events.emit({ verb: 'opened', object: TOPIC + '/book/' + SECTION });
 
     var headings = $$('h2[id]', article);
-    var maxRead = (LRN.progress.get(TOPIC).sections[SECTION] || {}).read || 0;
-    var ticking = false;
+    var saved = LRN.progress.get(TOPIC).sections[SECTION] || {};
+    var maxRead = saved.read || 0;
     var lastSaved = maxRead;
-    function measure() {
-      ticking = false;
+    var anchor = null;
+    var savedAnchor = saved.anchor || null;
+
+    // Положение статьи в документе кешируется и пересчитывается только при изменении размеров,
+    // поэтому прокрутка не заставляет браузер заново считать раскладку.
+    var geo = { top: 0, height: 0, vh: window.innerHeight };
+    function cacheGeometry() {
       var rect = article.getBoundingClientRect();
-      var total = rect.height - window.innerHeight * 0.6;
-      var ratio = Math.max(0, Math.min(1, (window.innerHeight * 0.4 - rect.top) / Math.max(1, total)));
-      if (bar) bar.style.transform = 'scaleX(' + ratio + ')';
-      var anchor = null;
-      headings.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.3) anchor = h.id; });
-      if (ratio > maxRead) maxRead = ratio;
-      if (maxRead - lastSaved > 0.05 || (maxRead >= 0.98 && lastSaved < 0.98) || anchor) {
-        var finished = maxRead >= 0.98 && lastSaved < 0.98;
-        lastSaved = maxRead;
-        LRN.progress.update(TOPIC, function (p) {
-          var s = p.sections[SECTION];
-          s.read = Math.round(maxRead * 100) / 100;
-          if (anchor) s.anchor = anchor;
-          if (finished && !s.readAt) s.readAt = new Date().toISOString();
-        });
-        if (finished) { LRN.events.emit({ verb: 'read', object: TOPIC + '/book/' + SECTION }); renderProgress(); }
+      geo.top = rect.top + window.scrollY;
+      geo.height = rect.height;
+      geo.vh = window.innerHeight;
+      if (useTimeline) {
+        bar.style.setProperty('--lrn-read-start', Math.max(0, geo.top - geo.vh * 0.4) + 'px');
+        bar.style.setProperty('--lrn-read-end', Math.max(1, geo.top + geo.height - geo.vh) + 'px');
       }
     }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
-    window.addEventListener('resize', measure);
-    measure();
+    function ratioAt(y) {
+      var total = geo.height - geo.vh * 0.6;
+      return Math.max(0, Math.min(1, (y + geo.vh * 0.4 - geo.top) / Math.max(1, total)));
+    }
+
+    // Полоса прочитанного: там, где браузер умеет анимацию по прокрутке, её двигает CSS без JS;
+    // в остальных браузерах — лёгкий обработчик без чтения раскладки.
+    var useTimeline = !!(bar && window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') &&
+      !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+    if (useTimeline) bar.classList.add('is-timeline');
+    var barTicking = false;
+    function paintBar() {
+      barTicking = false;
+      bar.style.transform = 'scaleX(' + ratioAt(window.scrollY) + ')';
+    }
+
+    // Запись прогресса: только при смене раздела, приросте прочитанного на 5% или завершении.
+    function save(force) {
+      var finished = maxRead >= 0.98 && lastSaved < 0.98;
+      var anchorChanged = anchor && anchor !== savedAnchor;
+      if (!force && !finished && !anchorChanged && maxRead - lastSaved < 0.05) return;
+      if (maxRead <= lastSaved && !anchorChanged) return;
+      var read = maxRead, a = anchor;
+      lastSaved = maxRead;
+      if (a) savedAnchor = a;
+      LRN.progress.update(TOPIC, function (p) {
+        var s = p.sections[SECTION] || (p.sections[SECTION] = {});
+        // Объединение с тем, что могла записать другая вкладка: прочитанное не уменьшается.
+        s.read = Math.max(s.read || 0, Math.round(read * 100) / 100);
+        if (a) s.anchor = a;
+        if (finished && !s.readAt) s.readAt = new Date().toISOString();
+      });
+      if (finished) { LRN.events.emit({ verb: 'read', object: TOPIC + '/book/' + SECTION }); renderProgress(); }
+    }
+    var checkTimer = null;
+    // Самая нижняя точка, до которой докручивали, запоминается на каждом событии прокрутки (это дёшево),
+    // поэтому быстрый пролёт до конца и возврат наверх тоже засчитываются.
+    var maxY = window.scrollY;
+    function check() {
+      checkTimer = null;
+      var r = ratioAt(Math.max(maxY, window.scrollY));
+      if (r > maxRead) maxRead = r;
+      save(false);
+    }
+
+    // Текущий раздел — через IntersectionObserver: зона наблюдения — всё, что выше 30% высоты окна.
+    var passed = {};
+    if (headings.length && 'IntersectionObserver' in window) {
+      var hio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { passed[e.target.id] = e.isIntersecting; });
+        var a = null;
+        headings.forEach(function (h) { if (passed[h.id]) a = h.id; });
+        if (a !== anchor) { anchor = a; save(false); }
+      }, { rootMargin: '100000px 0px -70% 0px' });
+      headings.forEach(function (h) { hio.observe(h); });
+    }
+
+    cacheGeometry();
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { cacheGeometry(); if (bar && !useTimeline) paintBar(); });
+      ro.observe(article);
+      ro.observe(document.body);
+    }
+    window.addEventListener('resize', function () { cacheGeometry(); if (bar && !useTimeline) paintBar(); check(); });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > maxY) maxY = y;
+      if (bar && !useTimeline && !barTicking) { barTicking = true; requestAnimationFrame(paintBar); }
+      if (!checkTimer) checkTimer = setTimeout(check, 250);
+    }, { passive: true });
+    // Перед уходом со страницы несохранённый остаток записывается сразу.
+    function flush() {
+      if (checkTimer) { clearTimeout(checkTimer); checkTimer = null; }
+      var r = ratioAt(Math.max(maxY, window.scrollY));
+      if (r > maxRead) maxRead = r;
+      save(true);
+    }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+    if (bar && !useTimeline) paintBar();
+    check();
 
     // Нижняя панель на телефоне прячется при прокрутке вниз и возвращается при прокрутке вверх.
     var bottomBar = $('.lrn-bottombar');
@@ -676,6 +749,7 @@
         status();
         box.classList.add('is-live');
       }).catch(function () {
+        box.classList.add('is-failed');
         mountEl.textContent = 'Не удалось загрузить лабораторию. Проверьте подключение и обновите страницу.';
       });
     }
@@ -696,8 +770,26 @@
     return list.filter(function (x) { return x.provider === pref; })[0] || list[0] || null;
   }
 
+  function makePoster(v) {
+    if (!v.poster) return null;
+    var pic = doc.createElement('picture');
+    pic.className = 'lrn-player__poster';
+    (v.posterSources || []).forEach(function (s) {
+      var so = doc.createElement('source');
+      so.type = s.type; so.srcset = s.srcset; so.sizes = v.posterSizes || '100vw';
+      pic.appendChild(so);
+    });
+    var img = doc.createElement('img');
+    img.alt = ''; img.width = 1280; img.height = 720; img.loading = 'lazy'; img.decoding = 'async';
+    img.src = v.poster;
+    pic.appendChild(img);
+    return pic;
+  }
+
   function renderPlayer(el, moment, autoplay) {
     var v = D.video;
+    // Обложка вставлена в разметку сборщиком (или создаётся здесь) и переиспользуется при перерисовке.
+    var poster = el._poster || (el._poster = el.querySelector('.lrn-player__poster') || makePoster(v));
     el.textContent = '';
     el._moment = moment || null;
     var sec = moment ? moment.sec : 0;
@@ -733,7 +825,7 @@
       (moment ? ' с ' + LRN.esc(moment.at) : '') + '</strong><span>Видео загрузится с ' + LRN.esc(provider) + '</span></span>';
     // Обложка ролика (poster в video.yaml) — собственная копия на сайте, без обращения к площадке до нажатия.
     b.setAttribute('aria-label', 'Смотреть видеолекцию «' + v.title + '»' + (moment ? ' с ' + moment.at : '') + ' на ' + provider);
-    if (v.poster) { b.classList.add('has-poster'); b.style.setProperty('--poster', 'url("' + v.poster + '")'); }
+    if (poster) { b.classList.add('has-poster'); b.insertBefore(poster, b.firstChild); }
     b.addEventListener('click', function () { el.dataset.consent = 'yes'; embed(); });
     el.appendChild(b);
   }
