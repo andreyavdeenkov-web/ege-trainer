@@ -1,0 +1,10 @@
+{
+  "documents": [
+    { "html": "workbook.html", "mode": "fill", "form": true, "out": "dist/ege-econ-01-intro-workbook.pdf",
+      "title": "Введение в экономику — рабочая тетрадь · ЕГЭ", "subject": "Рабочая тетрадь для живого занятия. Подготовка к ЕГЭ по обществознанию. Экономика, тема 01" },
+    { "html": "workbook.html", "mode": "print", "form": false, "out": "dist/ege-econ-01-intro-workbook-print.pdf",
+      "title": "Введение в экономику — рабочая тетрадь · ЕГЭ (для печати)", "subject": "Рабочая тетрадь для живого занятия. Подготовка к ЕГЭ. Версия для печати" },
+    { "html": "teacher.html", "mode": "teacher", "form": false, "out": "dist/ege-econ-01-intro-teacher-guide.pdf",
+      "title": "Введение в экономику — пособие преподавателя · ЕГЭ", "subject": "Сценарий, ключи, критерии, методика заданий части 2. Не для учеников" }
+  ]
+}

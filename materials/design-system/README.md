@@ -34,6 +34,10 @@
 | `.ans`, `.blank`, `.cell`, `.cell.tall`, `.box`, `.choice` | поля ответа (см. шаблон) |
 | `.only-fill`, `.only-print`, `.teacher-only` | показ по режиму |
 
+## Серия «Рабочая тетрадь · ЕГЭ» (`ege.css`)
+
+Модификатор подключается после `series.css` и действует только при `<body class="series-ege">`; токены и компоненты общие. Компоненты серии (`.kim`, `.ege-sticker`, `.blank.digits` + `data-comb`, `.match`, `.attempt`/`.after`, `.exam-text`, `.mk`, `.crit`, `.chk`, `.fold`) описаны в `materials/workbooks/ege/README.md`. В режиме печати линейки `.ans` серии — векторная SVG-подложка с шагом 27 px (= `--line-h`); при изменении шага обновите её.
+
 ## Графики (`figures.js`)
 
 ```html

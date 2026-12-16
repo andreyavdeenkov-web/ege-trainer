@@ -26,7 +26,9 @@ const LONG = 'Альтернативная стоимость — ценност
     const name = f.getName();
     if (f instanceof PDFTextField) {
       const multi = f.isMultiline();
-      const v = multi ? LONG.repeat(2).trim() : (name.match(/_(s\d+_vn|n\d|h\d|m\d|o\d|e\d+_n|ab|bc|cd|de|ef|where)$/) ? 'Н' : `Ответ ${++k}: ₽ ≈ ё`);
+      const max = f.getMaxLength();
+      // поля-«гребёнки» (data-comb) ограничены по длине: заполняем цифрами ответа ЕГЭ
+      const v = max ? '1234567890'.slice(0, max) : multi ? LONG.repeat(2).trim() : (name.match(/_(s\d+_vn|n\d|h\d|m\d|o\d|e\d+_n|ab|bc|cd|de|ef|where)$/) ? 'Н' : `Ответ ${++k}: ₽ ≈ ё`);
       f.setText(v);
       expected[name] = v;
     } else if (f instanceof PDFRadioGroup) {

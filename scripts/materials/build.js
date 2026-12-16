@@ -10,6 +10,7 @@
  *
  * Конвейер (тот же, что у рабочего конспекта): HTML + series.css → печать Chromium (Playwright) →
  * pdf-lib добавляет поля AcroForm по координатам элементов с data-field (их размечает workbook.js).
+ * Атрибут data-comb="N" у однострочного поля делает его «гребёнкой» из N клеток (ответ цифрами).
  * Поля: шрифт Manrope Medium (встроен целиком — кириллица и ₽ доступны при вводе), цвет «чернил» как в конспекте.
  * Сборка останавливается, если содержимое страницы не помещается в рамку или имена полей повторяются.
  *
@@ -73,7 +74,7 @@ async function render(browser, doc, baseDir) {
       const tip = (el.dataset.tip || (head ? head.textContent : '') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
       const rect = (r) => ({ x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height });
       const f = { name: el.dataset.field, type: el.dataset.type, page: Number(pg.dataset.index), tip,
-        cls: el.className, size: Number(el.dataset.size || 0), rect: rect(el.getBoundingClientRect()), align: el.dataset.align || '' };
+        cls: el.className, size: Number(el.dataset.size || 0), comb: Number(el.dataset.comb || 0), rect: rect(el.getBoundingClientRect()), align: el.dataset.align || '' };
       if (f.type === 'radio') f.options = Array.from(el.querySelectorAll('.dot')).map((d) => rect(d.getBoundingClientRect()));
       out.push(f);
     });
@@ -116,6 +117,8 @@ async function addForm(pdfBytes, fields, doc) {
     tf.addToPage(pg, { x, y, width: w, height: h, font, textColor: INK, backgroundColor: undefined, borderColor: undefined, borderWidth: 0 });
     tf.setFontSize(f.size || (multi && f.cls.includes('cell') ? 8.5 : multi ? 10.5 : f.cls.includes('box') ? 11 : 10.5));
     if (f.cls.includes('box') || f.align === 'center') tf.setAlignment(1);
+    // data-comb="N": поле-«гребёнка» из N клеток (ответ цифрами в заданиях ЕГЭ); без атрибута поведение прежнее
+    if (f.comb && !multi) { tf.setMaxLength(f.comb); tf.enableCombing(); }
     setTip(tf, f.tip);
   }
   form.updateFieldAppearances(font);

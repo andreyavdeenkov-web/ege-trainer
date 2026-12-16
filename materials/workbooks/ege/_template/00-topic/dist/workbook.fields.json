@@ -1,0 +1,158 @@
+[
+ {
+  "name": "z0_name",
+  "type": "text",
+  "page": 1,
+  "tip": "Имя и фамилия"
+ },
+ {
+  "name": "z0_date",
+  "type": "text",
+  "page": 1,
+  "tip": "Дата занятия"
+ },
+ {
+  "name": "z2_1_a",
+  "type": "text",
+  "page": 2,
+  "tip": "Лишние в ряду"
+ },
+ {
+  "name": "z2_1_b",
+  "type": "text",
+  "page": 2,
+  "tip": "Лишние в ряду"
+ },
+ {
+  "name": "z2_2_a",
+  "type": "text",
+  "page": 2,
+  "tip": "Верные суждения"
+ },
+ {
+  "name": "z2_2_b",
+  "type": "text",
+  "page": 2,
+  "tip": "Верные суждения"
+ },
+ {
+  "name": "z2_3_m1",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_m2",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_m3",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_m4",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_m5",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_r1",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_r2",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_r3",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_r4",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z2_3_r5",
+  "type": "text",
+  "page": 2,
+  "tip": "Соответствие"
+ },
+ {
+  "name": "z4_19_f1",
+  "type": "text",
+  "page": 3,
+  "tip": "Примеры"
+ },
+ {
+  "name": "z4_19_e1",
+  "type": "multi",
+  "page": 3,
+  "tip": "Примеры"
+ },
+ {
+  "name": "z4_19_f2",
+  "type": "text",
+  "page": 3,
+  "tip": "Примеры"
+ },
+ {
+  "name": "z4_19_e2",
+  "type": "multi",
+  "page": 3,
+  "tip": "Примеры"
+ },
+ {
+  "name": "z4_19_fix",
+  "type": "multi",
+  "page": 3,
+  "tip": "Примеры"
+ },
+ {
+  "name": "z6_1_score",
+  "type": "text",
+  "page": 4,
+  "tip": "Станьте экспертом ЕГЭ"
+ },
+ {
+  "name": "z6_1_why",
+  "type": "text",
+  "page": 4,
+  "tip": "Станьте экспертом ЕГЭ"
+ },
+ {
+  "name": "z8_1_a",
+  "type": "text",
+  "page": 4,
+  "tip": "Задание"
+ },
+ {
+  "name": "z8_4_e1",
+  "type": "multi",
+  "page": 4,
+  "tip": "Мой банк ошибок: ошибка 1"
+ },
+ {
+  "name": "z8_4_r1",
+  "type": "multi",
+  "page": 4,
+  "tip": "Мой банк ошибок: правило 1"
+ }
+]

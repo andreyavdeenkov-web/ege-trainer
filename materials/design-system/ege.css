@@ -1,0 +1,94 @@
+/*
+ * Модификатор экзаменационной серии «Рабочая тетрадь · ЕГЭ».
+ * Подключается ПОСЛЕ series.css и только в тетрадях серии ЕГЭ:
+ *   <link rel="stylesheet" href=".../design-system/series.css">
+ *   <link rel="stylesheet" href=".../design-system/ege.css">
+ *   <body class="series-ege" …>
+ * Токены, рамка, карточки, таблицы и поля — общие (series.css). Здесь только знаки серии и экзаменационные элементы:
+ *   .ege-sticker   — лаймовый стикер «ЕГЭ · 2027» (обложка);
+ *   колонтитул     — правый колонтитул на лаймовой плашке;
+ *   .kim           — плашка номера КИМ: «№ 5 · 2 балла»;
+ *   .digits        — клетки для ответа цифрами (в PDF — поле с гребёнкой, data-comb="N");
+ *   .match         — таблица ответа «А Б В Г Д» для заданий на соответствие;
+ *   .attempt       — пара «Мой ответ / После разбора»;
+ *   .after         — область исправлений после обсуждения;
+ *   .exam-text     — текст к заданиям 17–20;
+ *   .src           — подпись о происхождении задания;
+ *   .crit          — таблица критериев оценивания;
+ *   .mk            — значки разметки текста.
+ */
+
+/* ---------- колонтитул и стикер серии ---------- */
+.series-ege .run-head .kind { background: var(--lime); color: var(--ink); border: 1.4px solid var(--ink); border-radius: 6px;
+  padding: 2px 9px 1px; box-shadow: 2px 2px 0 var(--ink); letter-spacing: .07em; }
+.ege-sticker { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 112px; height: 112px;
+  border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); box-shadow: var(--shadow); transform: rotate(-8deg);
+  font-weight: 800; text-transform: uppercase; line-height: 1; flex: none; }
+.ege-sticker b { font-size: 34px; letter-spacing: .02em; }
+.ege-sticker span { font-size: 11px; letter-spacing: .12em; margin-top: 5px; }
+
+/* ---------- плашка номера КИМ ---------- */
+.kim { display: inline-flex; align-items: center; gap: 0; border: 1.5px solid var(--purple); border-radius: 7px; background: var(--white);
+  box-shadow: 2px 2px 0 var(--purple); font-weight: 800; font-size: 9.6px; letter-spacing: .06em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; line-height: 1; }
+.kim b { background: var(--purple); color: #fff; padding: 5px 7px; font-size: 11px; letter-spacing: 0; }
+.kim span { padding: 4px 8px; color: var(--purple); }
+.kim--none { border-color: var(--ink-3); box-shadow: 2px 2px 0 var(--ink-3); }
+.kim--none span { color: var(--ink-2); }
+
+/* ---------- ответ цифрами ---------- */
+.digits { display: inline-block; vertical-align: middle; height: 30px; width: calc(var(--n, 6) * 26px); min-width: 0; }
+/* селектор с .series-ege, чтобы перекрыть фон .mode-fill .blank из series.css */
+.series-ege .digits { border: 1.5px solid var(--ink); border-radius: 6px; background-color: var(--white);
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent 24px, var(--ink-3) 24px, var(--ink-3) 25px, transparent 25px, transparent 26px);
+  background-size: calc(var(--n, 6) * 26px - 27px) 100%; background-repeat: no-repeat; background-position: 1px 0; }
+.answer-line { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 12px; }
+.answer-line .lbl { min-width: 88px; }
+.answer-line .lbl.after-l { color: var(--purple); }
+
+/* ---------- соответствие: А Б В Г Д ---------- */
+.match { border-collapse: separate; border-spacing: 0; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--white); }
+.match th { font-weight: 800; font-size: 11px; padding: 3px 0; width: 30px; text-align: center; border-bottom: 1px solid var(--line); background: var(--lav-2); }
+.match td { padding: 2px; text-align: center; }
+.match th + th, .match td + td { border-left: 1px solid var(--line); }
+.match .box { border: 0; width: 26px; height: 24px; box-shadow: none; }
+
+/* ---------- попытка и исправление ---------- */
+.attempt { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border-radius: 10px; background: var(--lav-2); }
+.after { position: relative; border-left: 4px solid var(--lime); padding: 4px 0 0 10px; }
+.after .ans-label { color: var(--purple); }
+.why-line { font-size: 11.5px; font-weight: 700; }
+
+/* ---------- текст к заданиям 17–20 ---------- */
+.exam-text { font-size: 12.4px; line-height: 1.55; text-align: justify; hyphens: auto; }
+.exam-text p { text-indent: 22px; }
+.exam-text p + p { margin-top: 3px; }
+.exam-text .sign { text-align: right; font-style: italic; color: var(--ink-2); margin-top: 6px; text-indent: 0; }
+
+/* ---------- происхождение задания ---------- */
+.src { font-size: 9.8px; color: var(--ink-3); font-weight: 600; }
+
+/* ---------- критерии ---------- */
+.crit td, .crit th { font-size: 10.8px; padding: 4px 8px; vertical-align: top; line-height: 1.35; }
+.crit td.pts { width: 46px; text-align: center; font-weight: 800; color: var(--purple); }
+
+/* ---------- значки разметки текста ---------- */
+.mk { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 4px; border-radius: 4px;
+  font-weight: 800; font-size: 10.5px; vertical-align: 1px; }
+.mk--u { border-bottom: 2.2px solid var(--purple); border-radius: 0; color: var(--purple); }
+.mk--o { border: 1.8px solid var(--purple); border-radius: 10px; color: var(--purple); }
+.mk--b { border: 1.8px solid var(--ink); color: var(--ink); background: var(--lime-soft); }
+
+/* ---------- мелочи ---------- */
+.chk { display: grid; grid-template-columns: 18px 1fr; gap: 4px 8px; font-size: 11.6px; line-height: 1.4; }
+.chk .sq { width: 13px; height: 13px; border: 1.5px solid var(--ink); border-radius: 3px; margin-top: 2px; background: var(--white); }
+.fold { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-s); background: var(--white); }
+.fold > div { padding: 8px 10px; }
+.fold > div + div { border-left: 2px dashed var(--ink-3); background: var(--lime-soft); }
+
+/* Печать: линейки — векторная SVG-подложка с явными линиями (шаг 27 px = --line-h, до 24 строк), без повторения.
+   repeating-linear-gradient Chromium выводит в PDF как узор-плитку / градиентную заливку, которые просмотрщики
+   на MuPDF (SumatraPDF, ряд мобильных) рисуют одной толстой полосой; простые прямоугольники отображаются везде одинаково.
+   При изменении --line-h в series.css обновите шаг. */
+.series-ege.mode-print .ans { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 648' preserveAspectRatio='none'><rect x='0' y='26' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='53' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='80' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='107' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='134' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='161' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='188' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='215' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='242' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='269' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='296' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='323' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='350' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='377' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='404' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='431' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='458' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='485' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='512' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='539' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='566' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='593' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='620' width='100' height='1' fill='%23B9B6A2'/><rect x='0' y='647' width='100' height='1' fill='%23B9B6A2'/></svg>");
+  background-size: 100% 648px; background-repeat: no-repeat; background-position: 0 0; }

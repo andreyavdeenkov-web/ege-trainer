@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Введение в экономику — рабочая тетрадь · ЕГЭ</title>
+<!-- Серия «Рабочая тетрадь · ЕГЭ». Общая дизайн-система + модификатор серии ege.css. Содержание: docs/workbooks/ege-econ-intro/PROTOTYPE.md -->
+<link rel="stylesheet" href="../../../../design-system/series.css">
+<link rel="stylesheet" href="../../../../design-system/ege.css">
+<style>
+  .page > .body { gap: 14px; }
+  .opts { margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.2px; line-height: 1.45; }
+  .opts li { padding-left: 22px; position: relative; }
+  .opts li b.o { position: absolute; left: 0; color: var(--purple); }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+  .tl { font-size: 11.6px; }
+  .trap td { font-size: 11.6px; vertical-align: top; }
+</style>
+</head>
+<body class="series-ege" data-series="Экономика / Тема 01 · Введение в экономику" data-kind="Рабочая тетрадь · ЕГЭ" data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+
+<!-- ======================================== ОБЛОЖКА ======================================== -->
+<section class="page first">
+  <div class="body" data-task="0" style="gap:12px">
+    <div class="row" style="align-items:center; gap:18px; margin-top:6px">
+      <div style="flex:1">
+        <div class="row" style="align-items:center; gap:14px">
+          <span class="eyebrow">Экономика / Тема 01</span>
+          <span class="rubric rubric--purple" style="font-size:11.3px; padding:5px 14px">Рабочая тетрадь · ЕГЭ</span>
+        </div>
+        <h1 class="title" style="margin-top:10px">Введение в экономику</h1>
+        <p class="subtitle" style="margin-top:6px">Подготовка к ЕГЭ по обществознанию · занятие в мини-группе · 90&nbsp;минут</p>
+        <div class="row" style="gap:18px; margin-top:12px; font-weight:700; font-size:12px">
+          <div style="flex:2">Имя <span class="blank" data-name="name" data-tip="Имя и фамилия" style="width:calc(100% - 38px)"></span></div>
+          <div style="flex:1">Дата <span class="blank" data-name="date" data-tip="Дата занятия" style="width:calc(100% - 42px)"></span></div>
+        </div>
+      </div>
+      <div class="ege-sticker"><b>ЕГЭ</b><span>2027</span></div>
+    </div>
+
+    <div class="card card--lav">
+      <div class="label">Как работать с тетрадью</div>
+      <ol class="steps" style="margin-top:6px">
+        <li data-n="1">Сначала отвечайте <b>сами</b>, потом сверяйте с группой. Ошибка на тренировке — это материал для разбора, а не минус.</li>
+        <li data-n="2">После обсуждения <b>исправляйте</b> ответ в поле «После разбора». На печатном листе — ручкой другого цвета.</li>
+        <li data-n="3">Баллы у заданий — <b>ориентир</b>: так их оценят на экзамене. Самостоятельный результат покажет «Контрольная точка».</li>
+        <li data-n="4">Свои ошибки и удачные примеры записывайте в <b>«Мой банк ошибок»</b> и <b>«Мой банк примеров»</b> (с. 17).</li>
+      </ol>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card">
+        <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/bullseye.png" alt=""><h4>Где эта тема на ЕГЭ</h4></div>
+        <div class="stack" style="gap:5px; font-size:11.4px; margin-top:2px">
+          <div><span class="qnum">№ 1</span>два «лишних» понятия (любой раздел)</div>
+          <div><span class="qnum">№ 5–7</span>суждения, соответствие, ситуация</div>
+          <div><span class="qnum">№ 17–20</span>работа с текстом</div>
+          <div><span class="qnum">№ 22, 24, 25</span>задача, план, обоснование</div>
+        </div>
+        <p class="small muted" style="margin-top:7px">В 2027 году <b>не проверяются</b> отдельно: кривая производственных возможностей, информация как ресурс экономики, асимметрия информации (кодификатор ФИПИ 2027, курсив).</p>
+      </div>
+      <div class="card card--lime">
+        <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/warning.png" alt=""><h4>Три правила экзамена, которые мы тренируем</h4></div>
+        <ol class="steps" style="grid-template-columns:1fr; gap:7px; margin-top:4px">
+          <li data-n="1">Ответ в части 1 — только цифры: без пробелов, запятых и других символов.</li>
+          <li data-n="2">Ровно столько позиций, сколько просят. Лишняя ошибочная позиция может стоить балла.</li>
+          <li data-n="3">Пример — конкретный случай: кто, что сделал, с каким результатом. Не определение и не общая фраза.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Маршрут занятия</div>
+      <table class="tbl" style="box-shadow:none; margin-top:5px; font-size:11px">
+        <tr><th style="width:30px" class="c">№</th><th>Блок</th><th style="width:110px">Номера ЕГЭ</th><th class="c" style="width:46px">Мин</th><th class="c" style="width:56px">Стр.</th></tr>
+        <tr><td class="c"><span class="n">1</span></td><td>Вспомните за 60 секунд</td><td>основа № 1, 5, 6</td><td class="c">5</td><td class="c">2</td></tr>
+        <tr><td class="c"><span class="n">2</span></td><td>Тематический практикум ЕГЭ</td><td>№ 1, 5, 6, 7</td><td class="c">12</td><td class="c">3–4</td></tr>
+        <tr><td class="c"><span class="n">3</span></td><td>Экзаменационные ловушки</td><td>№ 5–7</td><td class="c">6</td><td class="c">5</td></tr>
+        <tr><td class="c"><span class="n">4</span></td><td>Работа с текстом</td><td>№ 17–20</td><td class="c">23</td><td class="c">6–9</td></tr>
+        <tr><td class="c"><span class="n">5</span></td><td>Пишем на максимум</td><td>№ 25</td><td class="c">15</td><td class="c">10–12</td></tr>
+        <tr><td class="c"><span class="n">6</span></td><td>Станьте экспертом ЕГЭ</td><td>№ 19, 25</td><td class="c">8</td><td class="c">13–14</td></tr>
+        <tr><td class="c"><span class="n">7</span></td><td>Запомните навсегда</td><td>—</td><td class="c">4</td><td class="c">15</td></tr>
+        <tr><td class="c"><span class="n">8</span></td><td>Итоги: контрольная точка, банки</td><td>№ 1, 5, 6</td><td class="c">6</td><td class="c">16–17</td></tr>
+        <tr class="sub"><td></td><td>Гибкое время: дописать, разобрать трудное, резерв</td><td>резерв</td><td class="c">11</td><td class="c">18–24</td></tr>
+      </table>
+    </div>
+    <p class="src mt-auto">Все задания тетради составлены автором в формате ЕГЭ 2027 года и не являются заданиями ФИПИ. Тексты к заданиям 17–20 — авторские. Требования к ответам и критерии оценивания приведены по демонстрационному варианту ЕГЭ 2027 г. по обществознанию (ФИПИ).</p>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 1 ======================================== -->
+<section class="page">
+  <div class="body" data-task="1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/stopwatch.png" alt=""></div>
+      <div><div class="k">Блок 1</div><div class="t">Вспомните за 60 секунд</div></div>
+      <div class="meta"><span class="min">5 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--dark"><img src="../../../../design-system/icons/fluent-3d/stopwatch.png" alt="">Вспомните за 60 секунд</span>
+      <span class="fmt-row"><span class="fmt" data-f="solo"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span>
+      <span class="small muted">Конспект закрыт. Отправляйте ответ в чат только по сигналу — все одновременно.</span>
+    </div>
+
+    <div class="card">
+      <div class="task-head"><span class="no">А</span><h3>Фактор → доход → кто получает</h3><span class="right"><span class="tag">60 секунд</span></span></div>
+      <table class="tbl" style="margin-top:8px; box-shadow:none">
+        <tr><th style="width:34%">Фактор производства</th><th style="width:28%">Факторный доход</th><th>Кто его получает</th></tr>
+        <tr><td class="in"><span class="cell" data-name="f1"></span></td><td class="in"><span class="cell" data-name="d1"></span></td><td class="in"><span class="cell" data-name="w1"></span></td></tr>
+        <tr><td class="in"><span class="cell" data-name="f2"></span></td><td class="in"><span class="cell" data-name="d2"></span></td><td class="in"><span class="cell" data-name="w2"></span></td></tr>
+        <tr><td class="in"><span class="cell" data-name="f3"></span></td><td class="in"><span class="cell" data-name="d3"></span></td><td class="in"><span class="cell" data-name="w3"></span></td></tr>
+        <tr><td class="in"><span class="cell" data-name="f4"></span></td><td class="in"><span class="cell" data-name="d4"></span></td><td class="in"><span class="cell" data-name="w4"></span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="task-head"><span class="no">Б</span><h3>Цепочка и три вопроса</h3><span class="right"><span class="tag">60 секунд</span></span></div>
+      <p class="q" style="margin-top:8px">Четыре стадии экономической деятельности — по порядку:</p>
+      <div class="row" style="gap:8px; align-items:center; margin-top:5px">
+        <span class="blank" data-name="s1" style="flex:1"></span><b class="accent">→</b><span class="blank" data-name="s2" style="flex:1"></span><b class="accent">→</b><span class="blank" data-name="s3" style="flex:1"></span><b class="accent">→</b><span class="blank" data-name="s4" style="flex:1"></span>
+      </div>
+      <p class="q" style="margin-top:12px">Три главных вопроса экономики:</p>
+      <div class="grid3" style="margin-top:5px; gap:12px">
+        <div><span class="blank" data-name="q1" style="width:100%"></span></div>
+        <div><span class="blank" data-name="q2" style="width:100%"></span></div>
+        <div><span class="blank" data-name="q3" style="width:100%"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="task-head"><span class="no">В</span><h3>Три уровня и три субъекта</h3><span class="right"><span class="tag">60 секунд</span></span></div>
+      <table class="tbl" style="margin-top:8px; box-shadow:none">
+        <tr><th style="width:26%">Уровень экономики</th><th>Что он изучает — один пример</th></tr>
+        <tr><td><b>микроэкономика</b></td><td class="in"><span class="cell" data-name="l1"></span></td></tr>
+        <tr><td><b>макроэкономика</b></td><td class="in"><span class="cell" data-name="l2"></span></td></tr>
+        <tr><td><b>мировая экономика</b></td><td class="in"><span class="cell" data-name="l3"></span></td></tr>
+      </table>
+      <p class="q" style="margin-top:10px">Основные субъекты экономики: <span class="blank" data-name="sub" style="width:calc(100% - 232px)"></span></p>
+    </div>
+
+    <div class="note note--purple mt-auto">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/brain.png" alt="">Зачем так</span>
+      <p class="small">Вспомнить без подсказки труднее, чем перечитать, — поэтому и запоминается прочнее. Где была пауза или ошибка, там завтра потеряется балл в № 1, 5 или 6. Отметьте такие места <b class="accent">?</b> и внесите в «Мой банк ошибок».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 2 (1) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/bullseye.png" alt=""></div>
+      <div><div class="k">Блок 2</div><div class="t">Тематический практикум ЕГЭ</div></div>
+      <div class="meta"><span class="min">12 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--lime"><img src="../../../../design-system/icons/fluent-3d/bullseye.png" alt="">Тренируем ЕГЭ</span>
+      <span class="fmt-row"><span class="fmt" data-f="solo"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span>
+      <span class="small muted">Решите сами → сверка в чате → разбор. Исправление — в строке «После разбора».</span>
+    </div>
+
+    <div class="card" data-task="2_1">
+      <div class="task-head"><span class="no">2.1</span><h3>Лишние в ряду</h3><span class="right"><span class="kim"><b>№ 1</b><span>1 балл</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Ниже приведён перечень терминов. Все они, за исключением двух, называют стадии экономической деятельности.</p>
+      <p class="lead" style="margin-top:4px">1) производство; 2) распределение; 3) потребность; 4) обмен; 5) потребление; 6) ограниченность.</p>
+      <p class="lead" style="margin-top:4px">Найдите два термина, «выпадающих» из общего ряда, и запишите цифры, под которыми они указаны.</p>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span><span class="blank digits" data-name="a" data-comb="2" data-size="13" style="--n:2"></span></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span><span class="blank digits" data-name="b" data-comb="2" data-size="13" style="--n:2"></span></div>
+      </div>
+    </div>
+
+    <div class="card" data-task="2_2">
+      <div class="task-head"><span class="no">2.2</span><h3>Три масштаба экономики</h3><span class="right"><span class="kim"><b>№ 6</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Установите соответствие между примерами и уровнями экономики: к каждой позиции, данной в первом столбце, подберите соответствующую позицию из второго столбца.</p>
+      <div class="row" style="gap:20px; margin-top:6px">
+        <div style="flex:1.7">
+          <div class="label" style="font-weight:800; font-size:10px; letter-spacing:.07em; color:var(--purple)">ПРИМЕРЫ</div>
+          <ul class="opts">
+            <li><b class="o">А)</b> решение фермера расширить посевы подсолнечника</li>
+            <li><b class="o">Б)</b> устойчивый рост общего уровня цен в стране</li>
+            <li><b class="o">В)</b> соглашение двух стран о снижении таможенных пошлин во взаимной торговле</li>
+            <li><b class="o">Г)</b> выбор семьёй между ипотекой и арендой квартиры</li>
+            <li><b class="o">Д)</b> изменение численности безработных в стране за год</li>
+          </ul>
+        </div>
+        <div style="flex:1">
+          <div class="label" style="font-weight:800; font-size:10px; letter-spacing:.07em; color:var(--purple)">УРОВНИ ЭКОНОМИКИ</div>
+          <ul class="opts"><li><b class="o">1)</b> микроэкономика</li><li><b class="o">2)</b> макроэкономика</li><li><b class="o">3)</b> мировая экономика</li></ul>
+        </div>
+      </div>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span>
+          <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="m1"></span></td><td><span class="box" data-name="m2"></span></td><td><span class="box" data-name="m3"></span></td><td><span class="box" data-name="m4"></span></td><td><span class="box" data-name="m5"></span></td></tr></table></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span>
+          <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="r1"></span></td><td><span class="box" data-name="r2"></span></td><td><span class="box" data-name="r3"></span></td><td><span class="box" data-name="r4"></span></td><td><span class="box" data-name="r5"></span></td></tr></table></div>
+      </div>
+    </div>
+
+    <div class="card card--lav">
+      <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt=""><h4>Как решать задания части 1: четыре вопроса себе</h4></div>
+      <div class="grid2" style="gap:10px 20px; margin-top:4px">
+        <p class="small"><span class="qnum">№ 1</span>Что объединяет ряд? Проверьте <b>каждую</b> позицию вопросом-признаком: «Это стадия?», «Это доход?».</p>
+        <p class="small"><span class="qnum">№ 5</span>Ищите слово, которое ломает суждение: <b>«всегда», «только», «любой», «исчезает»</b>, подмену понятия.</p>
+        <p class="small"><span class="qnum">№ 6</span>Сначала уверенные позиции, сомнительные — последними. Одна цифра может повторяться, другая — не встретиться.</p>
+        <p class="small"><span class="qnum">№ 7</span>Сначала назовите ситуацию понятием («это факторные доходы»), потом проверяйте список. Верных позиций — от двух до четырёх.</p>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 2 (2) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="2_3">
+      <div class="task-head"><span class="no">2.3</span><h3>Блага и ограниченность</h3><span class="right"><span class="kim"><b>№ 5</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Выберите верные суждения об экономических благах и ограниченности ресурсов и запишите цифры, под которыми они указаны.</p>
+      <ul class="opts">
+        <li><b class="o">1)</b> Экономические блага создаются с затратой ограниченных ресурсов.</li>
+        <li><b class="o">2)</b> Свободные блага имеются в количестве, достаточном для удовлетворения потребностей всех желающих, и не требуют затрат ресурсов на их производство.</li>
+        <li><b class="o">3)</b> Благо, которое предоставляется потребителю бесплатно, относится к свободным благам.</li>
+        <li><b class="o">4)</b> Ограниченность ресурсов носит относительный характер: ресурсы ограничены по отношению к потребностям людей.</li>
+        <li><b class="o">5)</b> По мере роста богатства общества проблема ограниченности ресурсов исчезает.</li>
+      </ul>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span><span class="blank digits" data-name="a" data-comb="5" data-size="13" style="--n:5"></span></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span><span class="blank digits" data-name="b" data-comb="5" data-size="13" style="--n:5"></span></div>
+      </div>
+      <div class="row" style="gap:10px; align-items:center; margin-top:8px"><span class="why-line nowrap">Самое трудное суждение — №</span><span class="box" data-name="hard_n"></span><span class="why-line nowrap">— верно / неверно, потому что:</span></div>
+      <div class="ans" data-lines="1" data-name="hard_why" style="margin-top:4px"></div>
+    </div>
+
+    <div class="card" data-task="2_4">
+      <div class="task-head"><span class="no">2.4</span><h3>Ферма Сергея</h3><span class="right"><span class="kim"><b>№ 7</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Фермер Сергей арендует у соседа 50 га пашни. Для покупки зерноуборочного комбайна он взял кредит в банке. Сергей нанял трёх механизаторов, а сам организует работу хозяйства и несёт риск неурожая. Найдите в приведённом ниже списке факторные доходы, которые возникают у участников этой ситуации, и запишите цифры, под которыми они указаны.</p>
+      <div class="cols2" style="margin-top:4px">
+        <ul class="opts">
+          <li><b class="o">1)</b> выручка от продажи зерна</li>
+          <li><b class="o">2)</b> рента, которую получает сосед за пашню</li>
+          <li><b class="o">3)</b> заработная плата механизаторов</li>
+        </ul>
+        <ul class="opts">
+          <li><b class="o">4)</b> налог на землю, который уплачивает сосед</li>
+          <li><b class="o">5)</b> процент, который получает банк за предоставленный кредит</li>
+          <li><b class="o">6)</b> прибыль Сергея, если выручка превысит все издержки</li>
+        </ul>
+      </div>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span><span class="blank digits" data-name="a" data-comb="6" data-size="13" style="--n:6"></span></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span><span class="blank digits" data-name="b" data-comb="6" data-size="13" style="--n:6"></span></div>
+      </div>
+      <div class="row" style="gap:10px; align-items:center; margin-top:8px"><span class="why-line nowrap">Самая коварная позиция — №</span><span class="box" data-name="hard_n"></span><span class="why-line nowrap">— это (не) факторный доход, потому что:</span></div>
+      <div class="ans" data-lines="1" data-name="hard_why" style="margin-top:4px"></div>
+    </div>
+
+
+
+
+
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Как оценивают на ЕГЭ</span>
+      № 1 — 1 балл только за обе цифры, порядок не важен. № 5 и № 7 — 2 балла; одна лишняя, пропущенная или неверная цифра — 1 балл. № 6 — 2 балла; ошибка в одной позиции — 1 балл. <b>На тренировке баллы — подсказка, где ещё есть пробел, а не отметка.</b>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 3 ======================================== -->
+<section class="page">
+  <div class="body" data-task="3">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/warning.png" alt=""></div>
+      <div><div class="k">Блок 3</div><div class="t">Экзаменационные ловушки</div></div>
+      <div class="meta"><span class="min">6 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--dark"><img src="../../../../design-system/icons/fluent-3d/warning.png" alt="">Экзаменационная ловушка</span>
+      <span class="fmt-row"><span class="fmt" data-f="solo"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span>
+    </div>
+    <p class="lead">Так выглядят <b>неверные</b> суждения в заданиях № 5–7. Найдите ошибку, исправьте суждение и сформулируйте короткое правило, которое убережёт вас на экзамене.</p>
+
+    <table class="tbl trap">
+      <tr><th style="width:30px" class="c">№</th><th style="width:32%">Суждение с ловушкой</th><th>Как верно</th><th style="width:28%">Моё правило</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td>Бесплатная городская библиотека — пример свободного блага.</td><td class="in"><span class="cell tall" data-name="l1_fix" data-tip="Ловушка 1: как верно" style="height:62px"></span></td><td class="in"><span class="cell tall" data-name="l1_rule" data-tip="Ловушка 1: моё правило" style="height:62px"></span></td></tr>
+      <tr><td class="c"><span class="n">2</span></td><td>Капитал как фактор производства — это деньги, которыми располагает фирма.</td><td class="in"><span class="cell tall" data-name="l2_fix" data-tip="Ловушка 2: как верно" style="height:62px"></span></td><td class="in"><span class="cell tall" data-name="l2_rule" data-tip="Ловушка 2: моё правило" style="height:62px"></span></td></tr>
+      <tr><td class="c"><span class="n">3</span></td><td>Доставка товаров со склада в магазины относится к стадии обмена.</td><td class="in"><span class="cell tall" data-name="l3_fix" data-tip="Ловушка 3: как верно" style="height:62px"></span></td><td class="in"><span class="cell tall" data-name="l3_rule" data-tip="Ловушка 3: моё правило" style="height:62px"></span></td></tr>
+      <tr><td class="c"><span class="n">4</span></td><td>Альтернативная стоимость выбора — это сумма всех вариантов, от которых пришлось отказаться.</td><td class="in"><span class="cell tall" data-name="l4_fix" data-tip="Ловушка 4: как верно" style="height:62px"></span></td><td class="in"><span class="cell tall" data-name="l4_rule" data-tip="Ловушка 4: моё правило" style="height:62px"></span></td></tr>
+    </table>
+    <p class="small muted">Ещё пять ловушек — в резерве, Р6 (с. 19).</p>
+
+    <div class="card card--lime">
+      <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/light-bulb.png" alt=""><h4>Четыре фактора или пять? Базовая и расширенная классификации</h4></div>
+      <p class="small">В конспекте пять факторов производства, в этой тетради — четыре. Ошибки здесь нет: это классификации разной подробности.</p>
+      <div class="grid2" style="gap:12px; margin-top:7px">
+        <div class="example"><b>Базовая классификация</b> — для заданий «фактор → доход»: земля → рента, труд → заработная плата, капитал → процент, предпринимательские способности → прибыль. Именно эти пары нужны в № 1, 5–7, 22.</div>
+        <div class="example"><b>Расширенные классификации</b> выделяют и <b>информацию (знания)</b> как самостоятельный фактор. Это научно корректно: в демоверсии ЕГЭ 2027 «возрастание роли знаний и информации как фактора производства» — верный признак постиндустриального общества.</div>
+      </div>
+      <p class="small" style="margin-top:7px"><b>Вывод для экзамена:</b> суждение «информация — фактор производства» не считайте ошибкой. Но у дохода от информации нет общепринятого названия — не называйте его рентой или процентом.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 4 (1): стратегия + текст ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/scroll.png" alt=""></div>
+      <div><div class="k">Блок 4 · главный</div><div class="t">Работа с текстом</div></div>
+      <div class="meta"><span class="min">23 мин</span></div>
+    </div>
+    <div class="card card--lav" style="padding:11px 16px">
+      <div class="row" style="align-items:center; gap:12px">
+        <span class="rubric rubric--purple"><img src="../../../../design-system/icons/fluent-3d/scroll.png" alt="">Работаем с текстом</span>
+        <b style="font-size:13px">Стратегия: сначала задания, потом текст</b>
+      </div>
+      <ol class="steps" style="margin-top:9px; gap:6px 20px">
+        <li data-n="1">Прочитайте задания 17–20 (с. 7–9) и решите, что искать.</li>
+        <li data-n="2">Читайте с разметкой: <span class="mk mk--u">17</span> подчеркните ответы на № 17; <span class="mk mk--o">18</span> обведите понятия для № 18; <span class="mk mk--b">19</span> выделите то, о чём № 19–20.</li>
+        <li data-n="3">№ 17 — <b>только из текста</b>, можно цитатой. № 18–20 — <b>из своих знаний</b>: текст лишь задаёт тему.</li>
+        <li data-n="4">Пишите ровно столько позиций, сколько просят. В PDF используйте «Выделение» и «Подчёркивание» просмотрщика.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="row" style="align-items:center; gap:10px; margin-bottom:8px">
+        <b style="font-size:13px">Прочитайте текст и выполните задания 17–20.</b>
+        <span class="right" style="margin-left:auto"><span class="tag tag--res">Авторский текст</span></span>
+      </div>
+      <div class="exam-text">
+        <p>Слово «экономика» употребляется в двух основных значениях. Во-первых, так называют хозяйство — систему, в которой люди создают и используют блага для удовлетворения своих потребностей. Хозяйство можно рассматривать в разных масштабах: от домашнего хозяйства семьи и отдельного предприятия до экономики страны и мирового хозяйства. Во-вторых, экономикой называют науку, которая изучает, как люди, фирмы и государство делают выбор в условиях ограниченности ресурсов. Для этого она использует разнообразные методы научного познания. В зависимости от масштаба изучаемых явлений в экономической науке выделяют микроэкономику и макроэкономику; особо рассматривается мировая экономика.</p>
+        <p>Хозяйственная деятельность проходит четыре взаимосвязанные стадии: производство, распределение, обмен и потребление. В производстве создаются блага. Распределение определяет, какую долю созданного получит каждый участник. Благодаря обмену люди получают то, что сами не производят. Потребление завершает цикл: ради удовлетворения потребностей ведётся вся хозяйственная деятельность. Сбой на любой стадии сказывается на остальных.</p>
+        <p>Для производства благ необходимы факторы производства: земля, труд, капитал и предпринимательские способности. Владельцы факторов получают за их использование факторные доходы. Основные участники хозяйственной жизни — домохозяйства, фирмы и государство — связаны между собой потоками ресурсов, благ и денег.</p>
+        <p>Основная проблема экономики — ограниченность ресурсов по отношению к потребностям людей, которые постоянно растут. Поэтому любое общество вынуждено решать три главных вопроса: что производить, как производить и для кого производить. Каждый выбор имеет свою цену. Экономисты называют её альтернативной стоимостью — ценностью лучшей из возможностей, от которых пришлось отказаться. Учёт альтернативной стоимости позволяет принимать более рациональные решения и семье, и фирме, и государству.</p>
+        <p>Экономика — материальная основа жизни общества. Она тесно связана с другими сферами общественной жизни — социальной, политической и духовной. От состояния хозяйства зависят уровень жизни граждан и возможности государства финансировать образование, здравоохранение, культуру и оборону. В свою очередь, политические решения, достижения науки, ценности и традиции людей влияют на развитие экономики.</p>
+        <p class="sign">(Авторский текст, составлен для рабочей тетради)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 4 (2): 17, 18 ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="4_17">
+      <div class="task-head"><span class="no">4.1</span><h3>Ответы из текста</h3><span class="right"><span class="kim"><b>№ 17</b><span>2 балла</span></span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead" style="margin-top:6px">Какие два значения имеет слово «экономика»? Что авторы называют основной проблемой экономики? Какие главные вопросы вынуждено решать любое общество?<br><i>(Ответы на все вопросы даются только с опорой на текст.)</i></p>
+      <div class="stack" style="margin-top:8px">
+        <div><div class="ans-label">1) Два значения</div><div class="ans" data-lines="2" data-name="q1"></div></div>
+        <div><div class="ans-label">2) Основная проблема экономики</div><div class="ans" data-lines="2" data-name="q2"></div></div>
+        <div><div class="ans-label">3) Главные вопросы</div><div class="ans" data-lines="1" data-name="q3"></div></div>
+      </div>
+    </div>
+
+    <div class="card" data-task="4_18">
+      <div class="task-head"><span class="no">4.2</span><h3>Понятия текста</h3><span class="right"><span class="kim"><b>№ 18</b><span>2 балла</span></span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead" style="margin-top:6px">В тексте упомянуты ключевые понятия социально-гуманитарных наук. Используя обществоведческие знания,<br>– укажите не менее трёх методов экономической науки;<br>– объясните связь любой упомянутой в тексте стадии экономической деятельности с любой другой стадией. <i>(Объяснение может быть дано в одном или нескольких распространённых предложениях.)</i></p>
+      <div class="stack" style="margin-top:8px">
+        <div><div class="ans-label">Методы экономической науки</div><div class="ans" data-lines="1" data-name="m"></div></div>
+        <div><div class="ans-label">Связь стадий: какая стадия → с какой → почему (механизм)</div><div class="ans" data-lines="4" data-name="link"></div></div>
+      </div>
+      <div class="after" style="margin-top:10px"><div class="ans-label">После разбора: что исправить или добавить</div><div class="ans" data-lines="2" data-name="fix"></div></div>
+    </div>
+
+    <div class="note note--purple">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/link.png" alt="">Как объяснить связь</span>
+      <p class="small">Перечислить стадии по порядку — <b>не</b> объяснение. Формула: «<b>А</b> влияет на <b>Б</b>, потому что… Если <b>А</b> нарушается / меняется, то <b>Б</b>…». Проверка: можно ли задать к вашему ответу вопрос «почему?» и получить в нём же ответ?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 4 (3): 19 ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="4_19">
+      <div class="task-head"><span class="no">4.3</span><h3>Примеры из жизни России</h3><span class="right"><span class="kim"><b>№ 19</b><span>3 балла</span></span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead" style="margin-top:6px">Используя обществоведческие знания и факты общественной жизни Российской Федерации, приведите примеры, иллюстрирующие использование трёх любых из упомянутых в тексте факторов производства в деятельности российских предприятий. <i>(В каждом случае сначала назовите фактор производства, затем приведите соответствующий пример. Каждый пример должен быть сформулирован развёрнуто и отражать реалии современного российского общества.)</i></p>
+      <div class="example" style="margin-top:8px"><b>Формула примера:</b> <span class="accent">КТО</span> (конкретное предприятие, где) + <span class="accent">ЧТО ДЕЛАЕТ</span> (конкретное действие) + <span class="accent">КАК ЗДЕСЬ ИСПОЛЬЗУЕТСЯ ФАКТОР</span>. Проверка: можно ли это сфотографировать?</div>
+      <div class="stack" style="margin-top:8px">
+        <div><div class="ans-label">1) Фактор: <span class="blank" data-name="f1" style="width:200px"></span> Пример:</div><div class="ans" data-lines="3" data-name="e1"></div></div>
+        <div><div class="ans-label">2) Фактор: <span class="blank" data-name="f2" style="width:200px"></span> Пример:</div><div class="ans" data-lines="3" data-name="e2"></div></div>
+        <div><div class="ans-label">3) Фактор: <span class="blank" data-name="f3" style="width:200px"></span> Пример:</div><div class="ans" data-lines="3" data-name="e3"></div></div>
+      </div>
+      <div class="after" style="margin-top:10px"><div class="ans-label">После разбора: пример, который я переписываю точнее</div><div class="ans" data-lines="3" data-name="fix"></div></div>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card card--flat" style="border-style:dashed; border-color:var(--ink-3)">
+        <div class="label">Это не пример</div>
+        <p class="small">«Труд — это деятельность человека по созданию благ» — определение.<br>«Фирма использует капитал для производства» — общая фраза: кто? что именно?</p>
+      </div>
+      <div class="card card--lime card--flat">
+        <div class="label">Это пример</div>
+        <p class="small">«Хлебозавод в Твери купил новую печь и линию упаковки и стал выпускать больше хлеба» — капитал: конкретное предприятие, действие, результат.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 4 (4): 20 ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="4_20">
+      <div class="task-head"><span class="no">4.4</span><h3>Три последствия</h3><span class="right"><span class="kim"><b>№ 20</b><span>3 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Авторы утверждают, что учёт альтернативной стоимости позволяет принимать более рациональные решения. Используя обществоведческие знания, сформулируйте суждения о трёх различных позитивных последствиях учёта альтернативной стоимости при принятии экономических решений. <i>(Каждое суждение должно быть сформулировано как распространённое предложение.)</i></p>
+      <div class="attempt" style="margin-top:9px; display:block">
+        <p class="q" style="margin-bottom:6px"><span class="fmt" data-f="group" style="margin-right:8px"></span>На занятии: план из ключевых слов. Три последствия — <b>для трёх разных субъектов</b>.</p>
+        <div class="grid3" style="gap:10px">
+          <div><div class="ans-label">Семья</div><span class="cell tall" data-name="p1" style="height:50px"></span></div>
+          <div><div class="ans-label">Фирма</div><span class="cell tall" data-name="p2" style="height:50px"></span></div>
+          <div><div class="ans-label">Государство</div><span class="cell tall" data-name="p3" style="height:50px"></span></div>
+        </div>
+      </div>
+      <p class="q" style="margin-top:12px"><span class="fmt" data-f="solo" style="margin-right:8px"></span>Полный ответ (в гибкое время или дома):</p>
+      <div class="stack" style="margin-top:6px">
+        <div><div class="ans-label">1)</div><div class="ans" data-lines="4" data-name="j1"></div></div>
+        <div><div class="ans-label">2)</div><div class="ans" data-lines="4" data-name="j2"></div></div>
+        <div><div class="ans-label">3)</div><div class="ans" data-lines="4" data-name="j3"></div></div>
+      </div>
+    </div>
+
+    <div class="note note--purple">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt="">Проверьте себя по критериям</span>
+      <div class="chk" style="margin-top:2px">
+        <span class="sq"></span><span>Каждое суждение — <b>распространённое предложение</b>, а не слово или словосочетание.</span>
+        <span class="sq"></span><span>Последствия <b>разные</b>, а не одно и то же другими словами.</span>
+        <span class="sq"></span><span>Это <b>последствие</b> (что меняется к лучшему), а не определение альтернативной стоимости.</span>
+        <span class="sq"></span><span>Суждений <b>ровно три</b>: лишнее ошибочное снижает балл.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 5 (1): анатомия № 25 ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/pencil.png" alt=""></div>
+      <div><div class="k">Блок 5</div><div class="t">Задания с развёрнутым ответом</div></div>
+      <div class="meta"><span class="min">15 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--lime"><img src="../../../../design-system/icons/fluent-3d/pencil.png" alt="">Пишем на максимум</span>
+      <span class="kim"><b>№ 25</b><span>6 баллов</span></span>
+      <span class="small muted">Шаг 1 — разбираем устройство ответа · шаг 2 — пишем вместе · шаг 3 — пишем сами</span>
+    </div>
+
+    <div class="task-head"><span class="no">Шаг 1</span><h3>Анатомия ответа на 6 баллов</h3><span class="right"><span class="fmt" data-f="teacher"></span></span></div>
+    <table class="tbl">
+      <tr><th style="width:24%">Часть задания</th><th>Что требуется</th><th class="c" style="width:58px">Баллы</th><th style="width:31%">Как не потерять</th></tr>
+      <tr><td><b>1) Обоснование</b></td><td>Несколько <b>связанных</b> распространённых предложений с опорой на обществоведческие знания; причинно-следственные связи</td><td class="c"><b class="accent">2</b></td><td>Одно предложение — 0. Цепочка <b>Т → П → М → С</b></td></tr>
+      <tr><td><b>2) Ответ на вопрос</b></td><td>Нужное число позиций, <b>в явном виде</b>, отдельным пунктом</td><td class="c"><b class="accent">1</b></td><td>Ответ, растворённый в обосновании, не засчитают</td></tr>
+      <tr><td><b>3) Примеры</b></td><td>По одному развёрнутому примеру к <b>каждой</b> позиции из п. 2</td><td class="c"><b class="accent">3</b></td><td>Лишний ошибочный пример снижает балл</td></tr>
+    </table>
+
+    <div class="card card--lav" data-task="5_1">
+      <div class="label">Образец обоснования · подпишите над частями: Т — тезис, П — причина, М — механизм, С — следствие</div>
+      <p class="small" style="margin-top:4px"><b>Задание:</b> обоснуйте, почему экономику называют материальной основой жизни общества.</p>
+      <p style="margin-top:8px; font-size:12.6px; line-height:1.9">Экономика создаёт материальные блага и услуги, без которых невозможна жизнь людей: продукты питания, жильё, одежду, транспорт. Фирмы и граждане, участвующие в хозяйственной деятельности, платят налоги, и <u>за счёт этих поступлений</u> формируется государственный бюджет, из которого финансируются школы, больницы, учреждения культуры и армия. <u>Поэтому</u> от состояния экономики зависят возможности общества и государства решать задачи в социальной, политической и духовной сферах.</p>
+      <p class="small" style="margin-top:6px">Найдите и подчеркните ещё связки: <i>поскольку, поэтому, за счёт этого, в результате, следовательно, если… то…</i></p>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card">
+        <div class="label">Лестница «почему»</div>
+        <p class="small">Напишите тезис и спросите себя «почему?». Ответ — следующее предложение. Спросите ещё раз. Три ступени дают причинно-следственную цепочку, а не одно предложение.</p>
+      </div>
+      <div class="card">
+        <div class="label">Проверка требований</div>
+        <p class="small">Обведите в условии глаголы (<b>обоснуйте, назовите, приведите</b>), подчеркните число позиций и ограничения (<b>развёрнуто, с опорой на знания, каждого</b>). Каждое требование — отдельный пункт ответа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 5 (2): совместно ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="5_2">
+      <div class="task-head"><span class="no">Шаг 2</span><h3>Пишем вместе</h3><span class="right"><span class="kim"><b>№ 25</b><span>6 баллов</span></span><span class="fmt" data-f="group"></span></span></div>
+      <p class="lead" style="margin-top:6px">Используя обществоведческие знания, факты общественной жизни и личный социальный опыт, выполните задания, ответьте на вопрос.</p>
+      <p class="lead" style="margin-top:4px">1) Обоснуйте, почему ограниченность ресурсов делает экономический выбор неизбежным для любого общества. <i>(Обоснование должно быть дано с опорой на обществоведческие знания в нескольких связанных между собой распространённых предложениях, раскрывать причинно-следственные связи.)</i></p>
+      <p class="lead" style="margin-top:4px">2) Какие главные вопросы экономики вынуждено решать любое общество? <i>(Назовите три вопроса.)</i></p>
+      <p class="lead" style="margin-top:4px">3) Приведите по одному примеру, иллюстрирующему решение каждого из названных вами в п. 2 вопросов в экономике современной России. <i>(Каждый пример должен быть сформулирован развёрнуто.)</i></p>
+      <div class="stack" style="margin-top:10px">
+        <div><div class="ans-label">1) Обоснование (Т → П → М → С)</div><div class="ans" data-lines="8" data-name="o"></div></div>
+        <div><div class="ans-label">2) Ответ на вопрос</div><div class="ans" data-lines="2" data-name="v"></div></div>
+        <div><div class="ans-label">3) Примеры: вопрос → пример</div><div class="ans" data-lines="9" data-name="p"></div></div>
+      </div>
+    </div>
+    <p class="small muted">Ответ пишем всей группой: каждый предлагает по одному предложению, преподаватель записывает на общем экране. Перенесите итоговый текст сюда.</p>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 5 (3): сам ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="5_3">
+      <div class="task-head"><span class="no">Шаг 3</span><h3>Пишем сами</h3><span class="right"><span class="kim"><b>№ 25</b><span>6 баллов</span></span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead" style="margin-top:6px">1) Обоснуйте, почему для производства любого блага необходимо соединение нескольких факторов производства. <i>(Обоснование должно быть дано с опорой на обществоведческие знания в нескольких связанных между собой распространённых предложениях, раскрывать причинно-следственные связи.)</i></p>
+      <p class="lead" style="margin-top:4px">2) Какие доходы получают владельцы факторов производства? <i>(Назовите любые три факторных дохода, указав, за какой фактор получен каждый из них.)</i></p>
+      <p class="lead" style="margin-top:4px">3) Приведите по одному примеру, иллюстрирующему получение каждого из названных вами в п. 2 доходов. <i>(Каждый пример должен быть сформулирован развёрнуто.)</i></p>
+      <div class="stack" style="margin-top:10px">
+        <div><div class="ans-label">1) Обоснование — на занятии</div><div class="ans" data-lines="7" data-name="o"></div></div>
+        <div><div class="ans-label">2) Ответ на вопрос — на занятии</div><div class="ans" data-lines="2" data-name="v"></div></div>
+        <div><div class="ans-label">3) Примеры — на занятии или дома</div><div class="ans" data-lines="8" data-name="p"></div></div>
+      </div>
+    </div>
+    <div class="note note--purple">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt="">Самопроверка по критериям</span>
+      <div class="chk" style="margin-top:2px">
+        <span class="sq"></span><span>Обоснование — не меньше трёх связанных предложений; есть «потому что / поэтому».</span>
+        <span class="sq"></span><span>В п. 2 названы <b>доходы</b> (не факторы) и для каждого — фактор.</span>
+        <span class="sq"></span><span>Каждый пример — кто, что сделал, какой доход получил. Примеров ровно три.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 6 (1) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt=""></div>
+      <div><div class="k">Блок 6</div><div class="t">Станьте экспертом ЕГЭ</div></div>
+      <div class="meta"><span class="min">8 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--purple"><img src="../../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt="">Станьте экспертом ЕГЭ</span>
+      <span class="fmt-row"><span class="fmt" data-f="solo"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span>
+      <span class="small muted">Оцените ответ по критериям → покажите балл одновременно → обсудите расхождения → исправьте.</span>
+    </div>
+    <p class="src">Ответы ниже составлены автором и содержат типичные ошибки. Это не работы реальных учеников.</p>
+
+    <div class="card" data-task="6_1">
+      <div class="task-head"><span class="no">6.1</span><h3>Ответ на задание 4.3</h3><span class="right"><span class="kim"><b>№ 19</b><span>до 3 баллов</span></span></span></div>
+      <div class="example" style="margin-top:8px; font-family:var(--hand); font-size:17px; line-height:1.3; color:var(--ink)">
+        1) Труд — это деятельность человека по созданию благ, в которой используются его физические и умственные способности.<br>
+        2) Земля: сельскохозяйственное предприятие в Краснодарском крае засевает арендованные поля пшеницей и после уборки продаёт зерно мукомольным заводам.<br>
+        3) Капитал: фирма использует капитал, чтобы производить свою продукцию.
+      </div>
+      <table class="tbl crit" style="margin-top:10px; box-shadow:none">
+        <tr><th>Критерий (по демоверсии ЕГЭ 2027)</th><th class="c" style="width:46px">Баллы</th></tr>
+        <tr><td>Правильно названы три фактора, проиллюстрировано примерами использование каждого</td><td class="pts">3</td></tr>
+        <tr><td>Правильно названы два-три фактора, проиллюстрировано примерами только два из них</td><td class="pts">2</td></tr>
+        <tr><td>Правильно назван(ы) один–три фактора, проиллюстрирован примером только один</td><td class="pts">1</td></tr>
+        <tr><td>Иные ситуации. Засчитываются только развёрнутые примеры; отдельные слова и словосочетания не засчитываются</td><td class="pts">0</td></tr>
+      </table>
+      <div class="row" style="gap:16px; margin-top:10px; align-items:center">
+        <div class="answer-line"><span class="lbl">Мой балл</span><span class="box" data-name="score"></span></div>
+        <div class="answer-line" style="flex:1"><span>Почему:</span><span class="blank" data-name="why" style="flex:1"></span></div>
+      </div>
+      <div class="after" style="margin-top:10px"><div class="ans-label">Исправьте пункты 1 и 3 так, чтобы получить 3 балла</div><div class="ans" data-lines="7" data-name="fix"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 6 (2) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="6_2">
+      <div class="task-head"><span class="no">6.2</span><h3>Ответ на задание шага 2</h3><span class="right"><span class="kim"><b>№ 25</b><span>до 6 баллов</span></span></span></div>
+      <div class="example" style="margin-top:8px; font-family:var(--hand); font-size:17px; line-height:1.3; color:var(--ink)">
+        1) Ресурсы ограничены, поэтому любому человеку приходится делать выбор.<br>
+        2) Что производить, как производить, для кого производить.<br>
+        3) Что производить: фирма решает, что ей производить. Как производить: российский завод заменил часть ручного труда роботизированной линией, чтобы снизить издержки. Для кого производить: государство выплачивает единое пособие семьям с низкими доходами, и часть благ общества достаётся этим семьям. Ещё пример для кого производить: магазин решает, как расставить товары на полках.
+      </div>
+      <table class="tbl crit" style="margin-top:10px; box-shadow:none">
+        <tr><th style="width:60px">Критерий</th><th>Кратко (по демоверсии ЕГЭ 2027)</th><th class="c" style="width:74px">Мой балл</th></tr>
+        <tr><td><b>25.1</b></td><td>2 — корректное обоснование в нескольких распространённых предложениях, раскрыты причинно-следственные связи; 1 — в целом корректное, с неточностями или не полностью раскрывает связи; 0 — одно предложение или словосочетание, бытовой уровень</td><td class="c"><span class="box" data-name="s1"></span></td></tr>
+        <tr><td><b>25.2</b></td><td>1 — указано нужное число позиций, нет неверных; 0 — иначе, в том числе если ответ не выделен как самостоятельный элемент</td><td class="c"><span class="box" data-name="s2"></span></td></tr>
+        <tr><td><b>25.3</b></td><td>3 — три верных примера без лишних ошибочных; 2 — два верных без лишних ошибочных; 1 — один верный пример ИЛИ два-три верных при наличии лишних ошибочных; 0 — иное</td><td class="c"><span class="box" data-name="s3"></span></td></tr>
+      </table>
+      <p class="why-line" style="margin-top:8px">Какие ошибки вы нашли? <span class="blank" data-name="err" style="width:calc(100% - 168px)"></span></p>
+      <div class="after" style="margin-top:10px"><div class="ans-label">Перепишите обоснование (п. 1) на 2 балла и замените первый пример</div><div class="ans" data-lines="6" data-name="fix"></div></div>
+    </div>
+
+    <div class="card card--lime">
+      <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/warning.png" alt=""><h4>Шесть ошибок, которые стоят баллов</h4></div>
+      <div class="grid2" style="gap:5px 20px">
+        <p class="small"><b>Определение вместо примера</b> — пример должен показать случай, а не объяснить слово.</p>
+        <p class="small"><b>Недостаточная конкретность</b> — нет субъекта, действия, места.</p>
+        <p class="small"><b>Тавтология</b> — пример повторяет вопрос своими словами.</p>
+        <p class="small"><b>Неполная причинно-следственная связь</b> — «поэтому» без «почему».</p>
+        <p class="small"><b>Смешение понятий</b> — стадия вместо метода, фактор вместо дохода.</p>
+        <p class="small"><b>Игнорирование требований</b> — лишние позиции, одно предложение вместо нескольких.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 7 ======================================== -->
+<section class="page">
+  <div class="body" data-task="7">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/brain.png" alt=""></div>
+      <div><div class="k">Блок 7</div><div class="t">Запомните навсегда</div></div>
+      <div class="meta"><span class="min">4 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--dark"><img src="../../../../design-system/icons/fluent-3d/brain.png" alt="">Запомните навсегда</span>
+      <span class="small muted">Не перечитывайте — восстанавливайте. Закройте правую часть карточек и проверьте себя.</span>
+    </div>
+
+    <div class="task-head"><span class="no">7.1</span><h3>Смысловые пары «фактор → доход»</h3></div>
+    <div class="grid2" style="gap:12px 16px">
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/sheaf-of-rice.png" alt="" style="width:34px"><b>ЗЕМЛЯ</b></div><div class="small"><b>→ РЕНТА.</b> Землю сдают в <b>а-РЕНД-у</b>: «аренда» и «рента» — слова одного корня.</div></div>
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/briefcase.png" alt="" style="width:34px"><b>ТРУД</b></div><div class="small"><b>→ ЗАРАБОТНАЯ ПЛАТА.</b> «За-РАБОТ-ная»: плата за работу.</div></div>
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/factory.png" alt="" style="width:34px"><b>КАПИТАЛ</b></div><div class="small"><b>→ ПРОЦЕНТ.</b> Станок покупают в кредит — «под процент».</div></div>
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/light-bulb.png" alt="" style="width:34px"><b style="line-height:1.15; font-size:10.5px">ПРЕДПРИНИМАТЕЛЬСКИЕ<br>СПОСОБНОСТИ</b></div><div class="small"><b>→ ПРИБЫЛЬ.</b> «Предприниматель — прибыль»: две «П». И риск: прибыли может не быть.</div></div>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card">
+        <div class="task-head"><span class="no">7.2</span><h3 style="font-size:15px">Стадии: «ПРОП»</h3></div>
+        <p class="small" style="margin-top:4px"><b class="accent">П</b>роизводство → <b class="accent">Р</b>аспределение → <b class="accent">О</b>бмен → <b class="accent">П</b>отребление: «без ПРОПуска стадий». Вопрос-фильтр к любому примеру:</p>
+        <table class="tbl" style="margin-top:6px; box-shadow:none; font-size:11px">
+          <tr><td>Создают благо, в том числе везут его?</td><td class="in" style="width:96px"><span class="cell" data-name="p1"></span></td></tr>
+          <tr><td>Делят созданный доход?</td><td class="in"><span class="cell" data-name="p2"></span></td></tr>
+          <tr><td>Сменился собственник?</td><td class="in"><span class="cell" data-name="p3"></span></td></tr>
+          <tr><td>Используют для себя?</td><td class="in"><span class="cell" data-name="p4"></span></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="task-head"><span class="no">7.3</span><h3 style="font-size:15px">Близнецы, но не одно и то же</h3></div>
+        <p class="small" style="margin-top:4px">Одним словом — чем отличаются?</p>
+        <table class="tbl" style="margin-top:6px; box-shadow:none; font-size:11px">
+          <tr><td>свободное ≠ бесплатное</td><td class="in" style="width:118px"><span class="cell" data-name="t1"></span></td></tr>
+          <tr><td>станок ≠ деньги на станок</td><td class="in"><span class="cell" data-name="t2"></span></td></tr>
+          <tr><td>выручка ≠ прибыль</td><td class="in"><span class="cell" data-name="t3"></span></td></tr>
+          <tr><td>подорожала гречка ≠ инфляция</td><td class="in"><span class="cell" data-name="t4"></span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card--lav">
+      <div class="task-head"><span class="no">7.4</span><h3 style="font-size:15px">Восстановите схему по памяти</h3><span class="right"><span class="tag">через 70 минут после блока 1</span></span></div>
+      <div class="grid3" style="gap:10px; margin-top:8px">
+        <div><div class="ans-label">Экономика: два значения</div><span class="cell tall" data-name="c1"></span></div>
+        <div><div class="ans-label">Проблема → выбор → цена выбора</div><span class="cell tall" data-name="c2"></span></div>
+        <div><div class="ans-label">Субъекты экономики</div><span class="cell tall" data-name="c3"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="task-head"><span class="no">7.5</span><h3 style="font-size:15px">Свой пример — свой якорь</h3></div>
+      <p class="small" style="margin-top:4px">Собственный пример запоминается лучше чужого. Не берите примеры из тетради.</p>
+      <div class="grid3" style="gap:10px; margin-top:6px">
+        <div><div class="ans-label">Свободное благо — и когда оно перестаёт быть свободным</div><span class="cell tall" data-name="o1" style="height:38px"></span></div>
+        <div><div class="ans-label">Экономическое благо, бесплатное для меня</div><span class="cell tall" data-name="o2" style="height:38px"></span></div>
+        <div><div class="ans-label">Факторный доход в моём окружении: кто, за что</div><span class="cell tall" data-name="o3" style="height:38px"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 8 (1): контрольная точка ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt=""></div>
+      <div><div class="k">Блок 8</div><div class="t">Итоги</div></div>
+      <div class="meta"><span class="min">6 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--lime"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt="">Контрольная точка</span>
+      <span class="fmt" data-f="solo"></span>
+      <span class="small muted">4 минуты, полностью самостоятельно, без конспекта и обсуждения. Ключ — после сдачи.</span>
+    </div>
+
+    <div class="card" data-task="8_1">
+      <div class="task-head"><span class="no">К1</span><h3 style="font-size:15px">Лишние в ряду</h3><span class="right"><span class="kim"><b>№ 1</b><span>1 балл</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Все термины, за исключением двух, относятся к факторным доходам: 1) рента; 2) выручка; 3) заработная плата; 4) процент; 5) налог; 6) прибыль. Найдите два термина, «выпадающих» из общего ряда.</p>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="2" data-size="13" style="--n:2"></span></div>
+    </div>
+
+    <div class="card" data-task="8_2">
+      <div class="task-head"><span class="no">К2</span><h3 style="font-size:15px">Факторы и доходы</h3><span class="right"><span class="kim"><b>№ 5</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Выберите верные суждения о факторах производства и факторных доходах.</p>
+      <ul class="opts">
+        <li><b class="o">1)</b> Денежные средства на счёте фирмы непосредственно участвуют в производстве и поэтому относятся к физическому капиталу.</li>
+        <li><b class="o">2)</b> Природные ресурсы становятся фактором производства, когда их вовлекают в производство.</li>
+        <li><b class="o">3)</b> Предпринимательские способности проявляются в соединении факторов производства, внедрении новшеств и готовности принять на себя риск.</li>
+        <li><b class="o">4)</b> Владелец любого фактора производства гарантированно получает факторный доход независимо от результатов деятельности фирмы.</li>
+        <li><b class="o">5)</b> Доход владельца земли как фактора производства называется рентой.</li>
+      </ul>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="5" data-size="13" style="--n:5"></span></div>
+    </div>
+
+    <div class="card" data-task="8_3">
+      <div class="task-head"><span class="no">К3</span><h3 style="font-size:15px">Путь молока</h3><span class="right"><span class="kim"><b>№ 6</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Установите соответствие между примерами и стадиями экономической деятельности: к каждой позиции, данной в первом столбце, подберите соответствующую позицию из второго столбца.</p>
+      <div class="row" style="gap:20px; margin-top:4px">
+        <ul class="opts" style="flex:1.8">
+          <li><b class="o">А)</b> транспортная компания доставила партию молока с завода в магазины</li>
+          <li><b class="o">Б)</b> покупатель расплатился картой за пакет молока</li>
+          <li><b class="o">В)</b> часть выручки молокозавода перечислена в бюджет в виде налога</li>
+          <li><b class="o">Г)</b> семья выпила молоко за завтраком</li>
+          <li><b class="o">Д)</b> молокозавод начислил технологам премию по итогам квартала</li>
+        </ul>
+        <ul class="opts" style="flex:1"><li><b class="o">1)</b> производство</li><li><b class="o">2)</b> распределение</li><li><b class="o">3)</b> обмен</li><li><b class="o">4)</b> потребление</li></ul>
+      </div>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span>
+        <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="m1"></span></td><td><span class="box" data-name="m2"></span></td><td><span class="box" data-name="m3"></span></td><td><span class="box" data-name="m4"></span></td><td><span class="box" data-name="m5"></span></td></tr></table></div>
+    </div>
+
+    <div class="row" data-task="8_res" style="gap:14px; align-items:center">
+      <div class="answer-line"><span class="lbl" style="min-width:0">Мой результат после проверки</span><span class="box" data-name="pts" data-tip="Контрольная точка: мой результат из 5"></span><span>из 5</span></div>
+      <div class="answer-line" style="flex:1"><span>Что повторить:</span><span class="blank" data-name="repeat" data-tip="Контрольная точка: что повторить" style="flex:1"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== БЛОК 8 (2): банки ======================================== -->
+<section class="page">
+  <div class="body" data-task="8_4">
+    <div class="card">
+      <div class="row" style="align-items:center; gap:12px; margin-bottom:8px"><span class="rubric rubric--purple"><img src="../../../../design-system/icons/fluent-3d/spiral-notepad.png" alt="">Мой банк примеров</span><span class="small muted">Развёрнутые примеры из жизни России — пригодятся в № 19, 22, 25.</span></div>
+      <table class="tbl" style="box-shadow:none">
+        <tr><th style="width:30%">Понятие</th><th>Мой пример: кто, что сделал, результат</th></tr>
+        <tr><td>Факторный доход: <span class="blank" data-name="b1n" data-tip="Мой банк примеров: понятие 1" style="width:90px"></span></td><td class="in"><span class="cell tall" data-name="b1" data-tip="Мой банк примеров: пример 1"></span></td></tr>
+        <tr><td>Альтернативная стоимость моего решения</td><td class="in"><span class="cell tall" data-name="b2" data-tip="Мой банк примеров: пример 2"></span></td></tr>
+        <tr><td>Решение одного из главных вопросов экономики</td><td class="in"><span class="cell tall" data-name="b3" data-tip="Мой банк примеров: пример 3"></span></td></tr>
+        <tr><td><span class="blank" data-name="b4n" data-tip="Мой банк примеров: понятие 4" style="width:100%"></span></td><td class="in"><span class="cell tall" data-name="b4" data-tip="Мой банк примеров: пример 4"></span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items:center; gap:12px; margin-bottom:8px"><span class="rubric rubric--dark"><img src="../../../../design-system/icons/fluent-3d/pushpin.png" alt="">Мой банк ошибок</span><span class="small muted">Ошибка, которую я сделал(а) сегодня, → правило, которое её предотвратит.</span></div>
+      <table class="tbl" style="box-shadow:none">
+        <tr><th style="width:46%">Моя ошибка</th><th>Правило</th></tr>
+        <tr><td class="in"><span class="cell tall" data-name="e1" data-tip="Мой банк ошибок: ошибка 1"></span></td><td class="in"><span class="cell tall" data-name="r1" data-tip="Мой банк ошибок: правило 1"></span></td></tr>
+        <tr><td class="in"><span class="cell tall" data-name="e2" data-tip="Мой банк ошибок: ошибка 2"></span></td><td class="in"><span class="cell tall" data-name="r2" data-tip="Мой банк ошибок: правило 2"></span></td></tr>
+        <tr><td class="in"><span class="cell tall" data-name="e3" data-tip="Мой банк ошибок: ошибка 3"></span></td><td class="in"><span class="cell tall" data-name="r3" data-tip="Мой банк ошибок: правило 3"></span></td></tr>
+      </table>
+    </div>
+
+    <div class="card card--lav">
+      <div class="label">Карта навыков · отметьте: + уверенно · ± с подсказкой · − пока ошибаюсь</div>
+      <table class="tbl" style="box-shadow:none; margin-top:6px; font-size:11.4px">
+        <tr><th>№ 1</th><th>№ 5</th><th>№ 6</th><th>№ 7</th><th>№ 17–18</th><th>№ 19–20</th><th>№ 25</th></tr>
+        <tr><td class="in"><span class="cell" data-name="k1" data-tip="Карта навыков: задание № 1" data-align="center"></span></td><td class="in"><span class="cell" data-name="k5" data-tip="Карта навыков: задание № 5" data-align="center"></span></td><td class="in"><span class="cell" data-name="k6" data-tip="Карта навыков: задание № 6" data-align="center"></span></td><td class="in"><span class="cell" data-name="k7" data-tip="Карта навыков: задание № 7" data-align="center"></span></td><td class="in"><span class="cell" data-name="k17" data-tip="Карта навыков: задания № 17–18" data-align="center"></span></td><td class="in"><span class="cell" data-name="k19" data-tip="Карта навыков: задания № 19–20" data-align="center"></span></td><td class="in"><span class="cell" data-name="k25" data-tip="Карта навыков: задание № 25" data-align="center"></span></td></tr>
+      </table>
+    </div>
+
+    <div class="card card--lime">
+      <div class="label">Домашнее задание</div>
+      <ol class="steps" style="grid-template-columns:1fr; gap:5px; margin-top:5px">
+        <li data-n="1">Практикум № 1 «Введение в экономику» на платформе learn.avdeenkov.com — через 1–2 дня после занятия.</li>
+        <li data-n="2">Допишите № 20 (с. 9) и п. 3 шага 3 (с. 12); проверьте по чек-листам.</li>
+        <li data-n="3">Одно задание из резерва по выбору преподавателя: сложный план (Р7 или Р8) или второй текст (Р11).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== РЕЗЕРВ 1: Р1–Р3 (№ 5, 6, 7) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/package.png" alt=""></div>
+      <div><div class="k">Резерв</div><div class="t">Дополнительные задания</div></div>
+      <div class="meta"><span class="tag tag--res">★ гибкое время · дома</span></div>
+    </div>
+
+    <div class="card" data-task="r1">
+      <div class="task-head"><span class="no">Р1</span><h3 style="font-size:15px">Субъекты экономики</h3><span class="right"><span class="kim"><b>№ 5</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Выберите верные суждения о субъектах экономики и рациональном поведении.</p>
+      <ul class="opts">
+        <li><b class="o">1)</b> Домохозяйства выступают собственниками факторов производства и основными потребителями благ.</li>
+        <li><b class="o">2)</b> Главная цель фирмы в рыночной экономике — получение прибыли.</li>
+        <li><b class="o">3)</b> Государство не является субъектом экономики, так как не производит товары и услуги.</li>
+        <li><b class="o">4)</b> Рациональное поведение предполагает стремление достичь наилучшего результата при имеющихся ограниченных ресурсах, сопоставляя выгоды и затраты.</li>
+        <li><b class="o">5)</b> Сбережения домохозяйств никак не связаны с инвестициями фирм.</li>
+      </ul>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="5" data-size="13" style="--n:5"></span></div>
+    </div>
+
+    <div class="card" data-task="r2">
+      <div class="task-head"><span class="no">Р2</span><h3 style="font-size:15px">Факт или оценка</h3><span class="right"><span class="kim"><b>№ 6</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Установите соответствие между суждениями и их видами: к каждой позиции, данной в первом столбце, подберите соответствующую позицию из второго столбца.</p>
+      <div class="row" style="gap:20px; margin-top:4px">
+        <ul class="opts" style="flex:2.2">
+          <li><b class="o">А)</b> «Если цена товара растёт, то при прочих равных величина спроса на него снижается».</li>
+          <li><b class="o">Б)</b> «Государство должно гарантировать каждому бесплатное высшее образование».</li>
+          <li><b class="o">В)</b> «В прошлом году объём производства в стране вырос на 2%».</li>
+          <li><b class="o">Г)</b> «Высокие налоги на прибыль несправедливы по отношению к предпринимателям».</li>
+          <li><b class="o">Д)</b> «Снижение ставок по кредитам, как правило, ведёт к росту инвестиций».</li>
+        </ul>
+        <ul class="opts" style="flex:1"><li><b class="o">1)</b> позитивное</li><li><b class="o">2)</b> нормативное</li></ul>
+      </div>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span>
+        <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="m1"></span></td><td><span class="box" data-name="m2"></span></td><td><span class="box" data-name="m3"></span></td><td><span class="box" data-name="m4"></span></td><td><span class="box" data-name="m5"></span></td></tr></table></div>
+    </div>
+
+    <div class="card" data-task="r3">
+      <div class="task-head"><span class="no">Р3</span><h3 style="font-size:15px">Выбор фермера Ивана</h3><span class="right"><span class="kim"><b>№ 7</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Фермер Иван может засеять поле сахарной свёклой (ожидаемый чистый доход — 900 тыс. руб.), подсолнечником (700 тыс. руб.) или сдать поле в аренду соседу (500 тыс. руб.). Иван посеял свёклу. Найдите в приведённом ниже списке верные выводы и запишите цифры, под которыми они указаны.</p>
+      <ul class="opts">
+        <li><b class="o">1)</b> Альтернативная стоимость решения Ивана — 700 тыс. руб.</li>
+        <li><b class="o">2)</b> Альтернативная стоимость решения Ивана — 1,2 млн руб.</li>
+        <li><b class="o">3)</b> Поле выступает фактором производства «земля».</li>
+        <li><b class="o">4)</b> Если бы аренда приносила 800 тыс. руб., альтернативная стоимость выбора свёклы составила бы 800 тыс. руб.</li>
+        <li><b class="o">5)</b> Сдав поле в аренду, Иван получил бы факторный доход — процент.</li>
+      </ul>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="5" data-size="13" style="--n:5"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== РЕЗЕРВ 2: Р4–Р6 (№ 1, 22, ловушки) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="r4">
+      <div class="task-head"><span class="no">Р4</span><h3 style="font-size:15px">Методы науки</h3><span class="right"><span class="kim"><b>№ 1</b><span>1 балл</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Ниже приведён перечень терминов. Все они, за исключением двух, относятся к методам экономической науки: 1) моделирование; 2) наблюдение; 3) абстрагирование; 4) рента; 5) эксперимент; 6) потребление. Найдите два термина, «выпадающих» из общего ряда.</p>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="2" data-size="13" style="--n:2"></span></div>
+    </div>
+
+    <div class="card" data-task="r5">
+      <div class="task-head"><span class="no">Р5</span><h3 style="font-size:15px">Семья Соколовых</h3><span class="right"><span class="kim"><b>№ 22</b><span>4 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Ирина Соколова работает инженером на машиностроительном заводе. Её муж Алексей — индивидуальный предприниматель: он владеет небольшой столярной мастерской и сам организует её работу. Соколовы сдают фермеру в аренду принадлежащий им земельный участок, а часть сбережений разместили на банковском вкладе. Доходы семья тратит на продукты, оплату коммунальных услуг, отдых и обучение сына в автошколе.</p>
+      <p class="lead" style="margin-top:5px">Какой фактор производства предоставляет заводу Ирина? Как называется доход, который семья получает от сдачи участка в аренду фермеру? Какой субъект экономики представляет семья Соколовых? Какие факторные доходы получает семья Соколовых? <i>(Назовите все такие доходы.)</i></p>
+      <div class="stack" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">1)</span><span class="blank" data-name="q1" style="flex:1"></span></div>
+        <div class="answer-line"><span class="lbl">2)</span><span class="blank" data-name="q2" style="flex:1"></span></div>
+        <div class="answer-line"><span class="lbl">3)</span><span class="blank" data-name="q3" style="flex:1"></span></div>
+        <div><div class="ans-label">4)</div><div class="ans" data-lines="2" data-name="q4"></div></div>
+      </div>
+    </div>
+
+    <div class="card" data-task="r6">
+      <div class="task-head"><span class="no">Р6</span><h3 style="font-size:15px">Ещё ловушки</h3><span class="right"><span class="rubric rubric--dark flat"><img src="../../../../design-system/icons/fluent-3d/warning.png" alt="">Экзаменационная ловушка</span></span></div>
+      <table class="tbl trap" style="margin-top:8px; box-shadow:none">
+        <tr><th style="width:42%">Суждение с ловушкой</th><th>Как верно и почему</th></tr>
+        <tr><td>Рост цены на гречку — это инфляция.</td><td class="in"><span class="cell tall" data-name="l5"></span></td></tr>
+        <tr><td>Экономика как хозяйство изучает способы использования ограниченных ресурсов.</td><td class="in"><span class="cell tall" data-name="l6"></span></td></tr>
+        <tr><td>Прибыль — это доход от капитала.</td><td class="in"><span class="cell tall" data-name="l7"></span></td></tr>
+        <tr><td>Суждение со словом «должен» всегда нормативное, а без него — всегда позитивное.</td><td class="in"><span class="cell tall" data-name="l8"></span></td></tr>
+        <tr><td>Информацию нельзя считать фактором производства.</td><td class="in"><span class="cell tall" data-name="l9"></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== РЕЗЕРВ 3: Р7–Р8 (№ 24) ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="r7">
+      <div class="task-head"><span class="no">Р7</span><h3 style="font-size:15px">Сложный план</h3><span class="right"><span class="kim"><b>№ 24</b><span>4 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Вам необходимо подготовить доклад по теме <b>«Факторы производства и факторные доходы»</b>. Используя обществоведческие знания, составьте сложный план, позволяющий раскрыть по существу эту тему. Сложный план должен содержать не менее трёх непосредственно раскрывающих тему по существу пунктов, детализированных в подпунктах. <i>(Количество подпунктов каждого детализированного пункта должно быть не менее трёх, за исключением случаев, когда с точки зрения общественных наук возможны только два подпункта.)</i></p>
+      <div class="ans" data-lines="11" data-name="plan" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card" data-task="r8">
+      <div class="task-head"><span class="no">Р8</span><h3 style="font-size:15px">Сложный план</h3><span class="right"><span class="kim"><b>№ 24</b><span>4 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Составьте сложный план, позволяющий раскрыть по существу тему <b>«Ограниченность ресурсов и проблема выбора»</b>. Требования к плану — как в задании Р7.</p>
+      <div class="ans" data-lines="12" data-name="plan" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== РЕЗЕРВ 4: Р9–Р10 (эксперт) ======================================== -->
+<section class="page">
+  <div class="body">
+    <p class="src">Ответы ниже составлены автором и содержат типичные ошибки. Это не работы реальных учеников.</p>
+    <div class="card" data-task="r9">
+      <div class="task-head"><span class="no">Р9</span><h3 style="font-size:15px">Станьте экспертом: сложный план</h3><span class="right"><span class="kim"><b>№ 24</b><span>до 4 баллов</span></span></span></div>
+      <p class="small" style="margin-top:4px">План ученика на тему «Факторы производства и факторные доходы»:</p>
+      <div class="example" style="margin-top:6px; font-family:var(--hand); font-size:17px; line-height:1.3; color:var(--ink)">
+        1. Что такое экономика.<br>2. Факторы производства: а) земля; б) труд; в) капитал.<br>3. Факторные доходы: а) зарплата; б) рента.<br>4. Заключение.
+      </div>
+      <table class="tbl crit" style="margin-top:9px; box-shadow:none">
+        <tr><th style="width:56px">Критерий</th><th>Кратко (по демоверсии ЕГЭ 2027)</th><th class="c" style="width:74px">Мой балл</th></tr>
+        <tr><td><b>24.1</b></td><td>3 — не менее трёх пунктов по существу темы, каждый детализирован (не менее трёх подпунктов, кроме случаев, когда возможны только два); 2 и 1 — детализированы два или один «обязательный» пункт; 0 — иное. Абстрактно-формальные пункты не засчитываются</td><td class="c"><span class="box" data-name="s1"></span></td></tr>
+        <tr><td><b>24.2</b></td><td>1 — формулировки корректны; ставится, только если по 24.1 — 3 балла</td><td class="c"><span class="box" data-name="s2"></span></td></tr>
+      </table>
+      <div class="after" style="margin-top:9px"><div class="ans-label">Почему такой балл и как довести план до 4 баллов</div><div class="ans" data-lines="4" data-name="fix"></div></div>
+    </div>
+
+    <div class="card" data-task="r10">
+      <div class="task-head"><span class="no">Р10</span><h3 style="font-size:15px">Станьте экспертом: понятия текста</h3><span class="right"><span class="kim"><b>№ 18</b><span>до 2 баллов</span></span></span></div>
+      <p class="small" style="margin-top:4px">Ответ на задание 4.2:</p>
+      <div class="example" style="margin-top:6px; font-family:var(--hand); font-size:17px; line-height:1.3; color:var(--ink)">
+        Методы экономической науки: наблюдение, эксперимент и потребление. Связь: производство связано с обменом, потому что фермер, который выращивает только пшеницу, может получить остальные нужные ему вещи — одежду, технику — только продав зерно и купив их. Без обмена ему не было бы смысла выращивать столько пшеницы.
+      </div>
+      <p class="small" style="margin-top:7px"><b>Критерий:</b> элемент 1 засчитывается при указании трёх и более методов, из которых два — из эталонного перечня, при отсутствии неверных позиций; элемент 2 — объяснение с опорой на положения текста. Два элемента — 2 балла, один — 1.</p>
+      <div class="row" style="gap:16px; margin-top:8px; align-items:center">
+        <div class="answer-line"><span class="lbl">Мой балл</span><span class="box" data-name="score"></span></div>
+        <div class="answer-line" style="flex:1"><span>Почему:</span><span class="blank" data-name="why" style="flex:1"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== РЕЗЕРВ 5: второй текст ======================================== -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/memo.png" alt=""></div>
+      <div><div class="k">Резерв · Р11</div><div class="t">Второй текст</div></div>
+      <div class="meta"><span class="tag tag--res">★ самостоятельная работа</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--purple"><img src="../../../../design-system/icons/fluent-3d/memo.png" alt="">Работаем с текстом</span>
+      <span class="small muted">Около 30 минут. Стратегия — как в блоке 4: сначала задания, затем текст с разметкой.</span>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="row" style="align-items:center; gap:10px; margin-bottom:8px">
+        <b style="font-size:13px">Прочитайте текст и выполните задания 17–20.</b>
+        <span class="right" style="margin-left:auto"><span class="tag tag--res">Авторский текст</span></span>
+      </div>
+      <div class="exam-text">
+        <p>Участников хозяйственной жизни экономисты называют субъектами экономики. Основные из них — домохозяйства, фирмы и государство. Домохозяйство — это хозяйственная единица, которая состоит из одного или нескольких человек, ведущих общий бюджет. Домохозяйства выступают в экономике в двух ролях: они являются собственниками факторов производства и одновременно главными потребителями благ. Получая доходы, домохозяйство решает, какую их часть направить на потребление, а какую — сберечь.</p>
+        <p>Фирмы приобретают факторы производства, соединяют их и производят товары и услуги для продажи. Главная цель фирмы в рыночной экономике — получение прибыли. Чтобы расширять производство, фирмы осуществляют инвестиции — вкладывают средства в новое оборудование, здания, технологии. Значительная часть этих средств поступает из сбережений домохозяйств через банки и другие финансовые организации.</p>
+        <p>Государство также является субъектом экономики. Оно устанавливает правила хозяйственной деятельности, собирает налоги, производит общественные блага и поддерживает тех, кто не может обеспечить себя сам.</p>
+        <p>Связи между субъектами экономики можно представить в виде упрощённой модели кругооборота. На рынке ресурсов домохозяйства предоставляют фирмам факторы производства и получают за это доходы, а на рынке товаров и услуг тратят эти доходы на покупку благ, произведённых фирмами. Расходы одних субъектов становятся доходами других.</p>
+        <p>Поведение субъектов экономики принято считать рациональным: каждый из них стремится достичь наилучшего результата при имеющихся ограниченных ресурсах, сопоставляя ожидаемые выгоды и затраты. Реальные люди не всегда действуют рационально: на их решения влияют привычки, эмоции, недостаток информации. И всё же модель рационального поведения позволяет объяснять и прогнозировать многие экономические явления.</p>
+        <p>Экономика — материальная основа жизни общества. Состояние хозяйства влияет на социальную, политическую и духовную сферы, а они, в свою очередь, оказывают воздействие на экономику.</p>
+        <p class="sign">(Авторский текст, составлен для рабочей тетради)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="t2_17">
+      <div class="task-head"><span class="no">Р11.1</span><h3 style="font-size:15px">Ответы из текста</h3><span class="right"><span class="kim"><b>№ 17</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Какие субъекты экономики авторы называют основными? В каких двух ролях, по мнению авторов, выступают домохозяйства в экономике? Что авторы понимают под рациональным поведением? <i>(Ответы на все вопросы даются только с опорой на текст.)</i></p>
+      <div class="ans" data-lines="4" data-name="a" style="margin-top:7px"></div>
+    </div>
+    <div class="card" data-task="t2_18">
+      <div class="task-head"><span class="no">Р11.2</span><h3 style="font-size:15px">Понятия текста</h3><span class="right"><span class="kim"><b>№ 18</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">В тексте упомянуты ключевые понятия социально-гуманитарных наук. Используя обществоведческие знания,<br>– укажите не менее трёх источников доходов домохозяйств;<br>– объясните связь упомянутых в тексте сбережений домохозяйств с инвестициями фирм. <i>(Объяснение может быть дано в одном или нескольких распространённых предложениях.)</i></p>
+      <div class="ans" data-lines="5" data-name="a" style="margin-top:7px"></div>
+    </div>
+    <div class="card" data-task="t2_19">
+      <div class="task-head"><span class="no">Р11.3</span><h3 style="font-size:15px">Примеры</h3><span class="right"><span class="kim"><b>№ 19</b><span>3 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Используя обществоведческие знания и факты общественной жизни Российской Федерации, приведите примеры, иллюстрирующие экономическую деятельность каждого из трёх упомянутых в тексте основных субъектов экономики. <i>(В каждом случае сначала назовите субъект, затем приведите соответствующий пример. Каждый пример должен быть сформулирован развёрнуто и отражать реалии современного российского общества.)</i></p>
+      <div class="ans" data-lines="7" data-name="a" style="margin-top:7px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="t2_20">
+      <div class="task-head"><span class="no">Р11.4</span><h3 style="font-size:15px">Суждения</h3><span class="right"><span class="kim"><b>№ 20</b><span>3 балла</span></span></span></div>
+      <p class="lead" style="margin-top:5px">Авторы утверждают, что экономика — материальная основа жизни общества. Используя обществоведческие знания, сформулируйте суждения о трёх различных проявлениях влияния экономики на другие сферы жизни общества. <i>(Каждое суждение должно быть сформулировано как распространённое предложение.)</i></p>
+      <div class="ans" data-lines="9" data-name="a" style="margin-top:7px"></div>
+    </div>
+    <div class="note note--purple">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt="">Самопроверка</span>
+      <div class="chk" style="margin-top:2px">
+        <span class="sq"></span><span>№ 17: три ответа, каждый — по тексту (цитата или близкий пересказ).</span>
+        <span class="sq"></span><span>№ 18: не меньше трёх источников доходов, ни одного лишнего «чужого» понятия; связь объяснена через механизм (куда идут сбережения и что с ними происходит).</span>
+        <span class="sq"></span><span>№ 19: субъект назван, пример конкретный и про экономическую деятельность.</span>
+        <span class="sq"></span><span>№ 20: три разные сферы, три распространённых предложения.</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Мой результат после проверки по критериям</div>
+      <table class="tbl" data-task="t2_res" style="box-shadow:none; margin-top:6px; font-size:11.4px">
+        <tr><th class="c">№ 17</th><th class="c">№ 18</th><th class="c">№ 19</th><th class="c">№ 20</th><th>Что получилось лучше всего · что исправить</th></tr>
+        <tr><td class="in"><span class="cell" data-name="p17" data-tip="Текст 2: мои баллы за № 17" data-align="center"></span></td><td class="in"><span class="cell" data-name="p18" data-tip="Текст 2: мои баллы за № 18" data-align="center"></span></td><td class="in"><span class="cell" data-name="p19" data-tip="Текст 2: мои баллы за № 19" data-align="center"></span></td><td class="in"><span class="cell" data-name="p20" data-tip="Текст 2: мои баллы за № 20" data-align="center"></span></td><td class="in"><span class="cell tall" data-name="note" data-tip="Текст 2: что исправить"></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script src="../../../../design-system/figures.js"></script>
+<script src="../../../../design-system/workbook.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 materials/
 ├── design-system/            общая дизайн-система серии (повторяет «Рабочий конспект»)
 │   ├── series.css            токены, рамка, колонтитулы, карточки, плашки, таблицы, поля
+│   ├── ege.css               модификатор серии «Рабочая тетрадь · ЕГЭ» (подключается после series.css)
 │   ├── workbook.js           рантайм страницы: рамка, колонтитулы, номера, имена полей, режимы
 │   ├── figures.js            SVG-графики: КПВ, пустая сетка, мини-оси
 │   ├── fonts/                Manrope, Caveat (OFL) + статический Manrope-Medium для полей PDF
@@ -20,6 +21,9 @@ materials/
         ├── experiment/       эксперимент «КПВ нашей группы»: листы А/Б, ключи, слайды, генератор
         ├── calculator/       калькулятор .xlsx и автономная HTML-лаборатория + их генераторы и проверка
         └── dist/             готовые PDF
+    └── ege/                  серия «Рабочая тетрадь · ЕГЭ» — см. workbooks/ege/README.md
+        ├── _template/00-topic/   шаблон тетради серии
+        └── economics/01-introduction/   тема 1: тетрадь (fill/print), пособие, build.json, dist/
 ```
 
 ## Сборка
@@ -49,6 +53,8 @@ python3 scripts/materials/check_pdf.py dist/econ-01-intro-workbook.pdf --filled 
 
 Листы эксперимента: `node experiment/generate-sheets.js` (зерно фиксировано — результат воспроизводим) → `sheets.json` и `sheets-data.js`.
 
+Печатные линейки серии ЕГЭ проверяйте и в MuPDF (`python3 -c "import pymupdf"`, рендер страницы): Chromium выводит `repeating-linear-gradient` узором-плиткой, который просмотрщики на MuPDF рисуют одной полосой. В `ege.css` линейки заданы векторной SVG-подложкой и отображаются одинаково везде.
+
 ## Новая тетрадь
 
-См. `workbooks/_template/README.md`.
+Серия «Фундаментальная и углублённая экономика» — `workbooks/_template/README.md`. Серия «Рабочая тетрадь · ЕГЭ» — `workbooks/ege/README.md`.

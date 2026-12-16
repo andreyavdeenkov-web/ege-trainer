@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Название темы — рабочая тетрадь · ЕГЭ</title>
+<!-- ШАБЛОН серии «Рабочая тетрадь · ЕГЭ» (витрина компонентов). Скопируйте папку 00-topic в
+     materials/workbooks/ege/<предмет>/<NN-тема>/ — глубина та же, пути ../../../../design-system/ останутся верными.
+     Правила серии и порядок работы — materials/workbooks/ege/README.md. -->
+<link rel="stylesheet" href="../../../../design-system/series.css">
+<link rel="stylesheet" href="../../../../design-system/ege.css">
+<style>
+  .page > .body { gap: 14px; }
+  .opts { margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.2px; line-height: 1.45; }
+  .opts li { padding-left: 22px; position: relative; }
+  .opts li b.o { position: absolute; left: 0; color: var(--purple); }
+</style>
+</head>
+<body class="series-ege" data-series="Предмет / Тема NN · Название темы" data-kind="Рабочая тетрадь · ЕГЭ" data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+
+<!-- ======================= ОБЛОЖКА: стикер, имя/дата, как работать, где тема на ЕГЭ, маршрут ======================= -->
+<section class="page first">
+  <div class="body" data-task="0" style="gap:12px">
+    <div class="row" style="align-items:center; gap:18px; margin-top:6px">
+      <div style="flex:1">
+        <div class="row" style="align-items:center; gap:14px">
+          <span class="eyebrow">Предмет / Тема NN</span>
+          <span class="rubric rubric--purple" style="font-size:11.3px; padding:5px 14px">Рабочая тетрадь · ЕГЭ</span>
+        </div>
+        <h1 class="title" style="margin-top:10px">Название темы</h1>
+        <p class="subtitle" style="margin-top:6px">Подготовка к ЕГЭ по обществознанию · занятие в мини-группе · 90&nbsp;минут</p>
+        <div class="row" style="gap:18px; margin-top:12px; font-weight:700; font-size:12px">
+          <div style="flex:2">Имя <span class="blank" data-name="name" data-tip="Имя и фамилия" style="width:calc(100% - 38px)"></span></div>
+          <div style="flex:1">Дата <span class="blank" data-name="date" data-tip="Дата занятия" style="width:calc(100% - 42px)"></span></div>
+        </div>
+      </div>
+      <div class="ege-sticker"><b>ЕГЭ</b><span>2027</span></div>
+    </div>
+
+    <div class="card card--lav">
+      <div class="label">Как работать с тетрадью</div>
+      <ol class="steps" style="margin-top:6px">
+        <li data-n="1">Сначала ответьте <b>сами</b>, потом сверьтесь с группой.</li>
+        <li data-n="2">После обсуждения исправьте ответ в строке «После разбора».</li>
+        <li data-n="3">Баллы у заданий — <b>ориентир</b>. Объективный результат покажет «Контрольная точка».</li>
+        <li data-n="4">Свои ошибки и удачные примеры записывайте в банки в конце тетради.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="label">Где эта тема на ЕГЭ</div>
+      <p class="small" style="margin-top:4px"><span class="qnum">№ 1</span> что проверяют · <span class="qnum">№ 5–7</span> что проверяют · <span class="qnum">№ 17–20</span> работа с текстом · <span class="qnum">№ 25</span> обоснование и примеры</p>
+      <p class="small muted" style="margin-top:4px">Укажите элементы кодификатора текущего года и то, что выделено курсивом (не проверяется).</p>
+    </div>
+
+    <table class="tbl">
+      <tr><th style="width:30px">№</th><th>Блок</th><th style="width:70px">Задания ЕГЭ</th><th class="c" style="width:50px">Мин</th><th class="c" style="width:50px">Стр.</th></tr>
+      <tr><td>1</td><td>Вспомните за 60 секунд</td><td>—</td><td class="c">5</td><td class="c">2</td></tr>
+      <tr><td>2</td><td>Тематический практикум ЕГЭ</td><td>№ 1, 5–7</td><td class="c">12</td><td class="c">3</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td><td class="c">…</td><td class="c">…</td></tr>
+      <tr class="sub"><td></td><td>Гибкое время: резерв</td><td></td><td class="c">10–15</td><td class="c"></td></tr>
+    </table>
+
+    <p class="small muted mt-auto">Задания составлены автором в формате ЕГЭ и не являются заданиями ФИПИ. Требования и критерии — по демонстрационному варианту ЕГЭ текущего года.</p>
+  </div>
+</section>
+
+<!-- ======================= ЧАСТЬ 1: блок, № 1 (гребёнка цифр), № 6 (соответствие) ======================= -->
+<section class="page">
+  <div class="body">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../../design-system/icons/fluent-3d/bullseye.png" alt=""></div>
+      <div><div class="k">Блок 2</div><div class="t">Тематический практикум ЕГЭ</div></div>
+      <div class="meta"><span class="min">12 мин</span></div>
+    </div>
+    <div class="row" style="align-items:center; gap:12px">
+      <span class="rubric rubric--lime"><img src="../../../../design-system/icons/fluent-3d/bullseye.png" alt="">Тренируем ЕГЭ</span>
+      <span class="fmt-row"><span class="fmt" data-f="solo"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span>
+      <span class="small muted">Решите сами → сверка → разбор → исправление.</span>
+    </div>
+
+    <!-- Ответ цифрами: .blank.digits + data-comb="N" (поле из N клеток) + style="--n:N" (ширина) -->
+    <div class="card" data-task="2_1">
+      <div class="task-head"><span class="no">2.1</span><h3>Лишние в ряду</h3><span class="right"><span class="kim"><b>№ 1</b><span>1 балл</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Условие в формулировке КИМ текущего года.</p>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span><span class="blank digits" data-name="a" data-comb="2" data-size="13" style="--n:2"></span></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span><span class="blank digits" data-name="b" data-comb="2" data-size="13" style="--n:2"></span></div>
+      </div>
+    </div>
+
+    <!-- Выбор суждений: 2–4 верных, гребёнка на 5 клеток -->
+    <div class="card" data-task="2_2">
+      <div class="task-head"><span class="no">2.2</span><h3>Верные суждения</h3><span class="right"><span class="kim"><b>№ 5</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Выберите верные суждения о … и запишите цифры, под которыми они указаны.</p>
+      <ul class="opts"><li><b class="o">1)</b> суждение</li><li><b class="o">2)</b> суждение</li><li><b class="o">3)</b> суждение</li><li><b class="o">4)</b> суждение</li><li><b class="o">5)</b> суждение</li></ul>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span><span class="blank digits" data-name="a" data-comb="5" data-size="13" style="--n:5"></span></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span><span class="blank digits" data-name="b" data-comb="5" data-size="13" style="--n:5"></span></div>
+      </div>
+    </div>
+
+    <!-- Соответствие: таблица .match с клетками .box -->
+    <div class="card" data-task="2_3">
+      <div class="task-head"><span class="no">2.3</span><h3>Соответствие</h3><span class="right"><span class="kim"><b>№ 6</b><span>2 балла</span></span></span></div>
+      <p class="lead" style="margin-top:6px">Установите соответствие: к каждой позиции первого столбца подберите позицию из второго.</p>
+      <div class="attempt" style="margin-top:8px">
+        <div class="answer-line"><span class="lbl">Мой ответ</span>
+          <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="m1"></span></td><td><span class="box" data-name="m2"></span></td><td><span class="box" data-name="m3"></span></td><td><span class="box" data-name="m4"></span></td><td><span class="box" data-name="m5"></span></td></tr></table></div>
+        <div class="answer-line"><span class="lbl after-l">После разбора</span>
+          <table class="match"><tr><th>А</th><th>Б</th><th>В</th><th>Г</th><th>Д</th></tr><tr><td><span class="box" data-name="r1"></span></td><td><span class="box" data-name="r2"></span></td><td><span class="box" data-name="r3"></span></td><td><span class="box" data-name="r4"></span></td><td><span class="box" data-name="r5"></span></td></tr></table></div>
+      </div>
+    </div>
+
+    <div class="card card--lime">
+      <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/warning.png" alt=""><h4>Экзаменационная ловушка</h4></div>
+      <p class="small">Неверное утверждение → как верно → правило в одну строку.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ЧАСТЬ 2: текст и задание с примерами, критерии, чек-лист ======================= -->
+<section class="page">
+  <div class="body">
+    <div class="card" style="padding:16px 20px">
+      <div class="row" style="align-items:center; gap:10px; margin-bottom:8px">
+        <b style="font-size:13px">Прочитайте текст и выполните задания 17–20.</b>
+        <span class="right" style="margin-left:auto"><span class="tag tag--res">Авторский текст</span></span>
+      </div>
+      <div class="exam-text">
+        <p>Текст объёмом 300–350 слов. Разметка в стратегии: <span class="mk mk--u">17</span> подчеркнуть, <span class="mk mk--o">18</span> обвести, <span class="mk mk--b">19</span> выделить.</p>
+        <p class="sign">(Авторский текст, составлен для рабочей тетради)</p>
+      </div>
+    </div>
+
+    <div class="card" data-task="4_19">
+      <div class="task-head"><span class="no">4.3</span><h3>Примеры</h3><span class="right"><span class="kim"><b>№ 19</b><span>3 балла</span></span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead" style="margin-top:6px">Формулировка задания по образцу демоверсии.</p>
+      <div class="stack" style="margin-top:8px">
+        <div><div class="ans-label">1) Объект: <span class="blank" data-name="f1" style="width:200px"></span> Пример:</div><div class="ans" data-lines="3" data-name="e1"></div></div>
+        <div><div class="ans-label">2) Объект: <span class="blank" data-name="f2" style="width:200px"></span> Пример:</div><div class="ans" data-lines="3" data-name="e2"></div></div>
+      </div>
+      <div class="after" style="margin-top:10px"><div class="ans-label">После разбора: что исправить</div><div class="ans" data-lines="2" data-name="fix"></div></div>
+      <div class="chk" style="margin-top:8px">
+        <span class="sq"></span><span>Пример <b>развёрнутый</b>: кто + что сделал + результат.</span>
+        <span class="sq"></span><span>Позиций <b>ровно столько</b>, сколько требуется.</span>
+      </div>
+    </div>
+
+    <!-- Критерии: короткая цитата из демоверсии с указанием источника -->
+    <table class="tbl crit" style="box-shadow:none">
+      <tr><th>Критерий (по демоверсии ЕГЭ 2027)</th><th class="c" style="width:46px">Баллы</th></tr>
+      <tr><td>Формулировка критерия</td><td class="pts">3</td></tr>
+      <tr><td>…</td><td class="pts">0</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ======================= ЭКСПЕРТ, ЗАПОМИНАНИЕ, КОНТРОЛЬНАЯ ТОЧКА, БАНКИ ======================= -->
+<section class="page">
+  <div class="body">
+    <div class="card" data-task="6_1">
+      <div class="task-head"><span class="no">6.1</span><h3>Станьте экспертом ЕГЭ</h3><span class="right"><span class="kim"><b>№ 25</b><span>до 6 баллов</span></span></span></div>
+      <div class="example" style="margin-top:8px; font-family:var(--hand); font-size:17px; line-height:1.3">Ответ «ученика», составленный автором, с типичными ошибками.</div>
+      <div class="row" style="gap:16px; margin-top:10px; align-items:center">
+        <div class="answer-line"><span class="lbl">Мой балл</span><span class="box" data-name="score"></span></div>
+        <div class="answer-line" style="flex:1"><span>Почему:</span><span class="blank" data-name="why" style="flex:1"></span></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="gap:12px">
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/light-bulb.png" alt="" style="width:34px"><b>ПОНЯТИЕ</b></div><div class="small"><b>→ ПАРА.</b> Смысловая ассоциация.</div></div>
+      <div class="fold"><div class="row" style="gap:8px; align-items:center"><img src="../../../../design-system/icons/fluent-3d/light-bulb.png" alt="" style="width:34px"><b>ПОНЯТИЕ</b></div><div class="small"><b>→ ПАРА.</b> Смысловая ассоциация.</div></div>
+    </div>
+
+    <div class="card" data-task="8_1">
+      <div class="row" style="align-items:center; gap:12px; margin-bottom:6px"><span class="rubric rubric--lime"><img src="../../../../design-system/icons/fluent-3d/check-mark-button.png" alt="">Контрольная точка</span><span class="small muted">Самостоятельно, без обсуждения. Ключ — после сдачи.</span></div>
+      <div class="task-head"><span class="no">К1</span><h3 style="font-size:15px">Задание</h3><span class="right"><span class="kim"><b>№ 1</b><span>1 балл</span></span></span></div>
+      <div class="answer-line" style="margin-top:6px"><span class="lbl">Ответ</span><span class="blank digits" data-name="a" data-comb="2" data-size="13" style="--n:2"></span></div>
+    </div>
+
+    <div class="card" data-task="8_4">
+      <div class="row" style="align-items:center; gap:12px; margin-bottom:8px"><span class="rubric rubric--dark"><img src="../../../../design-system/icons/fluent-3d/pushpin.png" alt="">Мой банк ошибок</span></div>
+      <table class="tbl" style="box-shadow:none">
+        <tr><th style="width:46%">Моя ошибка</th><th>Правило</th></tr>
+        <tr><td class="in"><span class="cell tall" data-name="e1" data-tip="Мой банк ошибок: ошибка 1"></span></td><td class="in"><span class="cell tall" data-name="r1" data-tip="Мой банк ошибок: правило 1"></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script src="../../../../design-system/workbook.js"></script>
+</body>
+</html>
