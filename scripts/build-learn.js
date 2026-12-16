@@ -287,6 +287,14 @@ function json(data) {
 
 const SETTINGS_BOOT = `(function(){try{var s=JSON.parse(localStorage.getItem('learn:v1:settings')||'{}');var d=document.documentElement;if(s.font)d.dataset.lrnFont=s.font;if(s.size)d.dataset.lrnSize=s.size;if(s.theme&&s.theme!=='auto')d.dataset.theme=s.theme;if(s.layout==='focus')d.dataset.lrnLayout='focus';}catch(e){}})();`;
 
+// Год начала публикации материалов школы: «© 2026», с 2027 — «© 2026–<текущий год>».
+// Конечный год обновляется в браузере; дата раньше начального года не показывается.
+const COPYRIGHT_START = 2026;
+function copyrightYears(year) {
+  const y = Math.max(year, COPYRIGHT_START);
+  return y > COPYRIGHT_START ? `${COPYRIGHT_START}\u2013${y}` : String(COPYRIGHT_START);
+}
+
 function layout(site, page, opts) {
   const a = (p) => rel(page, p);
   const brand = site.school.brand;
@@ -333,7 +341,8 @@ function layout(site, page, opts) {
 ${opts.body}
   <footer class="footer lrn-footer">
     <p>${esc(brand.name)} — ${esc(brand.tagline)}</p>
-    ${opts.prototypeNote === false ? '' : '<p class="lrn-footer__note">Прототип интерактивного учебника. Тексты и иллюстрации временные.</p>'}
+    <p class="lrn-footer__note">© <span data-lrn-years="${COPYRIGHT_START}">${copyrightYears(new Date().getFullYear())}</span> ${esc(brand.name)}. Все права защищены.</p>
+    <script>document.querySelectorAll('[data-lrn-years]').forEach(function (el) { var s = +el.getAttribute('data-lrn-years'), y = Math.max(new Date().getFullYear(), s); el.textContent = y > s ? s + '\u2013' + y : String(s); });</script>
   </footer>
 ${settingsDialog()}
   <script type="application/json" id="lrn-data">${json({ base: rel(page, 'index.html').replace(/index\.html$/, ''), ...(opts.data || {}) })}</script>
@@ -619,7 +628,6 @@ ${videoDialog()}
 
   return layout(site, page, {
     kind: 'section', title: `${s.number}. ${meta.title}`, description: LRN.plain(meta.lead), body: html,
-    prototypeNote: Boolean(meta.demo),
     data: { page: { kind: 'section', section: s.id }, ...topicData(site, topic, page), blocks: interactiveData(s.doc.blocks, ctx), labParams: labParams(topic, s.doc.blocks), labScripts: labScripts(page) },
     scripts: SCRIPTS
   });
@@ -1289,4 +1297,4 @@ if (require.main === module) {
   console.log(check ? 'Страницы соответствуют контенту.' : `Готово: ${Object.keys(files).length} страниц.`);
 }
 
-module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves, examErrors, examBlock };
+module.exports = { build, load, validate, mediaWarnings, P, rel, pathSteps, pathErrors, pathLeaves, examErrors, examBlock, copyrightYears };
