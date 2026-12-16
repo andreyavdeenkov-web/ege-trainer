@@ -1,0 +1,183 @@
+/*
+ * Единые дизайн-токены платформы «Андрей Авдеенков — Философия и социальные науки».
+ *
+ * ЕДИНСТВЕННОЕ место, где объявляются общие переменные. Остальные файлы css/ их только читают:
+ * тест tests/design-tokens.test.js падает, если любой другой файл объявит переменную из этого файла.
+ * Подключается ПЕРВЫМ на всех страницах:
+ *   aa-tokens.css → styles.css → файл направления (learn.css | olymp.css, olymp-nrm.css, olymp-mock.css)
+ *
+ * Источник значений — тема учебника css/learn.css (раздел «Токены»): те же цвета, шрифты,
+ * радиусы и тени. Новые здесь только:
+ *   — примитивы с префиксом --aa-* (палитра бренда, одна на все направления);
+ *   — недостающие педагогические токены (--warn, --*-line) для тренажёров;
+ *   — шкалы отступов, радиусов и типографики.
+ * Семантические имена (--bg, --surface, --text, --primary, --right…) совпадают с теми, что
+ * уже используют css/styles.css и css/learn.css: файл можно подключить поверх них без
+ * переписывания компонентов (см. README, этап 1).
+ * Руководство по оформлению — docs/design-system.md (готовится по итогам миграции).
+ */
+
+/* ===== Шрифты: собственный хостинг, SIL OFL (assets/fonts/OFL-*.txt) ===== */
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193; }
+
+:root {
+  /* ----- Примитивы бренда (не зависят от темы) ----- */
+  --aa-cream: #F5F1E6;      /* фон «бумага» */
+  --aa-paper: #FFFDF8;      /* карточка */
+  --aa-paper-2: #FAF6EC;    /* вторичная поверхность */
+  --aa-line: #DCD6C8;       /* тонкая рамка */
+  --aa-ink: #29213D;        /* чернила: текст, контрастные рамки, жёсткая тень */
+  --aa-ink-2: #5C556B;      /* второстепенный текст */
+  --aa-violet: #6046E0;     /* фирменный фиолетовый */
+  --aa-violet-deep: #4F2BEA;
+  --aa-violet-soft: #ECE8FB;
+  --aa-lav: #E4DEF2;
+  --aa-lav-2: #F1EDFA;
+  --aa-lime: #D4E12F;       /* лаймовый акцент: только заливка под тёмным текстом */
+  --aa-lime-soft: #F2F5C9;
+  --aa-night: #17131F;      /* фон тёмной темы */
+  --aa-night-2: #211B2D;
+  --aa-night-3: #1C1727;
+  --aa-night-line: #3A3250;
+  --aa-mist: #EFEAF8;       /* текст тёмной темы */
+  --aa-violet-light: #A898FF;
+
+  /* ----- Семантика: светлая тема ----- */
+  --bg: var(--aa-cream);
+  --surface: var(--aa-paper);
+  --surface-2: var(--aa-paper-2);
+  --text: var(--aa-ink);
+  --text-muted: var(--aa-ink-2);
+  --border: var(--aa-line);
+  --border-strong: var(--aa-ink);
+  --primary: var(--aa-violet);
+  --primary-hover: var(--aa-violet-deep);
+  --primary-soft: var(--aa-violet-soft);
+  --on-primary: #FFFFFF;
+  --focus: rgba(96, 70, 224, 0.45);
+  --ink: var(--aa-ink);
+  --on-ink: var(--aa-paper);
+  --lime: var(--aa-lime);
+  --lime-soft: var(--aa-lime-soft);
+  --on-lime: var(--aa-ink);
+  --lav: var(--aa-lav);
+  --lav-2: var(--aa-lav-2);
+
+  /* Педагогические обозначения: цвет всегда дублируется значком и подписью. */
+  --right: #1E7A3C;  --right-bg: #E8F5EA;  --right-line: #8CC79C;   /* выбрано верно / полный балл */
+  --wrong: #B3261E;  --wrong-bg: #FBEAE8;  --wrong-line: #E3A19B;   /* выбрано ошибочно / 0 баллов */
+  --warn:  #8A5300;  --warn-bg:  #FFF4D6;  --warn-line:  #E2BE63;   /* частично / пропущен верный вариант */
+
+  /* Подвал: всегда «чернильный» */
+  --footer-bg: var(--aa-ink);
+  --footer-text: #E9E4F4;
+  --footer-muted: #B9B1CC;
+
+  /* ----- Типографика ----- */
+  --font-ui: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --fs-display: clamp(34px, 5.6vw, 64px);  /* обложка раздела, ПРОПИСНЫЕ */
+  --fs-h1: clamp(26px, 3.6vw, 40px);
+  --fs-h2: clamp(21px, 2.6vw, 28px);        /* заголовок полосы, ПРОПИСНЫЕ */
+  --fs-h3: 19px;
+  --fs-task: clamp(19px, 1.9vw, 22px);      /* формулировка задания */
+  --fs-body: 17px;
+  --fs-option: 16.5px;                      /* варианты ответа и разборы */
+  --fs-small: 14.5px;
+  --fs-kicker: 12.5px;                      /* надзаголовки и стикеры, ПРОПИСНЫЕ */
+  --lh-tight: 1.08;
+  --lh-head: 1.25;
+  --lh-body: 1.6;
+
+  /* ----- Форма ----- */
+  --r-xl: 26px;   /* обложка */
+  --r-lg: 18px;   /* карточка */
+  --r-md: 12px;   /* кнопка, вариант ответа */
+  --r-sm: 8px;    /* номер, бейдж */
+  --r-pill: 999px;
+  --bw: 2px;      /* контрастная рамка */
+  --bw-thin: 1.5px;
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-hard-sm: 3px 3px 0 var(--ink);
+  --shadow-soft: 0 1px 0 rgba(41, 33, 61, 0.06), 0 10px 28px -12px rgba(41, 33, 61, 0.18);
+
+  /* ----- Отступы (шаг 4) ----- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-14: 56px;
+  --page-max: 1120px;     /* страницы разделов */
+  --work-max: 860px;      /* экран выполнения задания */
+  --header-max: 1400px;
+  --tap: 44px;            /* минимальная высота интерактивного элемента */
+
+  /* ----- Псевдонимы прежних имён (styles.css, learn.css): старые компоненты читают их,
+     но объявлять их где-либо, кроме этого файла, запрещено (tools/check-tokens.js) ----- */
+  --font: var(--font-ui);
+  --radius: var(--r-lg);      /* 18px — как в учебнике */
+  --radius-sm: var(--r-md);   /* 12px — как в учебнике */
+  --shadow: var(--shadow-soft);
+  --right-border: var(--right-line);
+  --warn-border: var(--warn-line);
+  --wrong-border: var(--wrong-line);
+
+  /* ----- Уровень выразительности по умолчанию: «витрина» ----- */
+  --tone-border: var(--ink);
+  --tone-shadow: var(--shadow-hard);
+  --tone-shadow-sm: var(--shadow-hard-sm);
+  --tone-heading-transform: uppercase;
+}
+
+/*
+ * ===== Три уровня визуальной выразительности =====
+ * Задаётся один раз на странице: <body data-aa-tone="showcase | study | focus">.
+ *   showcase — каталоги, обложки, итоги: жёсткие тени, контрастные рамки, лайм, ПРОПИСНЫЕ заголовки;
+ *   study    — учебники и лаборатории: содержательно и разнообразно; яркость — ритмом (схемы, примеры,
+ *              стикеры между абзацами), а не на каждом блоке; колонка текста спокойная;
+ *   focus    — решение заданий и аналитическое чтение: тонкие рамки, мягкие тени, без лайма в зоне
+ *              решения, заголовки в обычном регистре. Яркой остаётся только главная кнопка действия.
+ * Педагогические цвета и размеры текста от уровня не зависят.
+ */
+[data-aa-tone="study"] {
+  --tone-border: var(--ink);
+  --tone-shadow: var(--shadow-hard-sm);
+  --tone-shadow-sm: 2px 2px 0 var(--ink);
+  --tone-heading-transform: none;
+}
+[data-aa-tone="focus"] {
+  --tone-border: var(--border);
+  --tone-shadow: var(--shadow-soft);
+  --tone-shadow-sm: var(--shadow-soft);
+  --tone-heading-transform: none;
+}
+
+/* ----- Тёмная тема: по системе, если пользователь не выбрал явно ----- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--aa-night); --surface: var(--aa-night-2); --surface-2: var(--aa-night-3);
+    --text: var(--aa-mist); --text-muted: #B5AEC6; --border: var(--aa-night-line); --border-strong: var(--aa-mist);
+    --primary: var(--aa-violet-light); --primary-hover: #C2B7FF; --primary-soft: #2C2550; --on-primary: var(--aa-night);
+    --focus: rgba(168, 152, 255, 0.5);
+    --ink: var(--aa-mist); --on-ink: var(--aa-night); --lime-soft: #34361A; --lav: #2C2550; --lav-2: #241E38;
+    --right: #6FD28F; --right-bg: #173222; --right-line: #2F6B45;
+    --wrong: #FF8A80; --wrong-bg: #3A1D1D; --wrong-line: #7A3631;
+    --warn: #F2C14E;  --warn-bg: #3A3016;  --warn-line: #7A6224;
+    --footer-bg: #0E0B14; --footer-text: #E9E4F4; --footer-muted: #9F97B5;
+    --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--aa-night); --surface: var(--aa-night-2); --surface-2: var(--aa-night-3);
+  --text: var(--aa-mist); --text-muted: #B5AEC6; --border: var(--aa-night-line); --border-strong: var(--aa-mist);
+  --primary: var(--aa-violet-light); --primary-hover: #C2B7FF; --primary-soft: #2C2550; --on-primary: var(--aa-night);
+  --focus: rgba(168, 152, 255, 0.5);
+  --ink: var(--aa-mist); --on-ink: var(--aa-night); --lime-soft: #34361A; --lav: #2C2550; --lav-2: #241E38;
+  --right: #6FD28F; --right-bg: #173222; --right-line: #2F6B45;
+  --wrong: #FF8A80; --wrong-bg: #3A1D1D; --wrong-line: #7A3631;
+  --warn: #F2C14E;  --warn-bg: #3A3016;  --warn-line: #7A6224;
+  --footer-bg: #0E0B14; --footer-text: #E9E4F4; --footer-muted: #9F97B5;
+  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="light"] { color-scheme: light; }
