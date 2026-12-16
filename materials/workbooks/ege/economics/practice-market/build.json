@@ -1,0 +1,10 @@
+{
+  "documents": [
+    { "html": "tasks.html", "mode": "fill", "form": true, "out": "dist/ege-econ-market-tasks.pdf",
+      "title": "Рынок. Конкуренция — задания ЕГЭ", "subject": "Практикум в формате ЕГЭ 2027: часть 1 (15 заданий) и текст с заданиями 17–20" },
+    { "html": "tasks.html", "mode": "print", "form": false, "out": "dist/ege-econ-market-tasks-print.pdf",
+      "title": "Рынок. Конкуренция — задания ЕГЭ (для печати)", "subject": "Версия для печати" },
+    { "html": "tasks.html", "mode": "teacher", "form": false, "out": "dist/ege-econ-market-tasks-key.pdf",
+      "title": "Рынок. Конкуренция — задания ЕГЭ с ответами и критериями", "subject": "Для преподавателя: ключи, элементы ответов, критерии" }
+  ]
+}
