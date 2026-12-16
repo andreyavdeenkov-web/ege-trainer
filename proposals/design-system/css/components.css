@@ -441,3 +441,23 @@
 /* Номер шага в тёмной теме: чернила на лайме (лайм на светлом нечитаем) */
 :root[data-theme="dark"] .aa-step .aa-num { background: var(--aa-lime); color: var(--aa-ink); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aa-step .aa-num { background: var(--aa-lime); color: var(--aa-ink); } }
+
+/* ===== Уточнения, редакция 3 ===== */
+/* Обложка на смартфоне ниже: иконка в углу, меньше вертикальных отступов; размеры текста прежние */
+@media (max-width: 720px) {
+  .aa-cover { padding: 16px 16px 30px; }
+  .aa-cover__art { position: absolute; float: none; top: 14px; right: 14px; width: 58px; height: 58px; padding: 9px; margin: 0; }
+  .aa-cover__crumbs, .aa-cover__kicker { padding-right: 66px; }
+  .aa-cover__kicker { margin-top: 8px; gap: 6px 10px; }
+  .aa-cover__title { margin-top: 10px; }
+  .aa-cover__lead { margin-top: 10px; }
+  .aa-cover__stickers { margin-top: 12px; gap: 8px 10px; }
+  .aa-cover::after { height: 14px; }
+}
+/* Недоступный раздел в тёмной теме: иконка светлеет, а не тонет в тёмной плитке */
+:root[data-theme="dark"] .aa-choice.is-soon .aa-choice__art { background: #CFC9DB; border-color: #8E86A3; } :root[data-theme="dark"] .aa-choice.is-soon .aa-choice__icon { filter: grayscale(1); opacity: .7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aa-choice.is-soon .aa-choice__art { background: #CFC9DB; border-color: #8E86A3; } :root:not([data-theme="light"]) .aa-choice.is-soon .aa-choice__icon { filter: grayscale(1); opacity: .7; } }
+/* Подсветка карточки при переходе по ссылке из учебника — только кратковременная, не постоянная обводка */
+.aa-pcard.is-target { outline: none; animation: aa-target 2.4s ease-out 1; }
+@keyframes aa-target { 0%, 40% { box-shadow: 0 0 0 5px var(--aa-lime), var(--shadow-hard); } 100% { box-shadow: var(--shadow-hard); } }
+@media (prefers-reduced-motion: reduce) { .aa-pcard.is-target { animation: none; } }

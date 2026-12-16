@@ -226,7 +226,7 @@
       topics.appendChild(b);
     });
     document.getElementById('a-practicum-title').textContent = 'Практикумы по теме «' + topic.title + '»';
-    document.getElementById('a-cards').appendChild(practicumCard('new', true));
+    document.getElementById('a-cards').appendChild(practicumCard('new'));
     var states = document.getElementById('a-states');
     ['new', 'progress', 'done'].forEach(function (s) { states.appendChild(practicumCard(s, false)); });
   }
@@ -283,7 +283,7 @@
     }
     c.appendChild(actions);
     var learn = el('p', 'aa-pcard__learn');
-    var a = el('a', 'aa-linkgo', 'Материалы темы: видеолекция, учебник, конспект →'); a.href = TOPIC_URL;
+    var a = el('a', 'aa-linkgo', 'Материалы темы →'); a.href = TOPIC_URL;
     learn.appendChild(a);
     c.appendChild(learn);
     return c;

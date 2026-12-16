@@ -129,9 +129,10 @@ page({
             <p class="aa-kicker">Материалы темы</p>
             <h2 class="aa-materials__title" id="a-mat" style="margin-top:6px">Введение <span class="aa-accent">в экономику</span></h2>
             <p class="aa-materials__lead">Повторите теорию перед практикумом или вернитесь к ней после разбора ошибок.</p>
+            <!-- Только опубликованные ресурсы темы (content/economics/introduction/topic.yaml): черновики и запланированное не показываются -->
             <ul class="aa-materials__list">
-              <li><a class="aa-materials__link" href="${R}economics/introduction/video/index.html"><img class="aa-materials__icon" src="${R}assets/learn/icons/video.svg" alt="" width="40" height="40"><span>Видеолекция<small>«Введение в экономику»</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
-              <li><a class="aa-materials__link" href="${R}economics/introduction/book/why-choose/index.html"><img class="aa-materials__icon" src="${R}assets/learn/icons/book.svg" alt="" width="40" height="40"><span>Интерактивный учебник<small>Параграфы темы</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
+              <li><a class="aa-materials__link" href="${R}economics/introduction/video/index.html"><img class="aa-materials__icon" src="${R}assets/learn/icons/video.svg" alt="" width="40" height="40"><span>Видеолекция<small>«Что такое экономика?»</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
+              <li><a class="aa-materials__link" href="${R}economics/introduction/book/why-choose/index.html"><img class="aa-materials__icon" src="${R}assets/learn/icons/book.svg" alt="" width="40" height="40"><span>Интерактивный учебник<small>Опубликовано: § 0 и § 1</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
               <li><a class="aa-materials__link" href="${R}assets/media/econ-intro/econ-intro-workbook.pdf"><img class="aa-materials__icon" src="${R}assets/learn/icons/diary.svg" alt="" width="40" height="40"><span>Рабочий конспект<small>PDF для печати</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
               <li><a class="aa-materials__link" href="${R}economics/introduction/labs/choice/index.html"><img class="aa-materials__icon" src="${R}assets/learn/icons/lab.svg" alt="" width="40" height="40"><span>Лаборатория<small>«Цена выбора»</small></span><span class="aa-materials__go" aria-hidden="true">→</span></a></li>
             </ul>

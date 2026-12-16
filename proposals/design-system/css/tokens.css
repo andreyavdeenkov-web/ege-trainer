@@ -108,8 +108,8 @@
   /* ----- Псевдонимы прежних имён (styles.css, learn.css): старые компоненты читают их,
      но объявлять их где-либо, кроме этого файла, запрещено (tools/check-tokens.js) ----- */
   --font: var(--font-ui);
-  --radius: 16px;
-  --radius-sm: 10px;
+  --radius: var(--r-lg);      /* 18px — как в учебнике */
+  --radius-sm: var(--r-md);   /* 12px — как в учебнике */
   --shadow: var(--shadow-soft);
   --right-border: var(--right-line);
   --warn-border: var(--warn-line);
