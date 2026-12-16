@@ -333,7 +333,8 @@ function layout(site, page, opts) {
 ${opts.body}
   <footer class="footer lrn-footer">
     <p>${esc(brand.name)} — ${esc(brand.tagline)}</p>
-    ${opts.prototypeNote === false ? '' : '<p class="lrn-footer__note">Прототип интерактивного учебника. Тексты и иллюстрации временные.</p>'}
+    <p class="lrn-footer__note">© <span data-lrn-year>${new Date().getFullYear()}</span> ${esc(brand.name)}. Все права защищены.</p>
+    <script>document.querySelectorAll('[data-lrn-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
   </footer>
 ${settingsDialog()}
   <script type="application/json" id="lrn-data">${json({ base: rel(page, 'index.html').replace(/index\.html$/, ''), ...(opts.data || {}) })}</script>
@@ -619,7 +620,6 @@ ${videoDialog()}
 
   return layout(site, page, {
     kind: 'section', title: `${s.number}. ${meta.title}`, description: LRN.plain(meta.lead), body: html,
-    prototypeNote: Boolean(meta.demo),
     data: { page: { kind: 'section', section: s.id }, ...topicData(site, topic, page), blocks: interactiveData(s.doc.blocks, ctx), labParams: labParams(topic, s.doc.blocks), labScripts: labScripts(page) },
     scripts: SCRIPTS
   });

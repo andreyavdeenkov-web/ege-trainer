@@ -203,7 +203,8 @@
   </main>
   <footer class="footer lrn-footer">
     <p>Андрей Авдеенков — Философия и социальные науки</p>
-    <p class="lrn-footer__note">Прототип интерактивного учебника. Тексты и иллюстрации временные.</p>
+    <p class="lrn-footer__note">© <span data-lrn-year>2026</span> Андрей Авдеенков. Все права защищены.</p>
+    <script>document.querySelectorAll('[data-lrn-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
   </footer>
   <dialog class="lrn-dialog" id="lrn-settings" aria-labelledby="lrn-settings-title">
     <form method="dialog" class="lrn-dialog__inner">
