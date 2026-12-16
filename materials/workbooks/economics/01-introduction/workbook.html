@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Введение в экономику — рабочая тетрадь</title>
+<!--
+  Рабочая тетрадь · Экономика · Тема 01 «Введение в экономику»
+  Серия «Фундаментальная и углублённая экономика», learn.avdeenkov.com
+  Исходник для правки. Сборка PDF: node scripts/materials/build.js materials/workbooks/economics/01-introduction/build.json
+  Режимы: ?mode=fill (интерактивный PDF), ?mode=print (для печати). Компоненты — materials/design-system/README.md
+-->
+<link rel="stylesheet" href="../../../design-system/series.css">
+<style>
+  /* Локальные правила этой тетради (всё общее — в series.css) */
+  .i { width: 20px; height: 20px; }
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .legend .card { padding: 10px 10px 9px; box-shadow: 4px 4px 0 var(--ink); }
+  .legend .card p { font-size: 10.6px; line-height: 1.32; margin-top: 7px; }
+  .legend .rubric { font-size: 8.6px; padding: 3px 8px 3px 5px; white-space: normal; }
+  .legend .rubric img { width: 17px; height: 17px; }
+  .route-bar { display: flex; height: 26px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 4px 4px 0 var(--ink); }
+  .route-bar span { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10.5px; border-left: 1.5px solid var(--ink); }
+  .route-bar span:first-child { border-left: 0; }
+  .route td { font-size: 11.3px; padding: 4px 9px; }
+  .route td.t { font-weight: 800; color: var(--purple); white-space: nowrap; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1.3px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
+  .vn-tbl td { font-size: 12px; }
+  .chain { position: relative; height: 470px; }
+  .chain .node { position: absolute; }
+  .chain svg.arrows { position: absolute; left: 0; top: 0; }
+  .badge { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); font-weight: 800; font-size: 12px; align-items: center; justify-content: center; }
+  .links td { padding: 5px 9px; }
+  .proj td { font-size: 11.4px; padding: 5px 8px; }
+  .proj img { width: 26px; height: 26px; vertical-align: middle; }
+  .kpi { font-weight: 800; color: var(--purple); }
+  .x-rule { font-size: 11.4px; line-height: 1.4; }
+  .x-rule li { margin-bottom: 3px; }
+  .x-rule ul { margin: 4px 0 0; padding-left: 17px; }
+  .rounds td { font-size: 11.3px; padding: 6px 8px; }
+  .flow-legend { display: flex; gap: 18px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+  .self td { font-size: 11.5px; padding: 6px 9px; }
+</style>
+</head>
+<body data-series="Экономика / Тема 01 · Введение в экономику" data-kind="Рабочая тетрадь"
+      data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+
+<!-- ===================================================== 1. ВХОД ===================================================== -->
+<section class="page first">
+  <div class="body" data-task="0">
+    <div class="row" style="align-items:center; gap:14px; margin-top:6px">
+      <div style="flex:1">
+        <div class="row" style="align-items:center; gap:14px">
+          <span class="eyebrow">Экономика / Тема 01 · Занятие</span>
+          <span class="rubric rubric--purple" style="font-size:11.3px; padding:5px 14px">Рабочая тетрадь</span>
+        </div>
+        <h1 class="title" style="margin-top:10px">Введение в экономику</h1>
+        <p class="subtitle" style="margin-top:6px">Сценарий живого занятия: 90 минут, мини-группа, Zoom</p>
+        <div class="row" style="gap:18px; margin-top:12px; align-items:flex-end; font-weight:700; font-size:12px">
+          <div style="flex:2">Имя <span class="blank" data-name="name" style="width:calc(100% - 38px)"></span></div>
+          <div style="flex:1.1">Группа <span class="blank" data-name="group" style="width:calc(100% - 56px)"></span></div>
+          <div style="flex:1">Дата <span class="blank" data-name="date" style="width:calc(100% - 42px)"></span></div>
+        </div>
+      </div>
+      <div class="block-head no-rule"><div class="disc" style="width:78px;height:78px"><img src="../../../design-system/icons/fluent-3d/factory.png" alt="" style="width:50px;height:50px"></div></div>
+    </div>
+
+    <div class="legend">
+      <div class="card"><span class="rubric rubric--white"><img src="../../../design-system/icons/fluent-3d/brain.png" alt="">Интеллектуальная разминка</span><p>Вспоминаем изученное и ловим собственные заблуждения</p></div>
+      <div class="card"><span class="rubric rubric--dark"><img src="../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt="">Найдите ошибку</span><p>Различаем близкие понятия, восстанавливаем связи</p></div>
+      <div class="card"><span class="rubric rubric--purple"><img src="../../../design-system/icons/fluent-3d/test-tube.png" alt="">Экономическая лаборатория</span><p>Принимаем решения и проводим эксперимент</p></div>
+      <div class="card"><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span><p>Графики, таблицы, расчёты</p></div>
+      <div class="card"><span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span><p>Факты, оценки и доводы</p></div>
+      <div class="card"><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/briefcase.png" alt="">Экономический кейс</span><p>Фирма, домохозяйства и государство вместе</p></div>
+      <div class="card"><span class="rubric rubric--white"><img src="../../../design-system/icons/fluent-3d/bullseye.png" alt="">Подведите итоги</span><p>Что стало понятнее, что осталось вопросом</p></div>
+      <div class="card"><span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span><p>Где модель или классификация упрощает реальность</p></div>
+    </div>
+
+    <div class="card card--lav" style="display:flex; gap:18px; align-items:center; padding:16px 18px">
+      <div style="width:120px; flex:none">
+        <img src="../../../design-system/icons/fluent-3d/pencil.png" alt="" style="width:44px;height:44px">
+        <div style="font-weight:800; font-size:15px; color:var(--purple); line-height:1.2; margin-top:4px">Как работать с тетрадью</div>
+      </div>
+      <ul class="steps" style="flex:1">
+        <li data-n="1">Теорию мы не повторяем, а применяем: держите рабочий конспект под рукой.</li>
+        <li data-n="2">Идём по маршруту вместе. Задания ★ — в разделе «Резерв» в конце тетради.</li>
+        <li data-n="3">Где написано «верных решений несколько», оценивается аргумент, а не выбор.</li>
+        <li data-n="4">Заполняйте прямо в PDF и сохраняйте файл. Графики — от руки или инструментами рисования.</li>
+      </ul>
+    </div>
+
+    <div class="stack">
+      <div class="task-head"><span class="no">00.</span><h3>Маршрут <span class="accent">занятия</span></h3>
+        <span class="right"><span class="fmt" data-f="solo"></span><span class="fmt" data-f="pair"></span><span class="fmt" data-f="group"></span><span class="fmt" data-f="teacher"></span></span></div>
+      <div class="route-bar">
+        <span style="flex:2; background:#fff"></span>
+        <span style="flex:5; background:#fff">1</span>
+        <span style="flex:10; background:var(--ink); color:var(--lime)">2</span>
+        <span style="flex:13; background:var(--purple); color:#fff">3</span>
+        <span style="flex:31; background:var(--lime)">4 · график и эксперимент</span>
+        <span style="flex:6; background:var(--lav); color:var(--purple)">5</span>
+        <span style="flex:10; background:var(--lime-soft)">6</span>
+        <span style="flex:3; background:#fff">7</span>
+        <span style="flex:10; background:repeating-linear-gradient(135deg,#fff 0 5px,#ECE8FB 5px 10px); color:var(--purple)">запас</span>
+      </div>
+      <table class="tbl route">
+        <tr><th style="width:62px">Минуты</th><th style="width:212px">Блок</th><th>Что делаем</th><th style="width:52px" class="c">Стр.</th></tr>
+        <tr><td class="t">0–2</td><td><b>Вход</b></td><td>Цель занятия и правила работы в Zoom</td><td class="c">—</td></tr>
+        <tr><td class="t">2–7</td><td><b>1.</b> Интеллектуальная разминка</td><td>Верно или неверно — и почему?</td><td class="c">2</td></tr>
+        <tr><td class="t">7–17</td><td><b>2.</b> Экономический детектив</td><td>Досье на благо · Цепная реакция</td><td class="c">3–4</td></tr>
+        <tr><td class="t">17–30</td><td><b>3.</b> Лаборатория выбора</td><td>Кейс «Грант для школы»: решаем сами, сравниваем, спорим</td><td class="c">5–6</td></tr>
+        <tr><td class="t">30–61</td><td><b>4.</b> Графическая лаборатория</td><td>Город на графике · <b>эксперимент «КПВ группы»</b> · сдвиги</td><td class="c">7–13</td></tr>
+        <tr><td class="t">61–67</td><td><b>5.</b> Мышление экономиста</td><td>Факт или оценка?</td><td class="c">14</td></tr>
+        <tr><td class="t">67–77</td><td><b>6.</b> Экономика в действии</td><td>Кейс «Северный пломбир»: факторы, доходы, кругооборот</td><td class="c">15–16</td></tr>
+        <tr><td class="t">77–80</td><td><b>7.</b> Подведите итоги</td><td>Рефлексия и самооценка</td><td class="c">17</td></tr>
+        <tr><td class="t">+ 10</td><td><b>Гибкое время</b></td><td>Обсуждения, технические паузы или задания из резерва ★</td><td class="c">18–23</td></tr>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================================================== 2. БЛОК 1 ===================================================== -->
+<section class="page">
+  <div class="body" data-task="1_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/brain.png" alt=""></div>
+      <div><div class="k">Блок 1</div><div class="t">Интеллектуальная разминка</div></div>
+      <div class="meta"><span class="min">5 мин</span></div>
+    </div>
+
+    <div class="task-head"><span class="no">1.1</span><h3>Верно или неверно — <span class="accent">и почему?</span></h3>
+      <span class="right"><span class="rubric rubric--white"><img src="../../../design-system/icons/fluent-3d/brain.png" alt="">Интеллектуальная разминка</span></span></div>
+    <p class="lead">Впишите <b>В</b> или <b>Н</b>. Если утверждение неверно, запишите ключевое слово или короткую фразу, которая его опровергает.
+      <span class="fmt-row" style="margin-left:6px"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span></p>
+
+    <table class="tbl vn-tbl">
+      <tr><th style="width:30px" class="c">№</th><th>Утверждение</th><th style="width:52px" class="c">В / Н</th><th style="width:205px">Почему</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td>В фразе «экономика региона за год выросла на 3%» слово «экономика» обозначает науку.</td><td class="c"><span class="box" data-name="s1_vn"></span></td><td class="in"><span class="cell tall" data-name="s1_why"></span></td></tr>
+      <tr><td class="c"><span class="n">2</span></td><td>Если благо раздают бесплатно, оно свободное.</td><td class="c"><span class="box" data-name="s2_vn"></span></td><td class="in"><span class="cell tall" data-name="s2_why"></span></td></tr>
+      <tr><td class="c"><span class="n">3</span></td><td>У миллиардера нет проблемы ограниченности ресурсов.</td><td class="c"><span class="box" data-name="s3_vn"></span></td><td class="in"><span class="cell tall" data-name="s3_why"></span></td></tr>
+      <tr><td class="c"><span class="n">4</span></td><td>Альтернативная стоимость похода в кино — это цена билета.</td><td class="c"><span class="box" data-name="s4_vn"></span></td><td class="in"><span class="cell tall" data-name="s4_why"></span></td></tr>
+      <tr><td class="c"><span class="n">5</span></td><td>Точка внутри кривой производственных возможностей показывает, что часть ресурсов не используется или используется неэффективно.</td><td class="c"><span class="box" data-name="s5_vn"></span></td><td class="in"><span class="cell tall" data-name="s5_why"></span></td></tr>
+      <tr><td class="c"><span class="n">6</span></td><td>Рост цены на гречку изучает микроэкономика, а рост общего уровня цен — макроэкономика.</td><td class="c"><span class="box" data-name="s6_vn"></span></td><td class="in"><span class="cell tall" data-name="s6_why"></span></td></tr>
+      <tr><td class="c"><span class="n">7</span></td><td>Перевозка товара со склада в магазин — это стадия обмена.</td><td class="c"><span class="box" data-name="s7_vn"></span></td><td class="in"><span class="cell tall" data-name="s7_why"></span></td></tr>
+      <tr><td class="c"><span class="n">8</span></td><td>Одно и то же благо в одних условиях может быть свободным, а в других — экономическим.</td><td class="c"><span class="box" data-name="s8_vn"></span></td><td class="in"><span class="cell tall" data-name="s8_why"></span></td></tr>
+    </table>
+
+    <div class="note">
+      <span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span>
+      <p class="q">На каком утверждении ваши ответы в группе разошлись? Чей довод оказался сильнее и почему?</p>
+      <div class="ans" data-lines="3" data-name="discuss" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 3. БЛОК 2 · 2.1 ===================================================== -->
+<section class="page">
+  <div class="body" data-task="2_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt=""></div>
+      <div><div class="k">Блок 2</div><div class="t">Экономический детектив</div></div>
+      <div class="meta"><span class="min">10 мин</span></div>
+    </div>
+
+    <div class="task-head"><span class="no">2.1</span><h3>Досье <span class="accent">на благо</span></h3>
+      <span class="right"><span class="rubric rubric--dark"><img src="../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt="">Найдите ошибку</span></span></div>
+    <p class="lead">Классифицируйте каждое благо по трём признакам. Решают <b>условия</b>, в которых благо используется.
+      Сокращения: <b>Э</b> / <b>С</b> — экономическое / свободное; <b>Т</b> / <b>У</b> / <b>—</b> — товар / услуга / ни то ни другое; <b>П</b> / <b>Пр</b> — для потребления / для производства.
+      <span class="fmt-row"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span></p>
+
+    <table class="tbl">
+      <tr><th style="width:28px" class="c">№</th><th>Благо в ситуации</th><th style="width:92px" class="c">Э / С</th><th style="width:92px" class="c">Т / У / —</th><th style="width:92px" class="c">П / Пр</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td>Морской воздух на пляже для отдыхающего</td><td class="in"><span class="cell" data-name="g1_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g1_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g1_use" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">2</span></td><td>Воздух в баллоне, который дайв-центр заправил для туриста-аквалангиста</td><td class="in"><span class="cell" data-name="g2_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g2_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g2_use" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">3</span></td><td>Урок математики в государственной школе для ученика</td><td class="in"><span class="cell" data-name="g3_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g3_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g3_use" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">4</span></td><td>Мука, которую семья купила, чтобы испечь пирог на день рождения</td><td class="in"><span class="cell" data-name="g4_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g4_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g4_use" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">5</span></td><td>Мука, которую пекарня купила, чтобы печь хлеб на продажу</td><td class="in"><span class="cell" data-name="g5_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g5_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g5_use" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">6</span></td><td>Ремонт заводского станка мастером сервисной компании</td><td class="in"><span class="cell" data-name="g6_ec" data-align="center"></span></td><td class="in"><span class="cell" data-name="g6_tu" data-align="center"></span></td><td class="in"><span class="cell" data-name="g6_use" data-align="center"></span></td></tr>
+    </table>
+
+    <div class="grid2">
+      <div class="card">
+        <p class="q"><span class="qnum">а</span>Сравните строки 4 и 5. Почему одно и то же благо оказалось в разных клетках? Сформулируйте правило.</p>
+        <div class="ans" data-lines="4" data-name="rule" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <p class="q"><span class="qnum">б</span>Сравните строки 1 и 2. Что превращает воздух в экономическое благо?</p>
+        <div class="ans" data-lines="4" data-name="air" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      Классификации благ — инструменты анализа, а не свойства вещей. Одна и та же вещь попадает в разные группы в зависимости от того, кто и как её использует.
+      Граница между товаром и услугой бывает размытой: заправленный баллон — это продажа воздуха или услуга заправки? В спорных случаях решает аргументация.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 4. БЛОК 2 · 2.2 ЦЕПНАЯ РЕАКЦИЯ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="2_2">
+    <div class="task-head"><span class="no">2.2</span><h3>Цепная <span class="accent">реакция</span></h3>
+      <span class="right"><span class="tag tag--multi">верных вариантов несколько</span><span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span></span></div>
+    <p class="lead">Экономика — материальная основа общества, но связи между сферами идут в обе стороны. Восстановите их.
+      <b>В блоки</b> впишите, что происходит в каждой сфере. <b>У стрелок 1–5</b> запишите механизм: как одно событие вызывает другое.
+      <span class="fmt" data-f="pair"></span></p>
+
+    <div class="chain">
+      <svg class="arrows" width="667" height="470" viewBox="0 0 667 470">
+        <defs><marker id="ch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#29213D"/></marker>
+              <marker id="chl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6046E0"/></marker></defs>
+        <!-- 1: экономика → социальная -->
+        <path d="M232,104 C180,130 140,140 120,178" fill="none" stroke="#29213D" stroke-width="2.2" marker-end="url(#ch)"/>
+        <!-- 2: экономика → политическая -->
+        <path d="M436,104 C490,130 527,140 547,178" fill="none" stroke="#29213D" stroke-width="2.2" marker-end="url(#ch)"/>
+        <!-- 3: экономика → духовная -->
+        <path d="M333,108 L333,326" fill="none" stroke="#29213D" stroke-width="2.2" marker-end="url(#ch)"/>
+        <!-- 4: социальная → политическая -->
+        <path d="M228,262 C300,286 366,286 437,262" fill="none" stroke="#29213D" stroke-width="2.2" marker-end="url(#ch)"/>
+        <!-- 5: политическая → экономика (обратная связь) -->
+        <path d="M640,178 C662,120 600,48 474,46" fill="none" stroke="#6046E0" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#chl)"/>
+        <g font-family="Manrope" font-weight="800" font-size="12" text-anchor="middle">
+          <circle cx="160" cy="140" r="13" fill="#D4E12F" stroke="#29213D" stroke-width="2"/><text x="160" y="144.5">1</text>
+          <circle cx="507" cy="140" r="13" fill="#D4E12F" stroke="#29213D" stroke-width="2"/><text x="507" y="144.5">2</text>
+          <circle cx="333" cy="300" r="13" fill="#D4E12F" stroke="#29213D" stroke-width="2"/><text x="333" y="304.5">3</text>
+          <circle cx="280" cy="280" r="13" fill="#D4E12F" stroke="#29213D" stroke-width="2"/><text x="280" y="284.5">4</text>
+          <circle cx="634" cy="84" r="13" fill="#fff" stroke="#6046E0" stroke-width="2"/><text x="634" y="88.5" fill="#6046E0">5</text>
+        </g>
+      </svg>
+      <div class="node card card--purple" style="left:200px; top:0; width:267px; padding:12px 14px">
+        <div class="card-head" style="margin-bottom:4px"><img class="i" src="../../../design-system/icons/fluent-3d/factory.png" alt="" style="width:28px;height:28px"><span class="label" style="margin:0">Экономическая сфера</span></div>
+        <div style="font-weight:700; font-size:12.5px; line-height:1.35">В городе закрылся машиностроительный завод — главный работодатель: 4 000 рабочих мест.</div>
+      </div>
+      <div class="node card" style="left:0; top:180px; width:226px; padding:10px 12px">
+        <div class="card-head"><img class="i" src="../../../design-system/icons/fluent-3d/busts-in-silhouette.png" alt="" style="width:26px;height:26px"><h4>Социальная</h4></div>
+        <div class="ans" data-lines="2" data-name="social"></div>
+      </div>
+      <div class="node card" style="left:439px; top:180px; width:226px; padding:10px 12px">
+        <div class="card-head"><img class="i" src="../../../design-system/icons/fluent-3d/classical-building.png" alt="" style="width:26px;height:26px"><h4>Политическая</h4></div>
+        <div class="ans" data-lines="2" data-name="political"></div>
+      </div>
+      <div class="node card" style="left:220px; top:330px; width:226px; padding:10px 12px">
+        <div class="card-head"><img class="i" src="../../../design-system/icons/fluent-3d/books.png" alt="" style="width:26px;height:26px"><h4>Духовная</h4></div>
+        <div class="ans" data-lines="2" data-name="spiritual"></div>
+      </div>
+      <div class="node" style="left:500px; top:360px; width:165px; font-size:10.8px; line-height:1.35; color:var(--purple); font-weight:700">
+        <span style="display:inline-block; width:26px; border-top:2.6px dashed var(--purple); vertical-align:middle; margin-right:5px"></span>обратная связь: решение в политической сфере меняет экономику
+      </div>
+    </div>
+
+    <table class="tbl links">
+      <tr><th style="width:44px" class="c">Связь</th><th style="width:150px">Откуда → куда</th><th>Механизм: «…потому что…», «…и поэтому…»</th></tr>
+      <tr><td class="c"><span class="badge">1</span></td><td>экономика → социальная</td><td class="in"><span class="cell tall" data-name="link1"></span></td></tr>
+      <tr><td class="c"><span class="badge">2</span></td><td>экономика → политическая</td><td class="in"><span class="cell tall" data-name="link2"></span></td></tr>
+      <tr><td class="c"><span class="badge">3</span></td><td>экономика → духовная</td><td class="in"><span class="cell tall" data-name="link3"></span></td></tr>
+      <tr><td class="c"><span class="badge">4</span></td><td>социальная → политическая</td><td class="in"><span class="cell tall" data-name="link4"></span></td></tr>
+      <tr><td class="c"><span class="badge" style="background:#fff; border-color:var(--purple); color:var(--purple)">5</span></td><td><b class="accent">политическая → экономика</b></td><td class="in"><span class="cell tall" data-name="link5"></span></td></tr>
+    </table>
+  </div>
+</section>
+<!-- ===================================================== 5. БЛОК 3 · КЕЙС ===================================================== -->
+<section class="page">
+  <div class="body" data-task="3_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/test-tube.png" alt=""></div>
+      <div><div class="k">Блок 3</div><div class="t">Лаборатория экономического выбора</div></div>
+      <div class="meta"><span class="min">13 мин</span></div>
+    </div>
+    <div class="task-head"><span class="no">3.1</span><h3>Кейс «Грант <span class="accent">для школы»</span></h3>
+      <span class="right"><span class="rubric rubric--purple"><img src="../../../design-system/icons/fluent-3d/test-tube.png" alt="">Экономическая лаборатория</span></span></div>
+    <div class="card card--lime" style="padding:12px 16px">
+      <p>Школа получила грант <b>600 тыс. ₽</b>. Совет из учеников, учителей и родителей решает, на что его потратить. Перенести деньги на следующий год нельзя.
+      Каждый проект можно оплатить <b>только целиком</b>. Сметы проверены. Стоимость всех проектов — 1 350 тыс. ₽.</p>
+    </div>
+    <table class="tbl proj">
+      <tr><th style="width:26px"></th><th>Проект</th><th class="c" style="width:76px">Цена, тыс. ₽</th><th style="width:92px">Кому польза</th><th style="width:84px">Когда эффект</th><th class="c" style="width:62px">Лет</th></tr>
+      <tr><td><span class="n">А</span></td><td><img src="../../../design-system/icons/fluent-3d/basketball.png" alt=""> Новое покрытие и тренажёры в спортзале</td><td class="c kpi">350</td><td>700 учеников</td><td>сразу</td><td class="c">10</td></tr>
+      <tr><td><span class="n">Б</span></td><td><img src="../../../design-system/icons/fluent-3d/robot.png" alt=""> 10 наборов для кружка робототехники</td><td class="c kpi">200</td><td>40 учеников</td><td>через месяц</td><td class="c">5</td></tr>
+      <tr><td><span class="n">В</span></td><td><img src="../../../design-system/icons/fluent-3d/fork-and-knife-with-plate.png" alt=""> Вторая линия раздачи в столовой: очередь — с 25 до 10 минут</td><td class="c kpi">250</td><td>700 учеников</td><td>сразу</td><td class="c">8</td></tr>
+      <tr><td><span class="n">Г</span></td><td><img src="../../../design-system/icons/fluent-3d/abacus.png" alt=""> Годовой курс углублённой математики для старшеклассников</td><td class="c kpi">150</td><td>60 учеников</td><td>в течение года</td><td class="c">1</td></tr>
+      <tr><td><span class="n">Д</span></td><td><img src="../../../design-system/icons/fluent-3d/alembic.png" alt=""> Ремонт крыши кабинета химии. Без ремонта с 1 сентября кабинет закроют, и 350 учеников останутся без лабораторных работ</td><td class="c kpi">300</td><td>350 учеников</td><td>с сентября</td><td class="c">15</td></tr>
+      <tr><td><span class="n">Е</span></td><td><img src="../../../design-system/icons/fluent-3d/deciduous-tree.png" alt=""> Озеленение школьного двора</td><td class="c kpi">100</td><td>700 учеников</td><td>весной</td><td class="c">5</td></tr>
+    </table>
+    <div class="card">
+      <div class="row" style="align-items:center"><p class="q" style="flex:1">Моё решение <span class="fmt" data-f="solo" style="margin-left:6px"></span></p><span class="tag tag--multi">верных решений несколько</span><span class="tag">4 мин</span></div>
+      <div class="grid3" style="margin-top:10px; gap:12px">
+        <div>Набор (буквы) <span class="blank" data-name="set" style="width:96px"></span></div>
+        <div>Сумма, тыс. ₽ <span class="blank" data-name="sum" style="width:80px"></span></div>
+        <div>Остаток, тыс. ₽ <span class="blank" data-name="rest" style="width:70px"></span></div>
+      </div>
+      <div class="ans-label" style="margin-top:12px">Главный критерий выбора — и почему именно он</div>
+      <div class="ans" data-lines="2" data-name="criterion"></div>
+      <div class="ans-label" style="margin-top:10px">Альтернативная стоимость моего решения: от чего именно я отказываюсь?</div>
+      <div class="ans" data-lines="2" data-name="altcost"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 6. БЛОК 3 · ГРУППА ===================================================== -->
+<section class="page">
+  <div class="body" data-task="3_2">
+    <div class="task-head"><span class="no">3.2</span><h3>Решения <span class="accent">группы</span></h3><span class="right"><span class="fmt" data-f="group"></span><span class="tag">4 мин</span></span></div>
+    <table class="tbl">
+      <tr><th style="width:150px">Участник</th><th style="width:90px" class="c">Набор</th><th style="width:80px" class="c">Сумма</th><th>Критерий</th></tr>
+      <tr><td class="in"><span class="cell" data-name="p1_name"></span></td><td class="in"><span class="cell" data-name="p1_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p1_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p1_crit"></span></td></tr>
+      <tr><td class="in"><span class="cell" data-name="p2_name"></span></td><td class="in"><span class="cell" data-name="p2_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p2_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p2_crit"></span></td></tr>
+      <tr><td class="in"><span class="cell" data-name="p3_name"></span></td><td class="in"><span class="cell" data-name="p3_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p3_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p3_crit"></span></td></tr>
+      <tr><td class="in"><span class="cell" data-name="p4_name"></span></td><td class="in"><span class="cell" data-name="p4_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p4_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p4_crit"></span></td></tr>
+      <tr><td class="in"><span class="cell" data-name="p5_name"></span></td><td class="in"><span class="cell" data-name="p5_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p5_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p5_crit"></span></td></tr>
+      <tr><td class="in"><span class="cell" data-name="p6_name"></span></td><td class="in"><span class="cell" data-name="p6_set" data-align="center"></span></td><td class="in"><span class="cell" data-name="p6_sum" data-align="center"></span></td><td class="in"><span class="cell" data-name="p6_crit"></span></td></tr>
+    </table>
+    <div>
+      <p class="q">Что выбрали почти все? Что не выбрал никто? Почему при одинаковых данных решения разные?</p>
+      <div class="ans" data-lines="2" data-name="compare" style="margin-top:6px"></div>
+    </div>
+
+    <div class="note note--purple" data-task="3_3" style="margin-top:6px">
+      <span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span>
+      <div class="row" style="align-items:center"><p class="q" style="flex:1"><span class="qnum">3.3</span>Факты и ценности. Запишите из вашего спора одно суждение, которое можно проверить данными таблицы, и одно — оценку.</p><span class="tag">2 мин</span></div>
+      <div class="grid2" style="margin-top:8px; gap:14px">
+        <div><div class="ans-label">Позитивное (проверяется данными)</div><div class="ans" data-lines="2" data-name="positive"></div></div>
+        <div><div class="ans-label">Нормативное (оценка, «следует»)</div><div class="ans" data-lines="2" data-name="normative"></div></div>
+      </div>
+    </div>
+
+    <div class="card card--lav" data-task="3_4">
+      <div class="row" style="align-items:center"><p class="q" style="flex:1"><span class="qnum">3.4</span>Условия меняются</p><span class="fmt-row"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="teacher"></span></span><span class="tag">3 мин</span></div>
+      <p style="margin-top:6px">Через неделю подрядчик сообщил: ремонт крыши (Д) будет стоить не 300, а <b>450 тыс. ₽</b>. Пересмотрите своё решение. Изменилась ли его альтернативная стоимость? Как?</p>
+      <div class="ans" data-lines="2" data-name="change" style="margin-top:8px"></div>
+      <p style="margin-top:10px"><b>Какой из трёх главных вопросов экономики решал совет?</b> Кто отвечал бы на этот вопрос в рыночной, командной и традиционной системе?</p>
+      <div class="ans" data-lines="2" data-name="three_q" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 7. БЛОК 4 · 4.1 ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/chart-increasing.png" alt=""></div>
+      <div><div class="k">Блок 4</div><div class="t">Графическая лаборатория</div></div>
+      <div class="meta"><span class="min">31 мин</span></div>
+    </div>
+    <div class="task-head"><span class="no">4.1</span><h3>Город <span class="accent">на графике</span></h3><span class="right"><span class="tag">5 мин</span><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <div class="row" style="gap:18px">
+      <div class="card" style="padding:8px 8px 4px; flex:none">
+        <div data-fig="ppf" data-cfg='{"w":318,"h":300,"x":{"max":10,"step":1,"labelStep":2,"label":"Школы, шт."},"y":{"max":300,"step":25,"labelStep":50,"label":"Дороги, км"},"curve":[[0,300],[2,290],[4,260],[6,210],[8,140],[10,0]],"points":[{"x":4,"y":150,"label":"K"},{"x":6,"y":210,"label":"L","style":"purple","dx":8,"dy":-9},{"x":8,"y":200,"label":"M","style":"lime"}]}'></div>
+        <div class="fig-caption" style="padding:0 6px 4px">КПВ города на 5 лет. Вершины: (0; 300), (2; 290), (4; 260), (6; 210), (8; 140), (10; 0).</div>
+      </div>
+      <div class="col" style="flex:1; gap:8px">
+        <p class="q"><span class="qnum">а</span>Какой точке соответствует каждый заголовок?</p>
+        <div class="stack" style="gap:7px; font-size:11.8px">
+          <div class="row" style="gap:8px; align-items:center"><span class="box" data-name="h1"></span><span>«Мэр обещает 8 школ и 200 км дорог. Эксперты: без новых ресурсов нереально»</span></div>
+          <div class="row" style="gap:8px; align-items:center"><span class="box" data-name="h2"></span><span>«Половина дорожной техники простаивала весь сезон»</span></div>
+          <div class="row" style="gap:8px; align-items:center"><span class="box" data-name="h3"></span><span>«Город полностью использовал бюджет и мощности подрядчиков: 6 школ и 210 км»</span></div>
+        </div>
+        <p class="q" style="margin-top:6px"><span class="qnum">б</span>Город переходит из L в точку (8; 140). Сколько километров дорог стоит каждая дополнительная школа?</p>
+        <div><span class="blank" data-name="cost_LN" style="width:120px"></span> км за школу</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><p class="q"><span class="qnum">в</span>Может ли город перейти из K в L, ничем не пожертвовав? Почему?</p><div class="ans" data-lines="3" data-name="KL" style="margin-top:6px"></div></div>
+      <div><p class="q"><span class="qnum">г</span>Сравните цену одной школы на шаге 0 → 2 и на шаге 8 → 10. Ваша гипотеза: почему они так различаются?</p><div class="ans" data-lines="3" data-name="hypothesis" style="margin-top:6px"></div></div>
+    </div>
+    <div><p class="q"><span class="qnum">д</span>Точка (10; 0) лежит на кривой, то есть ресурсы используются эффективно. Значит ли это, что такое решение разумно? <span class="fmt" data-f="teacher"></span></p><div class="ans" data-lines="2" data-name="efficient" style="margin-top:6px"></div></div>
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      КПВ строится при допущениях: производятся только два блага, количество ресурсов и технология неизменны, ресурсы используются полностью.
+      Между известными точками мы проводим отрезки, хотя реальная зависимость может быть иной. Гипотезу из пункта «г» проверим в эксперименте.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 8. ЭКСПЕРИМЕНТ · ПРАВИЛА ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_2">
+    <div class="task-head"><span class="no">4.2</span><h3>Эксперимент <span class="accent">«КПВ нашей группы»</span></h3><span class="right"><span class="tag">22 мин</span><span class="rubric rubric--purple"><img src="../../../design-system/icons/fluent-3d/test-tube.png" alt="">Экономическая лаборатория</span></span></div>
+    <div class="card card--lav" style="padding:12px 16px">
+      <div class="label">Вопрос исследования</div>
+      <p style="font-weight:700; font-size:13px">Какие сочетания двух благ доступны нашей группе за одну минуту каждого участника — и почему цена дополнительного слова может расти, когда группа производит больше слов?</p>
+      <p class="small" style="margin-top:6px">Ресурс группы — время: по 60 секунд у каждого. Ничего заранее не готовьте: листы с примерами пришлют в чат в момент старта.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/memo.png" alt=""><div><div class="label">Благо X</div><h4>«Слова»</h4></div></div>
+        <div class="x-rule">Выписывайте <b>существительные на заданную букву</b> от руки на бумаге.
+          <ul><li>в начальной форме, не короче 3 букв;</li><li>без повторов и однокоренных (<i>стол — столик</i> — одно слово);</li><li>имена собственные не считаются.</li></ul></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/abacus.png" alt=""><div><div class="label">Благо Y</div><h4>«Расчёты»</h4></div></div>
+        <div class="x-rule">Решайте примеры <b>по порядку</b>, без калькулятора; пишите только ответы столбиком.
+          <ul><li>засчитываются верные ответы до первого пропуска;</li><li>исправлять можно: зачеркните и напишите рядом;</li><li>неразборчивый ответ не засчитывается.</li></ul></div>
+      </div>
+    </div>
+    <table class="tbl rounds">
+      <tr><th style="width:120px">Раунд</th><th>Группа А (участники 1–3)</th><th>Группа Б (участники 4–6)</th><th style="width:70px" class="c">Время</th></tr>
+      <tr><td><b>1</b></td><td>Слова на «<b>Б</b>»</td><td>Лист расчётов А</td><td class="c">60 с</td></tr>
+      <tr><td><b>2</b></td><td>Лист расчётов А</td><td>Слова на «<b>Б</b>»</td><td class="c">60 с</td></tr>
+      <tr class="sub"><td><b>3 · смешанный</b></td><td colspan="2">Все: слова на «<b>Р</b>» 30 с → по команде «Смена!» → Лист расчётов Б 30 с</td><td class="c">60 с</td></tr>
+    </table>
+    <div class="row" style="align-items:center; gap:14px"><span class="nowrap" style="font-weight:700">Моя группа (А или Б):</span> <span class="box" data-name="mygroup"></span>
+      <span class="muted small" style="font-weight:600">Начинаем и заканчиваем по сигналу · камера включена, микрофон выключен · считаем честно: данные — наблюдения, на них строится общий вывод.</span></div>
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      <b>Наблюдение ≠ граница.</b> Мы наблюдаем три результата: X — слова за минуту, Y — расчёты за минуту, (x; y) — смешанная минута.
+      Границу возможностей мы не видим, а <b>рассчитываем</b> по наблюдениям при допущениях: темп постоянен (нет усталости, разминки и потерь на переключение),
+      результат минуты воспроизводим, время можно делить в любой пропорции. Если наблюдение не совпадёт с расчётом, это говорит о неточности допущений или измерений,
+      а не о нарушении экономической закономерности.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 9. ЭКСПЕРИМЕНТ · МОИ ДАННЫЕ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_2_me">
+    <div class="task-head"><span class="no">4.2</span><h3>Мои данные <span class="accent">и моя граница</span></h3><span class="right"><span class="fmt" data-f="solo"></span><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <div class="row" style="gap:18px">
+      <table class="tbl" style="flex:1">
+        <tr><th>Что измерили или посчитали</th><th style="width:62px" class="c">Знак</th><th style="width:76px" class="c">Число</th></tr>
+        <tr><td>Слова за 60 с</td><td class="c"><b>X</b></td><td class="in"><span class="cell" data-name="X" data-align="center"></span></td></tr>
+        <tr><td>Расчёты за 60 с</td><td class="c"><b>Y</b></td><td class="in"><span class="cell" data-name="Y" data-align="center"></span></td></tr>
+        <tr><td>Слова за 30 с смешанного раунда</td><td class="c"><b>x</b></td><td class="in"><span class="cell" data-name="x" data-align="center"></span></td></tr>
+        <tr><td>Расчёты за 30 с смешанного раунда</td><td class="c"><b>y</b></td><td class="in"><span class="cell" data-name="y" data-align="center"></span></td></tr>
+        <tr class="sub"><td>Цена одного моего слова в расчётах</td><td class="c"><b>Y / X</b></td><td class="in"><span class="cell" data-name="ratio" data-align="center"></span></td></tr>
+        <tr class="sub"><td>Индекс использования минуты</td><td class="c"><b>x/X + y/Y</b></td><td class="in"><span class="cell" data-name="I" data-align="center"></span></td></tr>
+      </table>
+      <div class="card" style="padding:6px; flex:none">
+        <div data-fig="grid" data-cfg='{"cols":8,"rows":8,"cell":28,"x":{"label":"X, слова"},"y":{"label":"Y, расчёты"}}'></div>
+      </div>
+    </div>
+    <ol class="steps" style="grid-template-columns:1fr">
+      <li data-n="1">Выберите масштаб так, чтобы X и Y поместились на сетке. Отметьте точки (X; 0) и (0; Y) и соедините их отрезком: это ваша граница возможностей <b>по модели</b>.</li>
+      <li data-n="2">Отметьте смешанную точку (x; y). Сравните её с отрезком с помощью индекса x/X + y/Y.</li>
+    </ol>
+    <div class="card card--lime" style="padding:12px 16px">
+      <div class="row" style="align-items:center; gap:14px; flex-wrap:wrap"><b>Моя смешанная точка:</b>
+        <span class="choice" data-name="where" data-options="внутри (индекс меньше 0,9)|на границе (0,9–1,1)|за пределами (больше 1,1)"></span></div>
+      <p class="small" style="margin-top:6px">Допуск ±0,1 учитывает погрешность измерения: одно слово или один пример — заметная доля минутного результата.</p>
+    </div>
+    <div>
+      <p class="q">Какое допущение модели могло не выполниться в вашем случае? Почему вы так думаете?</p>
+      <div class="ans" data-lines="3" data-name="assumption" style="margin-top:6px"></div>
+    </div>
+    <div class="note">
+      <span class="rubric rubric--dark"><img src="../../../design-system/icons/fluent-3d/warning.png" alt="">Не перепутайте</span>
+      Граница <b>одного</b> человека по построению прямая: каждое следующее слово стоит ему одинаковое число расчётов (Y / X). Возрастающая цена может появиться только у <b>группы</b>, если участники различаются.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 10. ЭКСПЕРИМЕНТ · ДАННЫЕ ГРУППЫ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_2_gr">
+    <div class="task-head"><span class="no">4.2</span><h3>Данные <span class="accent">группы</span></h3><span class="right"><span class="fmt" data-f="group"></span><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <p class="lead">Перепишите данные с экрана преподавателя. Затем расставьте участников в очередь: первым на слова переходит тот, у кого слово «стоит» меньше всего расчётов (наименьшее Y / X).</p>
+    <table class="tbl">
+      <tr><th style="width:28px" class="c">№</th><th>Участник</th><th class="c" style="width:62px">X</th><th class="c" style="width:62px">Y</th><th class="c" style="width:70px">Y / X</th><th class="c" style="width:62px">x</th><th class="c" style="width:62px">y</th><th class="c" style="width:74px">Место в очереди</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td class="in"><span class="cell" data-name="m1"></span></td><td class="in"><span class="cell" data-name="m1_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m1_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m1_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m1_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m1_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m1_q" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">2</span></td><td class="in"><span class="cell" data-name="m2"></span></td><td class="in"><span class="cell" data-name="m2_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m2_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m2_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m2_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m2_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m2_q" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">3</span></td><td class="in"><span class="cell" data-name="m3"></span></td><td class="in"><span class="cell" data-name="m3_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m3_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m3_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m3_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m3_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m3_q" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">4</span></td><td class="in"><span class="cell" data-name="m4"></span></td><td class="in"><span class="cell" data-name="m4_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m4_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m4_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m4_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m4_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m4_q" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">5</span></td><td class="in"><span class="cell" data-name="m5"></span></td><td class="in"><span class="cell" data-name="m5_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m5_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m5_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m5_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m5_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m5_q" data-align="center"></span></td></tr>
+      <tr><td class="c"><span class="n">6</span></td><td class="in"><span class="cell" data-name="m6"></span></td><td class="in"><span class="cell" data-name="m6_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="m6_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m6_r" data-align="center"></span></td><td class="in"><span class="cell" data-name="m6_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="m6_y" data-align="center"></span></td><td class="in"><span class="cell" data-name="m6_q" data-align="center"></span></td></tr>
+      <tr class="sub"><td></td><td>Сумма по группе</td><td class="in"><span class="cell" data-name="sum_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="sum_Y" data-align="center"></span></td><td class="c muted">—</td><td class="in"><span class="cell" data-name="sum_x" data-align="center"></span></td><td class="in"><span class="cell" data-name="sum_y" data-align="center"></span></td><td></td></tr>
+    </table>
+
+    <div class="task-head" style="margin-top:4px"><h3 style="font-size:14px">Граница группы: <span class="accent">переводим по одному</span></h3></div>
+    <p class="lead">Шаг 0 — все считают: точка (0; ΣY). На каждом шаге следующий по очереди участник переходит на слова: X группы растёт на его X, Y группы падает на его Y.</p>
+    <table class="tbl">
+      <tr><th style="width:52px" class="c">Шаг</th><th>Кто переходит на слова</th><th class="c" style="width:100px">X группы</th><th class="c" style="width:100px">Y группы</th><th class="c" style="width:150px">Цена слова на шаге (Y / X)</th></tr>
+      <tr class="sub"><td class="c"><b>0</b></td><td>никто: все считают</td><td class="c"><b>0</b></td><td class="in"><span class="cell" data-name="s0_Y" data-align="center"></span></td><td class="c muted">—</td></tr>
+      <tr><td class="c"><b>1</b></td><td class="in"><span class="cell" data-name="s1_who"></span></td><td class="in"><span class="cell" data-name="s1_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s1_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s1_p" data-align="center"></span></td></tr>
+      <tr><td class="c"><b>2</b></td><td class="in"><span class="cell" data-name="s2_who"></span></td><td class="in"><span class="cell" data-name="s2_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s2_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s2_p" data-align="center"></span></td></tr>
+      <tr><td class="c"><b>3</b></td><td class="in"><span class="cell" data-name="s3_who"></span></td><td class="in"><span class="cell" data-name="s3_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s3_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s3_p" data-align="center"></span></td></tr>
+      <tr><td class="c"><b>4</b></td><td class="in"><span class="cell" data-name="s4_who"></span></td><td class="in"><span class="cell" data-name="s4_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s4_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s4_p" data-align="center"></span></td></tr>
+      <tr><td class="c"><b>5</b></td><td class="in"><span class="cell" data-name="s5_who"></span></td><td class="in"><span class="cell" data-name="s5_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s5_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s5_p" data-align="center"></span></td></tr>
+      <tr><td class="c"><b>6</b></td><td class="in"><span class="cell" data-name="s6_who"></span></td><td class="in"><span class="cell" data-name="s6_X" data-align="center"></span></td><td class="in"><span class="cell" data-name="s6_Y" data-align="center"></span></td><td class="in"><span class="cell" data-name="s6_p" data-align="center"></span></td></tr>
+    </table>
+    <p class="small muted">Если участников пятеро, строку 6 оставьте пустой. Если у двух участников одинаковое Y / X, порядок между ними не важен.</p>
+  </div>
+</section>
+
+<!-- ===================================================== 11. ЭКСПЕРИМЕНТ · ГРАФИК ГРУППЫ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_2_plot">
+    <div class="task-head"><span class="no">4.2</span><h3>Граница <span class="accent">нашей группы</span></h3><span class="right"><span class="fmt" data-f="group"></span><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <div class="row" style="gap:16px; align-items:center; font-size:12px; font-weight:700">Масштаб: 1 клетка по X = <span class="blank" data-name="scale_x" style="width:60px"></span> слов; по Y = <span class="blank" data-name="scale_y" style="width:60px"></span> расчётов</div>
+    <div class="card" style="padding:8px; align-self:center">
+      <div data-fig="grid" data-cfg='{"cols":17,"rows":13,"cell":32,"x":{"label":"X группы, слова"},"y":{"label":"Y группы, расчёты"}}'></div>
+    </div>
+    <div class="grid3" style="gap:12px">
+      <div class="card card--flat" style="padding:10px 12px"><div class="label">Строим</div><p class="small"><b style="color:var(--purple)">● Вершины границы</b> — шаги 0–6 из таблицы. Соедините их по порядку.</p></div>
+      <div class="card card--flat" style="padding:10px 12px"><div class="label">Наносим</div><p class="small"><b>○ «Алфавитный план»</b> — точки, которые покажет преподаватель: участники переходят на слова по списку, а не по очереди Y / X.</p></div>
+      <div class="card card--flat" style="padding:10px 12px"><div class="label">Наносим</div><p class="small"><b>◆ Смешанная точка группы</b> — (Σx; Σy) из таблицы данных группы.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 12. ЭКСПЕРИМЕНТ · ОБСУЖДЕНИЕ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_2_d" style="gap:12px">
+    <div class="task-head"><span class="no">4.2</span><h3>Что показал <span class="accent">эксперимент</span></h3><span class="right"><span class="fmt" data-f="teacher"></span><span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span></span></div>
+    <div><p class="q"><span class="qnum">1</span>Какие точки на графике мы <b>наблюдали</b>, а какие <b>рассчитали</b> по модели? Почему границу нельзя просто «увидеть»?</p><div class="ans" data-lines="2" data-name="q1" style="margin-top:5px"></div></div>
+    <div><p class="q"><span class="qnum">2</span>Кого выгоднее первым перевести на слова и почему? Чему равна цена слова для участника с наименьшим и с наибольшим Y / X?</p><div class="ans" data-lines="2" data-name="q2" style="margin-top:5px"></div></div>
+    <div><p class="q"><span class="qnum">3</span>Как меняется цена слова для группы вдоль границы? Получилась ли граница заметно выгнутой? Из-за чего — или почему нет?</p><div class="ans" data-lines="2" data-name="q3" style="margin-top:5px"></div></div>
+    <div><p class="q"><span class="qnum">4</span>Где лежат точки «алфавитного плана»? Что это говорит о распределении ресурсов?</p><div class="ans" data-lines="2" data-name="q4" style="margin-top:5px"></div></div>
+    <div><p class="q"><span class="qnum">5</span>Где лежит смешанная точка группы? Что выгоднее группе: каждому делить минуту пополам или специализироваться? Мог ли вывод оказаться другим?</p><div class="ans" data-lines="2" data-name="q5" style="margin-top:5px"></div></div>
+    <div><p class="q"><span class="qnum">6</span>Какие методы науки мы использовали? Можно ли по нашей группе делать выводы обо всех людях?</p><div class="ans" data-lines="2" data-name="q6" style="margin-top:5px"></div></div>
+    <div class="card card--purple" style="padding:12px 16px">
+      <div class="label">Главный вывод эксперимента — своими словами</div>
+      <div class="ans" data-lines="2" data-name="conclusion" style="margin-top:6px; background:#fff; border-color:#fff"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 13. 4.3 СДВИГИ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="4_3">
+    <div class="task-head"><span class="no">4.3</span><h3>Что сдвинет <span class="accent">нашу КПВ?</span></h3><span class="right"><span class="fmt-row"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span><span class="tag">4 мин</span></span></div>
+    <p class="lead">Набросайте на мини-осях, что случится с границей группы (серая линия — исходная граница). В клетку впишите код:
+      <b>Н</b> — сдвиг наружу, <b>В</b> — сдвиг внутрь, <b>Сл</b> — меняется только максимум слов, <b>Р</b> — только максимум расчётов, <b>К</b> — движение вдоль кривой, граница не меняется.</p>
+    <div class="grid3" style="gap:16px">
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">а</span>Для расчётов разрешили калькулятор.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":110,"xl":"слова","yl":"расчёты"}'></div><span class="box" data-name="a"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">б</span>К группе присоединился седьмой участник.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":110,"xl":"слова","yl":"расчёты"}'></div><span class="box" data-name="b"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">в</span>Вместо 60 секунд каждому дали 90.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":110,"xl":"слова","yl":"расчёты"}'></div><span class="box" data-name="c"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">г</span>Один участник ушёл с занятия.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":110,"xl":"слова","yl":"расчёты"}'></div><span class="box" data-name="d"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">д</span>Группа решила, что слова важнее, и перевела на них ещё двоих.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":110,"xl":"слова","yl":"расчёты"}'></div><span class="box" data-name="e"></span></div></div>
+      <div class="card card--lime" style="padding:10px 12px"><p style="font-weight:700; min-height:54px"><span class="qnum">е</span>Придумайте своё событие, которое сдвинет границу внутрь.</p><div class="ans" data-lines="3" data-name="own"></div></div>
+    </div>
+    <div>
+      <p class="q">Почему в случае «в» реальный рост выпуска может оказаться меньше, чем предсказывает модель?</p>
+      <div class="ans" data-lines="2" data-name="why_less" style="margin-top:6px"></div>
+    </div>
+    <div class="card card--purple" style="display:flex; gap:14px; align-items:center; padding:14px 18px">
+      <img src="../../../design-system/icons/fluent-3d/chart-increasing.png" alt="" style="width:44px;height:44px">
+      <div><div class="label">Сдвиг или движение?</div>
+      <div style="font-size:12.5px; line-height:1.45">Граница сдвигается, когда меняются ресурсы или технология. Когда меняется только решение, <b>что</b> производить, мы движемся вдоль границы.</div></div>
+    </div>
+  </div>
+</section>
+<!-- ===================================================== 14. БЛОК 5 ===================================================== -->
+<section class="page">
+  <div class="body" data-task="5_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/thinking-face.png" alt=""></div>
+      <div><div class="k">Блок 5</div><div class="t">Мышление экономиста</div></div>
+      <div class="meta"><span class="min">6 мин</span></div>
+    </div>
+    <div class="task-head"><span class="no">5.1</span><h3>Факт <span class="accent">или оценка?</span></h3><span class="right"><span class="fmt-row"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="teacher"></span></span><span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span></span></div>
+    <p class="lead">Колонка из газеты вымышленной страны N. Отметьте каждое предложение: <b>П</b> — позитивное, <b>Н</b> — нормативное.</p>
+    <div class="card">
+      <div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/scroll.png" alt=""><div><div class="label">Колонка экономического обозревателя</div><h4>Минимальная зарплата выросла</h4></div></div>
+      <table style="width:100%; border-collapse:collapse; font-size:12.3px">
+        <tr><td style="width:28px; vertical-align:top; padding:5px 0"><span class="qnum">1</span></td><td style="padding:5px 8px">С 1 января в стране N минимальную зарплату повысили на 15%.</td><td style="width:40px"><span class="box" data-name="n1"></span></td></tr>
+        <tr><td style="vertical-align:top; padding:5px 0"><span class="qnum">2</span></td><td style="padding:5px 8px">Это справедливое решение: на прежнюю сумму невозможно жить достойно.</td><td><span class="box" data-name="n2"></span></td></tr>
+        <tr><td style="vertical-align:top; padding:5px 0"><span class="qnum">3</span></td><td style="padding:5px 8px">Часть экономистов ожидает, что небольшие фирмы начнут нанимать меньше работников.</td><td><span class="box" data-name="n3"></span></td></tr>
+        <tr><td style="vertical-align:top; padding:5px 0"><span class="qnum">4</span></td><td style="padding:5px 8px">Государству следовало бы компенсировать малому бизнесу рост расходов на зарплату.</td><td><span class="box" data-name="n4"></span></td></tr>
+        <tr><td style="vertical-align:top; padding:5px 0"><span class="qnum">5</span></td><td style="padding:5px 8px">После прошлого повышения безработица среди молодёжи выросла на 30 процентных пунктов.</td><td><span class="box" data-name="n5"></span></td></tr>
+        <tr><td style="vertical-align:top; padding:5px 0"><span class="qnum">6</span></td><td style="padding:5px 8px">Повышать минимальную зарплату быстрее, чем растёт производительность труда, — плохая идея.</td><td><span class="box" data-name="n6"></span></td></tr>
+      </table>
+    </div>
+    <div class="grid2">
+      <div><p class="q"><span class="qnum">б</span>Какое позитивное суждение вызывает у вас сомнение? Как его проверить?</p><div class="ans" data-lines="3" data-name="doubt" style="margin-top:6px"></div></div>
+      <div><p class="q"><span class="qnum">в</span>Переформулируйте предложение 6 так, чтобы его можно было проверить данными.</p><div class="ans" data-lines="3" data-name="rephrase" style="margin-top:6px"></div></div>
+    </div>
+    <div class="note note--purple">
+      <span class="rubric rubric--lav"><img src="../../../design-system/icons/fluent-3d/speech-balloon.png" alt="">Обсудите и аргументируйте</span>
+      <p class="q"><span class="qnum">г</span>Что экономист как учёный может сказать о повышении минимальной зарплаты, а чего сказать не может?</p>
+      <div class="ans" data-lines="2" data-name="scientist" style="margin-top:6px"></div>
+    </div>
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      Деление на позитивные и нормативные суждения аналитическое. В реальных текстах они переплетены: даже выбор, что измерять и как назвать явление, может содержать оценку.
+      Задача — увидеть, какая часть утверждения проверяется данными. Позитивное суждение может оказаться ложным: тип суждения не зависит от того, верно ли оно.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 15. БЛОК 6 · КЕЙС ===================================================== -->
+<section class="page">
+  <div class="body" data-task="6_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/soft-ice-cream.png" alt=""></div>
+      <div><div class="k">Блок 6</div><div class="t">Экономика в действии</div></div>
+      <div class="meta"><span class="min">10 мин</span></div>
+    </div>
+    <div class="card card--lime" style="padding:14px 16px">
+      <div class="row" style="align-items:center; margin-bottom:6px"><div class="label" style="flex:1">Кейс «Северный пломбир» · вымышленная фабрика, Вологда</div><span class="rubric rubric--lime" style="box-shadow:none"><img src="../../../design-system/icons/fluent-3d/briefcase.png" alt="">Экономический кейс</span></div>
+      <p style="font-size:12.2px">Марина Соколова открыла фабрику мороженого. Она вложила <b>4 млн ₽</b> собственных сбережений и взяла в банке <b>кредит 6 млн ₽</b> под 18% годовых.
+        Земельный участок под цехом фабрика <b>арендует у города</b>. На деньги купили две линии фризеров, холодильную камеру и рефрижераторный грузовик.
+        На фабрике работают 25 человек, в том числе технолог Олег: он разработал рецептуру фирменного пломбира. Молоко и сливки закупают у фермеров области.</p>
+      <p style="font-size:12.2px">Фабрика платит метеосервису за доступ к подробным <b>прогнозам погоды</b>: в жаркие недели спрос вырастает вдвое, и выпуск планируют на 10 дней вперёд.
+        Фабрика платит налог на прибыль. Региональный фонд поддержки предпринимательства компенсировал ей часть стоимости фризеров. Свободные деньги лежат на расчётном счёте,
+        часть прибыли вложена в облигации федерального займа. Работники тратят зарплату в городе, в том числе на мороженое. Мама Олега получает пенсию.</p>
+    </div>
+    <div class="task-head"><span class="no">6.1</span><h3>Факторы <span class="accent">и доходы</span></h3><span class="right"><span class="fmt" data-f="pair"></span><span class="tag">4 мин</span></span></div>
+    <table class="tbl">
+      <tr><th style="width:118px">Фактор</th><th>Что в кейсе</th><th style="width:100px">Кто владелец</th><th style="width:100px">Факторный доход</th><th style="width:100px">Кто получает</th></tr>
+      <tr><td><b>Земля</b></td><td class="in"><span class="cell tall" data-name="land_what"></span></td><td class="in"><span class="cell tall" data-name="land_owner"></span></td><td class="in"><span class="cell tall" data-name="land_inc"></span></td><td class="in"><span class="cell tall" data-name="land_who"></span></td></tr>
+      <tr><td><b>Труд</b></td><td class="in"><span class="cell tall" data-name="lab_what"></span></td><td class="in"><span class="cell tall" data-name="lab_owner"></span></td><td class="in"><span class="cell tall" data-name="lab_inc"></span></td><td class="in"><span class="cell tall" data-name="lab_who"></span></td></tr>
+      <tr><td><b>Капитал</b></td><td class="in"><span class="cell tall" data-name="cap_what"></span></td><td class="in"><span class="cell tall" data-name="cap_owner"></span></td><td class="in"><span class="cell tall" data-name="cap_inc"></span></td><td class="in"><span class="cell tall" data-name="cap_who"></span></td></tr>
+      <tr><td><b>Предпринима&shy;тельские способности</b></td><td class="in"><span class="cell tall" data-name="ent_what"></span></td><td class="in"><span class="cell tall" data-name="ent_owner"></span></td><td class="in"><span class="cell tall" data-name="ent_inc"></span></td><td class="in"><span class="cell tall" data-name="ent_who"></span></td></tr>
+      <tr><td><b>Информация</b></td><td class="in"><span class="cell tall" data-name="inf_what"></span></td><td class="in"><span class="cell tall" data-name="inf_owner"></span></td><td class="in"><span class="cell tall" data-name="inf_inc"></span></td><td class="in"><span class="cell tall" data-name="inf_who"></span></td></tr>
+    </table>
+    <div class="grid2">
+      <div><p class="q"><span class="qnum">а</span>Кредит 6 млн ₽ — это фактор «капитал»? Когда деньги становятся физическим капиталом?</p><div class="ans" data-lines="2" data-name="credit" style="margin-top:6px"></div></div>
+      <div><p class="q"><span class="qnum">б</span>Почему у дохода от информации нет общепринятого названия?</p><div class="ans" data-lines="2" data-name="info_income" style="margin-top:6px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 16. БЛОК 6 · КРУГООБОРОТ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="6_2" style="gap:14px">
+    <div class="task-head"><span class="no">6.2</span><h3>Кругооборот <span class="accent">с государством</span></h3><span class="right"><span class="fmt-row"><span class="fmt" data-f="solo" data-label="no"></span><span class="arrow">→</span><span class="fmt" data-f="group"></span></span><span class="tag">6 мин</span></span></div>
+    <p class="lead">Модель конспекта дополнена государством. Для каждого события из кейса впишите букву стрелки (или две буквы, если поток проходит через рынок).</p>
+    <div class="card" style="padding:8px 10px">
+      <svg width="643" height="372" viewBox="0 0 643 372" font-family="Manrope">
+        <defs>
+          <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#29213D"/></marker>
+          <marker id="fp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6046E0"/></marker>
+        </defs>
+        <g fill="none" stroke-width="2.2">
+          <!-- блага и ресурсы: сплошные -->
+          <path d="M575,140 L575,47 L425,47" stroke="#29213D" marker-end="url(#fa)"/>      <!-- А -->
+          <path d="M220,47 L70,47 L70,140" stroke="#29213D" marker-end="url(#fa)"/>        <!-- Б -->
+          <path d="M70,222 L70,322 L220,322" stroke="#29213D" marker-end="url(#fa)"/>     <!-- Д -->
+          <path d="M425,322 L575,322 L575,222" stroke="#29213D" marker-end="url(#fa)"/>   <!-- Е -->
+          <!-- деньги: пунктир -->
+          <g stroke="#6046E0" stroke-dasharray="7 5">
+            <path d="M34,140 L34,10 L282,10 L282,22" marker-end="url(#fp)"/>           <!-- В -->
+            <path d="M363,22 L363,10 L611,10 L611,140" marker-end="url(#fp)"/>         <!-- Г -->
+            <path d="M611,222 L611,360 L363,360 L363,348" marker-end="url(#fp)"/>      <!-- Ж -->
+            <path d="M282,348 L282,360 L34,360 L34,222" marker-end="url(#fp)"/>        <!-- З -->
+            <path d="M508,166 L408,166" marker-end="url(#fp)"/>                         <!-- И -->
+            <path d="M408,196 L508,196" marker-end="url(#fp)"/>                         <!-- К -->
+            <path d="M135,166 L235,166" marker-end="url(#fp)"/>                         <!-- Л -->
+            <path d="M235,196 L135,196" marker-end="url(#fp)"/>                         <!-- М -->
+          </g>
+        </g>
+        <!-- узлы -->
+        <rect x="222" y="24" width="201" height="46" rx="10" fill="#6046E0" stroke="#29213D" stroke-width="2"/>
+        <text x="322" y="44" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">Рынок товаров</text><text x="322" y="60" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">и услуг</text>
+        <rect x="222" y="300" width="201" height="46" rx="10" fill="#D4E12F" stroke="#29213D" stroke-width="2"/>
+        <text x="322" y="328" fill="#29213D" font-size="12" font-weight="800" text-anchor="middle">Рынок ресурсов</text>
+        <rect x="8" y="142" width="125" height="78" rx="12" fill="#fff" stroke="#29213D" stroke-width="2"/>
+        <image href="../../../design-system/icons/fluent-3d/house.png" x="53" y="148" width="34" height="34"/><text x="70" y="204" font-size="12" font-weight="800" text-anchor="middle">Домохозяйства</text>
+        <rect x="510" y="142" width="125" height="78" rx="12" fill="#fff" stroke="#29213D" stroke-width="2"/>
+        <image href="../../../design-system/icons/fluent-3d/factory.png" x="555" y="148" width="34" height="34"/><text x="572" y="204" font-size="12" font-weight="800" text-anchor="middle">Фирмы</text>
+        <rect x="237" y="146" width="169" height="70" rx="12" fill="#29213D"/>
+        <image href="../../../design-system/icons/fluent-3d/classical-building.png" x="304" y="152" width="34" height="34"/><text x="321" y="204" fill="#D4E12F" font-size="12" font-weight="800" text-anchor="middle">Государство</text>
+        <!-- буквы -->
+        <g font-size="11.5" font-weight="800" text-anchor="middle">
+          <g fill="#D4E12F" stroke="#29213D" stroke-width="1.8">
+            <circle cx="500" cy="47" r="11"/><circle cx="145" cy="47" r="11"/><circle cx="145" cy="322" r="11"/><circle cx="500" cy="322" r="11"/>
+          </g>
+          <g fill="#fff" stroke="#6046E0" stroke-width="1.8">
+            <circle cx="158" cy="10" r="11"/><circle cx="487" cy="10" r="11"/><circle cx="487" cy="360" r="11"/><circle cx="158" cy="360" r="11"/>
+            <circle cx="458" cy="166" r="11"/><circle cx="458" cy="196" r="11"/><circle cx="185" cy="166" r="11"/><circle cx="185" cy="196" r="11"/>
+          </g>
+          <text x="500" y="51">А</text><text x="145" y="51">Б</text><text x="145" y="326">Д</text><text x="500" y="326">Е</text>
+          <g fill="#6046E0"><text x="158" y="14">В</text><text x="487" y="14">Г</text><text x="487" y="364">Ж</text><text x="158" y="364">З</text>
+          <text x="458" y="170">И</text><text x="458" y="200">К</text><text x="185" y="170">Л</text><text x="185" y="200">М</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="flow-legend"><span><span style="display:inline-block; width:28px; border-top:2.4px solid var(--ink); vertical-align:middle; margin-right:6px"></span>блага и ресурсы</span>
+      <span><span style="display:inline-block; width:28px; border-top:2.4px dashed var(--purple); vertical-align:middle; margin-right:6px"></span>деньги</span></div>
+    <div class="grid2" style="gap:12px 20px; font-size:11.8px">
+      <div class="stack" style="gap:6px">
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e1" data-align="center" style="width:58px; flex:none"></span><span><b>1.</b> Олег работает технологом на фабрике</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e2" data-align="center" style="width:58px; flex:none"></span><span><b>2.</b> Фабрика платит Олегу зарплату</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e3" data-align="center" style="width:58px; flex:none"></span><span><b>3.</b> Семья работника покупает мороженое</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e4" data-align="center" style="width:58px; flex:none"></span><span><b>4.</b> Фабрика отгружает мороженое в магазины</span></div>
+      </div>
+      <div class="stack" style="gap:6px">
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e5" data-align="center" style="width:58px; flex:none"></span><span><b>5.</b> Фабрика платит налог на прибыль</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e6" data-align="center" style="width:58px; flex:none"></span><span><b>6.</b> С зарплаты Олега удерживают НДФЛ</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e7" data-align="center" style="width:58px; flex:none"></span><span><b>7.</b> Фонд компенсирует часть стоимости фризеров</span></div>
+        <div class="row" style="gap:8px; align-items:center"><span class="cell" data-name="e8" data-align="center" style="width:58px; flex:none"></span><span><b>8.</b> Мама Олега получает пенсию</span></div>
+      </div>
+    </div>
+    <div><p class="q">Почему зарплата Олега для фабрики — расход, а для его семьи — доход? Как это связано с идеей кругооборота?</p><div class="ans" data-lines="2" data-name="flow" style="margin-top:6px"></div></div>
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      Схема — упрощение. В ней нет банков (а кредит Марины прошёл через банк), нет других стран, не показаны сбережения и инвестиции.
+      Ценность схемы в том, что она показывает главное — взаимозависимость доходов и расходов.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 17. БЛОК 7 · ИТОГИ ===================================================== -->
+<section class="page">
+  <div class="body" data-task="7_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/bullseye.png" alt=""></div>
+      <div><div class="k">Блок 7</div><div class="t">Подведите итоги</div></div>
+      <div class="meta"><span class="min">3 мин</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="q">Что сегодня стало понятнее?</p><div class="ans" data-lines="3" data-name="clearer" style="margin-top:6px"></div></div>
+      <div class="card"><p class="q">Какую ошибку удалось обнаружить в собственном понимании?</p><div class="ans" data-lines="3" data-name="mistake" style="margin-top:6px"></div></div>
+      <div class="card"><p class="q">Какое задание оказалось самым сложным — и почему?</p><div class="ans" data-lines="3" data-name="hardest" style="margin-top:6px"></div></div>
+      <div class="card"><p class="q">Какой вопрос у меня ещё остался?</p><div class="ans" data-lines="3" data-name="question" style="margin-top:6px"></div></div>
+    </div>
+    <div class="task-head"><h3 style="font-size:15px">Самооценка <span class="accent">умений</span></h3><span class="right"><span class="rubric rubric--white"><img src="../../../design-system/icons/fluent-3d/bullseye.png" alt="">Подведите итоги</span></span></div>
+    <table class="tbl self">
+      <tr><th>Я умею…</th><th style="width:330px">Как у меня получается</th></tr>
+      <tr><td>классифицировать блага с учётом условий</td><td><span class="choice" data-name="sk1" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+      <tr><td>находить альтернативную стоимость</td><td><span class="choice" data-name="sk2" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+      <tr><td>отличать наблюдаемую комбинацию выпуска от границы возможностей</td><td><span class="choice" data-name="sk3" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+      <tr><td>объяснять форму и сдвиги КПВ</td><td><span class="choice" data-name="sk4" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+      <tr><td>отличать позитивное суждение от нормативного</td><td><span class="choice" data-name="sk5" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+      <tr><td>описывать кругооборот и факторные доходы</td><td><span class="choice" data-name="sk6" data-options="уверенно|с подсказкой|пока путаюсь"></span></td></tr>
+    </table>
+    <div class="card card--purple" style="display:flex; gap:16px; align-items:center; padding:14px 18px">
+      <img src="../../../design-system/icons/fluent-3d/light-bulb.png" alt="" style="width:46px;height:46px">
+      <div style="flex:1"><div class="label">Главная мысль занятия — допишите</div>
+        <div style="font-size:13px; line-height:1.9">Ресурсы ограничены, поэтому любое решение имеет <span class="blank" data-name="idea1" style="width:200px; background:#fff"></span>,
+        а её величина зависит от <span class="blank" data-name="idea2" style="width:220px; background:#fff"></span>.</div></div>
+    </div>
+  </div>
+</section>
+<!-- ===================================================== РЕЗЕРВ ===================================================== -->
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r1">
+    <div class="card card--dark" style="display:flex; gap:16px; align-items:center; padding:16px 20px">
+      <div class="disc" style="width:58px;height:58px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none"><img src="../../../design-system/icons/fluent-3d/hourglass-done.png" alt="" style="width:38px;height:38px"></div>
+      <div style="flex:1"><div class="label">★ Резерв</div><div style="font-weight:800; font-size:22px; text-transform:uppercase; line-height:1.15">Если осталось время — и после занятия</div>
+      <div style="font-size:12px; margin-top:4px; color:#E9E6F3">Задания не входят в основной маршрут. Преподаватель выбирает их по ситуации в группе; остальные можно выполнить дома.</div></div>
+    </div>
+    <div class="task-head"><span class="no">Р1</span><h3>Лишнее <span class="accent">звено</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 1</span><span class="fmt" data-f="pair"></span></span></div>
+    <p class="lead">В каждой строке одно понятие лишнее. Назовите его и принцип, который объединяет остальные три.</p>
+    <table class="tbl">
+      <tr><th>Ряд</th><th style="width:140px">Лишнее</th><th style="width:220px">Принцип</th></tr>
+      <tr><td>заработная плата · рента · налог · процент</td><td class="in"><span class="cell" data-name="x1"></span></td><td class="in"><span class="cell" data-name="p1"></span></td></tr>
+      <tr><td>наблюдение · эксперимент · нормативное суждение · моделирование</td><td class="in"><span class="cell" data-name="x2"></span></td><td class="in"><span class="cell" data-name="p2"></span></td></tr>
+      <tr><td>домохозяйства · фирмы · рынок ресурсов · государство</td><td class="in"><span class="cell" data-name="x3"></span></td><td class="in"><span class="cell" data-name="p3"></span></td></tr>
+      <tr><td>станок · здание цеха · акции · грузовик</td><td class="in"><span class="cell" data-name="x4"></span></td><td class="in"><span class="cell" data-name="p4"></span></td></tr>
+      <tr><td>ВВП · инфляция · издержки фирмы · безработица</td><td class="in"><span class="cell" data-name="x5"></span></td><td class="in"><span class="cell" data-name="p5"></span></td></tr>
+    </table>
+    <div data-task="r2" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р2</span><h3>Путь футболки: <span class="accent">найдите ошибки</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 2</span><span class="rubric rubric--dark"><img src="../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt="">Найдите ошибку</span></span></div>
+      <div class="card" style="padding:12px 16px; font-size:12px; line-height:1.5">
+        <div class="label">Фрагмент школьного доклада</div>
+        (1) Хлопок вырастили в Узбекистане, на фабрике в Иванове из него сделали ткань и сшили футболку — это стадия производства.
+        (2) Грузовик доставил партию футболок со склада фабрики в магазин — это стадия обмена, ведь товар сменил место.
+        (3) Фабрика выплатила швеям зарплату, перечислила налоги, а владельцы получили прибыль — это стадия распределения.
+        (4) Покупательница заплатила за футболку на кассе — это потребление, ведь она стала потребителем.
+        (5) Через год футболку сдали в пункт сбора одежды, и из неё сделали утеплитель: потребление может стать началом нового производства.
+        (6) Стадии всегда идут в одном порядке, и без обмена потребление невозможно.
+      </div>
+      <p class="lead">В трёх предложениях есть ошибки. Найдите их и исправьте.</p>
+      <table class="tbl">
+        <tr><th style="width:90px" class="c">№ предл.</th><th>В чём ошибка</th><th>Как правильно</th></tr>
+        <tr><td class="in"><span class="cell" data-name="e1_n" data-align="center"></span></td><td class="in"><span class="cell tall" data-name="e1_err"></span></td><td class="in"><span class="cell tall" data-name="e1_fix"></span></td></tr>
+        <tr><td class="in"><span class="cell" data-name="e2_n" data-align="center"></span></td><td class="in"><span class="cell tall" data-name="e2_err"></span></td><td class="in"><span class="cell tall" data-name="e2_fix"></span></td></tr>
+        <tr><td class="in"><span class="cell" data-name="e3_n" data-align="center"></span></td><td class="in"><span class="cell tall" data-name="e3_err"></span></td><td class="in"><span class="cell tall" data-name="e3_fix"></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r3">
+    <div class="task-head"><span class="no">Р3</span><h3>Близнецы, <span class="accent">но не одно и то же</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 2</span><span class="fmt" data-f="solo"></span></span></div>
+    <p class="lead">Выберите <b>две</b> пары и для каждой придумайте собственную ситуацию, в которой понятия расходятся.</p>
+    <div class="row" style="gap:8px; flex-wrap:wrap"><span class="pill">ресурс ↔ фактор производства</span><span class="pill">бесплатное ↔ свободное благо</span><span class="pill">деньги ↔ капитал</span><span class="pill">цена ↔ альтернативная стоимость</span><span class="pill">экономика-хозяйство ↔ экономика-наука</span></div>
+    <div class="grid2">
+      <div class="card"><div class="ans-label">Пара 1 <span class="blank" data-name="pair1" style="width:200px"></span></div><div class="ans" data-lines="3" data-name="sit1" style="margin-top:6px"></div></div>
+      <div class="card"><div class="ans-label">Пара 2 <span class="blank" data-name="pair2" style="width:200px"></span></div><div class="ans" data-lines="3" data-name="sit2" style="margin-top:6px"></div></div>
+    </div>
+    <div data-task="r4" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р4</span><h3>Спонсор <span class="accent">с условием</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 3</span><span class="tag tag--multi">верных решений несколько</span></span></div>
+      <p class="lead">Вернитесь к кейсу «Грант для школы» (стр. 5). IT-компания готова оплатить курс углублённой математики (Г), если школа <b>сама</b> купит наборы робототехники (Б). Выгодно ли это школе? Какова альтернативная стоимость согласия?</p>
+      <div class="ans" data-lines="4" data-name="sponsor"></div>
+    </div>
+    <div data-task="r5" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р5</span><h3>Одно событие — <span class="accent">три уровня</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 5</span><span class="fmt" data-f="pair"></span></span></div>
+      <p class="lead">В 2024 году мировые цены на какао-бобы выросли более чем вдвое из-за неурожая в Западной Африке. Что происходит на каждом уровне и какой вопрос задал бы экономист?</p>
+      <div class="grid3">
+        <div class="card"><div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/globe-showing-europe-africa.png" alt=""><h4>Мировая экономика</h4></div><div class="ans" data-lines="5" data-name="world"></div></div>
+        <div class="card"><div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/bank.png" alt=""><h4>Макро&shy;экономика</h4></div><div class="ans" data-lines="5" data-name="macro"></div></div>
+        <div class="card"><div class="card-head"><img class="ico" src="../../../design-system/icons/fluent-3d/chocolate-bar.png" alt=""><h4>Микро&shy;экономика</h4></div><div class="ans" data-lines="5" data-name="micro"></div></div>
+      </div>
+      <div class="model">
+        <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+        Микро-, макро- и мировая экономика — разные «увеличения» одной реальности. Некоторые явления законно изучают на нескольких уровнях: экспорт страны — и показатель национальной экономики, и часть мировой торговли.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r6">
+    <div class="task-head"><span class="no">Р6</span><h3>Региональная лаборатория: <span class="accent">стройте сами</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 4</span><span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <div class="row" style="gap:16px; align-items:center">
+      <div style="flex:1"><p class="lead">Аграрный регион выращивает пшеницу и виноград. Равнины лучше подходят для пшеницы, солнечные склоны — для винограда. Ресурсы используются полностью, технология неизменна.</p></div>
+      <img src="../../../design-system/icons/fluent-3d/grapes.png" alt="" style="width:44px"><img src="../../../design-system/icons/fluent-3d/sheaf-of-rice.png" alt="" style="width:44px">
+    </div>
+    <table class="tbl">
+      <tr><th style="width:170px">Вариант</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">F</th></tr>
+      <tr><td><b>Виноград, тыс. т</b></td><td class="c">0</td><td class="c">10</td><td class="c">20</td><td class="c">30</td><td class="c">40</td><td class="c">50</td></tr>
+      <tr><td><b>Пшеница, тыс. т</b></td><td class="c">100</td><td class="c">95</td><td class="c">85</td><td class="c">70</td><td class="c">45</td><td class="c">0</td></tr>
+    </table>
+    <div class="row" style="gap:16px">
+      <div class="card" style="padding:6px; flex:none">
+        <div data-fig="grid" data-cfg='{"cols":12,"rows":11,"cell":27,"scaled":true,"x":{"max":60,"labelStep":10,"label":"Виноград, тыс. т"},"y":{"max":110,"labelStep":20,"labelStep":10,"label":"Пшеница, тыс. т"}}'></div>
+      </div>
+      <div class="col" style="flex:1; gap:8px">
+        <p class="q"><span class="qnum">а</span>Постройте КПВ: отметьте A–F и соедините.</p>
+        <p class="q"><span class="qnum">б</span>Нанесите G (20; 60), H (30; 70), J (40; 70). Где каждая точка и что это значит?</p>
+        <div class="stack" style="gap:6px; font-size:12px">
+          <div>G: <span class="blank" data-name="G" style="width:calc(100% - 22px)"></span></div>
+          <div>H: <span class="blank" data-name="H" style="width:calc(100% - 22px)"></span></div>
+          <div>J: <span class="blank" data-name="J" style="width:calc(100% - 22px)"></span></div>
+        </div>
+        <p class="q"><span class="qnum">в</span>Сколько пшеницы максимум можно получить в G, не сокращая виноград?</p>
+        <div><span class="blank" data-name="Gmax" style="width:90px"></span> тыс. т</div>
+      </div>
+    </div>
+    <table class="tbl">
+      <tr><th style="width:90px">Переход</th><th class="c">+ виноград</th><th class="c">− пшеница</th><th class="c" style="width:250px">Цена 1 т винограда, т пшеницы</th></tr>
+      <tr><td><b>A → B</b></td><td class="c">+10</td><td class="in"><span class="cell" data-name="ab" data-align="center"></span></td><td class="in"><span class="cell" data-name="ab_p" data-align="center"></span></td></tr>
+      <tr><td><b>B → C</b></td><td class="c">+10</td><td class="in"><span class="cell" data-name="bc" data-align="center"></span></td><td class="in"><span class="cell" data-name="bc_p" data-align="center"></span></td></tr>
+      <tr><td><b>C → D</b></td><td class="c">+10</td><td class="in"><span class="cell" data-name="cd" data-align="center"></span></td><td class="in"><span class="cell" data-name="cd_p" data-align="center"></span></td></tr>
+      <tr><td><b>D → E</b></td><td class="c">+10</td><td class="in"><span class="cell" data-name="de" data-align="center"></span></td><td class="in"><span class="cell" data-name="de_p" data-align="center"></span></td></tr>
+      <tr><td><b>E → F</b></td><td class="c">+10</td><td class="in"><span class="cell" data-name="ef" data-align="center"></span></td><td class="in"><span class="cell" data-name="ef_p" data-align="center"></span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r6b">
+    <div class="task-head"><span class="no">Р6</span><h3>Региональная лаборатория: <span class="accent">объясните</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 4</span></span></div>
+    <div class="grid2">
+      <div class="card"><p class="q">Почему цена винограда растёт? Объясните через различия земель — по аналогии с экспериментом.</p><div class="ans" data-lines="4" data-name="why" style="margin-top:6px"></div></div>
+      <div class="card"><p class="q">★ При переходе F → E регион получает пшеницу. Сколько винограда стоит 1 т пшеницы на этом шаге?</p><div style="margin-top:10px"><span class="blank" data-name="FE" style="width:120px"></span> т винограда</div>
+        <p class="small muted" style="margin-top:8px">Подсказка: цена одного блага в единицах другого — обратная величина.</p></div>
+    </div>
+    <p class="q">Что случится с КПВ региона? Набросайте и впишите код: <b>Н</b> — наружу, <b>В</b> — внутрь, <b>Вн</b> — только максимум винограда, <b>Пш</b> — только максимум пшеницы, <b>К</b> — движение вдоль кривой, <b>Т</b> — точка уходит внутрь, кривая не меняется.</p>
+    <div class="grid3" style="gap:14px">
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">1</span>Выведен засухоустойчивый сорт пшеницы; на винограде он не сказывается.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m1"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">2</span>Заморозки погубили часть виноградников; восстановление займёт два года.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m2"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">3</span>Виноград подорожал, и хозяйства решили выращивать его больше.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m3"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">4</span>Из-за падения спроса часть работников в отпуске без содержания, техника простаивает.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m4"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">5</span>Построена оросительная система для всех полей.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m5"></span></div></div>
+      <div class="card" style="padding:10px 12px"><p style="font-weight:700; font-size:11.8px; min-height:50px"><span class="qnum">6</span>Треть агрономов и механизаторов переехала в другие регионы.</p><div class="row" style="align-items:flex-end; gap:6px"><div data-fig="mini" data-cfg='{"w":140,"h":105,"xl":"виноград","yl":"пшеница"}'></div><span class="box" data-name="m6"></span></div></div>
+    </div>
+    <div class="card card--purple" style="display:flex; gap:14px; align-items:center; padding:14px 18px">
+      <img src="../../../design-system/icons/fluent-3d/chart-increasing.png" alt="" style="width:44px;height:44px">
+      <div><div class="label">Закон возрастающей альтернативной стоимости — с условием</div>
+      <div style="font-size:12.5px; line-height:1.45">Если ресурсы неодинаково пригодны для производства разных благ, то каждая следующая единица одного блага обходится всё большим количеством другого. При полностью взаимозаменяемых ресурсах КПВ — прямая.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r7">
+    <div class="task-head"><span class="no">Р7</span><h3>Исследование <span class="accent">по шагам</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 5</span><span class="fmt" data-f="pair"></span></span></div>
+    <p class="lead">Городские экономисты изучали, как цена проезда влияет на поездки школьников. Назовите метод науки на каждом шаге. Шаги 8 и 9 — не методы, а функции науки: назовите их.</p>
+    <table class="tbl">
+      <tr><th style="width:30px" class="c">Шаг</th><th>Что сделали исследователи</th><th style="width:170px">Метод или функция</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td>Собрали данные транспортных карт школьников за 3 года</td><td class="in"><span class="cell" data-name="s1"></span></td></tr>
+      <tr><td class="c"><span class="n">2</span></td><td>Разделили поездки по районам, времени суток и цели</td><td class="in"><span class="cell" data-name="s2"></span></td></tr>
+      <tr><td class="c"><span class="n">3</span></td><td>В пяти районах после снижения цены поездок стало больше → общий вывод: дешевле проезд — больше поездок</td><td class="in"><span class="cell" data-name="s3"></span></td></tr>
+      <tr><td class="c"><span class="n">4</span></td><td>Решили не учитывать погоду, сезон и ремонт дорог, считая их неизменными</td><td class="in"><span class="cell" data-name="s4"></span></td></tr>
+      <tr><td class="c"><span class="n">5</span></td><td>Построили график зависимости числа поездок от цены</td><td class="in"><span class="cell" data-name="s5"></span></td></tr>
+      <tr><td class="c"><span class="n">6</span></td><td>В одном районе на полгода сделали проезд бесплатным и сравнили с похожим соседним</td><td class="in"><span class="cell" data-name="s6"></span></td></tr>
+      <tr><td class="c"><span class="n">7</span></td><td>Из общего закона вывели: если проезд подорожает, поездок станет меньше</td><td class="in"><span class="cell" data-name="s7"></span></td></tr>
+      <tr><td class="c"><span class="n">8</span></td><td>Рассчитали, сколько будет поездок в следующем году</td><td class="in"><span class="cell" data-name="s8"></span></td></tr>
+      <tr><td class="c"><span class="n">9</span></td><td>Предложили городу льготный тариф на время кружков и секций</td><td class="in"><span class="cell" data-name="s9"></span></td></tr>
+    </table>
+    <div><p class="q">Рекомендация на шаге 9 опирается только на данные? Что ещё в ней есть?</p><div class="ans" data-lines="2" data-name="s9_why" style="margin-top:6px"></div></div>
+    <div data-task="r8" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р8</span><h3>Свой вопрос <span class="accent">на трёх уровнях</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 5</span><span class="fmt" data-f="solo"></span></span></div>
+      <p class="lead">Придумайте экономическое событие и задайте к нему три вопроса: микро-, макро- и мировой экономики.</p>
+      <div class="ans" data-lines="4" data-name="own"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-head="Экономика / Тема 01 · Резерв и задания после занятия">
+  <div class="body" data-task="r9">
+    <div class="task-head"><span class="no">Р9</span><h3>Физический <span class="accent">или финансовый?</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 6</span><span class="fmt" data-f="solo"></span></span></div>
+    <p class="lead">Объекты из кейса «Северный пломбир». Впишите <b>Ф</b> — физический капитал, <b>Д</b> — финансовый (денежный) капитал, <b>—</b> — не капитал, а другой фактор.</p>
+    <div class="grid2" style="gap:8px 22px; font-size:12.2px">
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o1"></span>линии фризеров</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o2"></span>рефрижераторный грузовик</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o3"></span>6 млн ₽ кредита на счёте до покупки оборудования</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o4"></span>свободные деньги на расчётном счёте</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o5"></span>облигации федерального займа</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o6"></span>холодильная камера</div>
+      <div class="row" style="gap:10px; align-items:center"><span class="box" data-name="o7"></span>рецептура фирменного пломбира</div>
+    </div>
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      Список факторов производства — договорённость теории. Информацию как самостоятельный фактор выделяют не все экономисты: часто её относят к капиталу (нематериальные активы) или к человеческому капиталу.
+      Процент — плата за пользование денежным капиталом, а непосредственно в производстве участвует физический капитал, купленный на эти деньги.
+    </div>
+    <div data-task="r10" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р10</span><h3>Без прогноза <span class="accent">погоды</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 6</span><span class="fmt" data-f="pair"></span></span></div>
+      <div class="grid3">
+        <div class="card"><p class="q" style="min-height:64px">Что случится с фабрикой, если она перестанет получать прогнозы? Два последствия.</p><div class="ans" data-lines="4" data-name="a"></div></div>
+        <div class="card"><p class="q" style="min-height:64px">Почему прогноз — фактор производства для фабрики, но не для отдыхающего?</p><div class="ans" data-lines="4" data-name="b"></div></div>
+        <div class="card"><p class="q" style="min-height:64px">Три отличия информации от фризерной линии как фактора производства.</p><div class="ans" data-lines="4" data-name="c"></div></div>
+      </div>
+    </div>
+    <div data-task="r11" class="stack" style="gap:10px">
+      <div class="task-head"><span class="no">Р11</span><h3>Три вопроса <span class="accent">фабрики</span></h3><span class="right"><span class="tag tag--res">★ резерв · к блоку 6</span></span></div>
+      <p class="lead">Как «Северный пломбир» отвечает на вопросы «что», «как» и «для кого» производить? Кто или что подсказывает ему ответы? Какая экономическая система описана в кейсе?</p>
+      <div class="ans" data-lines="4" data-name="answer"></div>
+    </div>
+  </div>
+</section>
+
+</body>
+<script src="../../../design-system/figures.js"></script>
+<script src="../../../design-system/workbook.js"></script>
+</html>

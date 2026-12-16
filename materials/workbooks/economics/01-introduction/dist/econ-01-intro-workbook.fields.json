@@ -1,0 +1,1850 @@
+[
+ {
+  "name": "z0_name",
+  "type": "text",
+  "page": 1,
+  "tip": "Маршрут занятия"
+ },
+ {
+  "name": "z0_group",
+  "type": "text",
+  "page": 1,
+  "tip": "Маршрут занятия"
+ },
+ {
+  "name": "z0_date",
+  "type": "text",
+  "page": 1,
+  "tip": "Маршрут занятия"
+ },
+ {
+  "name": "z1_1_s1_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s1_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s2_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s2_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s3_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s3_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s4_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s4_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s5_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s5_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s6_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s6_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s7_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s7_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s8_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_s8_why",
+  "type": "text",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z1_1_discuss",
+  "type": "multi",
+  "page": 2,
+  "tip": "Верно или неверно — и почему?"
+ },
+ {
+  "name": "z2_1_g1_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g1_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g1_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g2_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g2_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g2_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g3_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g3_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g3_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g4_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g4_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g4_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g5_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g5_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g5_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g6_ec",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g6_tu",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_g6_use",
+  "type": "text",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_rule",
+  "type": "multi",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_1_air",
+  "type": "multi",
+  "page": 3,
+  "tip": "Досье на благо"
+ },
+ {
+  "name": "z2_2_social",
+  "type": "multi",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_political",
+  "type": "multi",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_spiritual",
+  "type": "multi",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_link1",
+  "type": "text",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_link2",
+  "type": "text",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_link3",
+  "type": "text",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_link4",
+  "type": "text",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z2_2_link5",
+  "type": "text",
+  "page": 4,
+  "tip": "Цепная реакция"
+ },
+ {
+  "name": "z3_1_set",
+  "type": "text",
+  "page": 5,
+  "tip": "Кейс «Грант для школы»"
+ },
+ {
+  "name": "z3_1_sum",
+  "type": "text",
+  "page": 5,
+  "tip": "Кейс «Грант для школы»"
+ },
+ {
+  "name": "z3_1_rest",
+  "type": "text",
+  "page": 5,
+  "tip": "Кейс «Грант для школы»"
+ },
+ {
+  "name": "z3_1_criterion",
+  "type": "multi",
+  "page": 5,
+  "tip": "Кейс «Грант для школы»"
+ },
+ {
+  "name": "z3_1_altcost",
+  "type": "multi",
+  "page": 5,
+  "tip": "Кейс «Грант для школы»"
+ },
+ {
+  "name": "z3_2_p1_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p1_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p1_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p1_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p2_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p2_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p2_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p2_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p3_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p3_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p3_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p3_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p4_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p4_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p4_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p4_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p5_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p5_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p5_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p5_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p6_name",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p6_set",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p6_sum",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_p6_crit",
+  "type": "text",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_2_compare",
+  "type": "multi",
+  "page": 6,
+  "tip": "Решения группы"
+ },
+ {
+  "name": "z3_3_positive",
+  "type": "multi",
+  "page": 6,
+  "tip": "3.3Факты и ценности. Запишите из вашего спора одно суждение, которое можно проверить данными таблицы, и одно — оценку."
+ },
+ {
+  "name": "z3_3_normative",
+  "type": "multi",
+  "page": 6,
+  "tip": "3.3Факты и ценности. Запишите из вашего спора одно суждение, которое можно проверить данными таблицы, и одно — оценку."
+ },
+ {
+  "name": "z3_4_change",
+  "type": "multi",
+  "page": 6,
+  "tip": "3.4Условия меняются"
+ },
+ {
+  "name": "z3_4_three_q",
+  "type": "multi",
+  "page": 6,
+  "tip": "3.4Условия меняются"
+ },
+ {
+  "name": "z4_1_h1",
+  "type": "text",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_h2",
+  "type": "text",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_h3",
+  "type": "text",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_cost_LN",
+  "type": "text",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_KL",
+  "type": "multi",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_hypothesis",
+  "type": "multi",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_1_efficient",
+  "type": "multi",
+  "page": 7,
+  "tip": "Город на графике"
+ },
+ {
+  "name": "z4_2_mygroup",
+  "type": "text",
+  "page": 8,
+  "tip": "Эксперимент «КПВ нашей группы»"
+ },
+ {
+  "name": "z4_2_me_X",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_Y",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_x",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_y",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_ratio",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_I",
+  "type": "text",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_where",
+  "type": "radio",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_me_assumption",
+  "type": "multi",
+  "page": 9,
+  "tip": "Мои данные и моя граница"
+ },
+ {
+  "name": "z4_2_gr_m1",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m1_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m2_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m3_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m4_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m5_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_r",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_m6_q",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_sum_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_sum_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_sum_x",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_sum_y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s0_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s1_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s1_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s1_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s1_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s2_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s2_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s2_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s2_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s3_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s3_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s3_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s3_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s4_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s4_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s4_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s4_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s5_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s5_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s5_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s5_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s6_who",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s6_X",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s6_Y",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_gr_s6_p",
+  "type": "text",
+  "page": 10,
+  "tip": "Данные группы"
+ },
+ {
+  "name": "z4_2_plot_scale_x",
+  "type": "text",
+  "page": 11,
+  "tip": "Граница нашей группы"
+ },
+ {
+  "name": "z4_2_plot_scale_y",
+  "type": "text",
+  "page": 11,
+  "tip": "Граница нашей группы"
+ },
+ {
+  "name": "z4_2_d_q1",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_q2",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_q3",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_q4",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_q5",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_q6",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_2_d_conclusion",
+  "type": "multi",
+  "page": 12,
+  "tip": "Что показал эксперимент"
+ },
+ {
+  "name": "z4_3_a",
+  "type": "text",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_b",
+  "type": "text",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_c",
+  "type": "text",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_d",
+  "type": "text",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_e",
+  "type": "text",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_own",
+  "type": "multi",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z4_3_why_less",
+  "type": "multi",
+  "page": 13,
+  "tip": "Что сдвинет нашу КПВ?"
+ },
+ {
+  "name": "z5_1_n1",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_n2",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_n3",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_n4",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_n5",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_n6",
+  "type": "text",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_doubt",
+  "type": "multi",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_rephrase",
+  "type": "multi",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z5_1_scientist",
+  "type": "multi",
+  "page": 14,
+  "tip": "Факт или оценка?"
+ },
+ {
+  "name": "z6_1_land_what",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_land_owner",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_land_inc",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_land_who",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_lab_what",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_lab_owner",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_lab_inc",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_lab_who",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_cap_what",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_cap_owner",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_cap_inc",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_cap_who",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_ent_what",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_ent_owner",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_ent_inc",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_ent_who",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_inf_what",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_inf_owner",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_inf_inc",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_inf_who",
+  "type": "text",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_credit",
+  "type": "multi",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_1_info_income",
+  "type": "multi",
+  "page": 15,
+  "tip": "Факторы и доходы"
+ },
+ {
+  "name": "z6_2_e1",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e2",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e3",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e4",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e5",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e6",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e7",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_e8",
+  "type": "text",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z6_2_flow",
+  "type": "multi",
+  "page": 16,
+  "tip": "Кругооборот с государством"
+ },
+ {
+  "name": "z7_1_clearer",
+  "type": "multi",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_mistake",
+  "type": "multi",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_hardest",
+  "type": "multi",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_question",
+  "type": "multi",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk1",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk2",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk3",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk4",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk5",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_sk6",
+  "type": "radio",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_idea1",
+  "type": "text",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "z7_1_idea2",
+  "type": "text",
+  "page": 17,
+  "tip": "Что сегодня стало понятнее?"
+ },
+ {
+  "name": "zr1_x1",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_p1",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_x2",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_p2",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_x3",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_p3",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_x4",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_p4",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_x5",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr1_p5",
+  "type": "text",
+  "page": 18,
+  "tip": "Лишнее звено"
+ },
+ {
+  "name": "zr2_e1_n",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e1_err",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e1_fix",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e2_n",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e2_err",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e2_fix",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e3_n",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e3_err",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr2_e3_fix",
+  "type": "text",
+  "page": 18,
+  "tip": "Путь футболки: найдите ошибки"
+ },
+ {
+  "name": "zr3_pair1",
+  "type": "text",
+  "page": 19,
+  "tip": "Близнецы, но не одно и то же"
+ },
+ {
+  "name": "zr3_sit1",
+  "type": "multi",
+  "page": 19,
+  "tip": "Близнецы, но не одно и то же"
+ },
+ {
+  "name": "zr3_pair2",
+  "type": "text",
+  "page": 19,
+  "tip": "Близнецы, но не одно и то же"
+ },
+ {
+  "name": "zr3_sit2",
+  "type": "multi",
+  "page": 19,
+  "tip": "Близнецы, но не одно и то же"
+ },
+ {
+  "name": "zr4_sponsor",
+  "type": "multi",
+  "page": 19,
+  "tip": "Спонсор с условием"
+ },
+ {
+  "name": "zr5_world",
+  "type": "multi",
+  "page": 19,
+  "tip": "Одно событие — три уровня"
+ },
+ {
+  "name": "zr5_macro",
+  "type": "multi",
+  "page": 19,
+  "tip": "Одно событие — три уровня"
+ },
+ {
+  "name": "zr5_micro",
+  "type": "multi",
+  "page": 19,
+  "tip": "Одно событие — три уровня"
+ },
+ {
+  "name": "zr6_G",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_H",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_J",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_Gmax",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_ab",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_ab_p",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_bc",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_bc_p",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_cd",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_cd_p",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_de",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_de_p",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_ef",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6_ef_p",
+  "type": "text",
+  "page": 20,
+  "tip": "Региональная лаборатория: стройте сами"
+ },
+ {
+  "name": "zr6b_why",
+  "type": "multi",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_FE",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m1",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m2",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m3",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m4",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m5",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr6b_m6",
+  "type": "text",
+  "page": 21,
+  "tip": "Региональная лаборатория: объясните"
+ },
+ {
+  "name": "zr7_s1",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s2",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s3",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s4",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s5",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s6",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s7",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s8",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s9",
+  "type": "text",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr7_s9_why",
+  "type": "multi",
+  "page": 22,
+  "tip": "Исследование по шагам"
+ },
+ {
+  "name": "zr8_own",
+  "type": "multi",
+  "page": 22,
+  "tip": "Свой вопрос на трёх уровнях"
+ },
+ {
+  "name": "zr9_o1",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o2",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o3",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o4",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o5",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o6",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr9_o7",
+  "type": "text",
+  "page": 23,
+  "tip": "Физический или финансовый?"
+ },
+ {
+  "name": "zr10_a",
+  "type": "multi",
+  "page": 23,
+  "tip": "Без прогноза погоды"
+ },
+ {
+  "name": "zr10_b",
+  "type": "multi",
+  "page": 23,
+  "tip": "Без прогноза погоды"
+ },
+ {
+  "name": "zr10_c",
+  "type": "multi",
+  "page": 23,
+  "tip": "Без прогноза погоды"
+ },
+ {
+  "name": "zr11_answer",
+  "type": "multi",
+  "page": 23,
+  "tip": "Три вопроса фабрики"
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "documents": [
+    { "html": "workbook.html", "mode": "fill", "form": true, "out": "dist/econ-01-intro-workbook.pdf",
+      "title": "Введение в экономику — рабочая тетрадь", "subject": "Рабочая тетрадь для живого занятия. Экономика, тема 01" },
+    { "html": "workbook.html", "mode": "print", "form": false, "out": "dist/econ-01-intro-workbook-print.pdf",
+      "title": "Введение в экономику — рабочая тетрадь (для печати)", "subject": "Рабочая тетрадь для живого занятия. Версия для печати" },
+    { "html": "teacher.html", "mode": "teacher", "form": false, "out": "dist/econ-01-intro-teacher-guide.pdf",
+      "title": "Введение в экономику — пособие преподавателя", "subject": "Сценарий занятия, ответы, методические комментарии. Не для учеников" },
+    { "html": "experiment/sheet-a.html", "mode": "print", "form": false, "out": "dist/experiment/list-raschetov-A.pdf",
+      "title": "Эксперимент «КПВ нашей группы» — лист расчётов А", "subject": "Выдаётся в момент старта раунда" },
+    { "html": "experiment/sheet-b.html", "mode": "print", "form": false, "out": "dist/experiment/list-raschetov-B.pdf",
+      "title": "Эксперимент «КПВ нашей группы» — лист расчётов Б", "subject": "Выдаётся в момент старта смешанного раунда" },
+    { "html": "experiment/keys.html", "mode": "print", "form": false, "out": "dist/experiment/klyuchi-i-pravila-podscheta.pdf",
+      "title": "Эксперимент «КПВ нашей группы» — ключи и правила подсчёта", "subject": "Для преподавателя" },
+    { "html": "experiment/slides.html", "mode": "print", "form": false, "out": "dist/experiment/slaidy-dlya-zoom.pdf",
+      "title": "Эксперимент «КПВ нашей группы» — слайды для демонстрации экрана", "subject": "Правила и ход раундов" }
+  ]
+}

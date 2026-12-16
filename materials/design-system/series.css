@@ -1,0 +1,236 @@
+/*
+ * Дизайн-система учебных материалов learn.avdeenkov.com
+ * Серии: «Рабочий конспект» и «Рабочая тетрадь» (и пособия преподавателя).
+ *
+ * Восстановлена по итоговому PDF рабочего конспекта «Введение в экономику» (12 стр.):
+ * размеры сняты с PDF (1 CSS px = 0,75 pt; лист A4 = 794 × 1123 px).
+ * Не зависит от стилей платформы (css/styles.css, css/learn.css) и не меняет их:
+ * значения цветов скопированы, связи нет.
+ *
+ * Слои:  1) токены  2) лист и колонтитулы  3) типографика  4) рубрики-плашки
+ *        5) карточки и рамки  6) таблицы  7) поля ответа  8) графики  9) служебное
+ *
+ * Режимы (класс на <body>):
+ *   mode-fill  — интерактивный PDF: области ответа — светлые рамки, поверх них поля AcroForm;
+ *   mode-print — PDF для печати: в областях ответа линейки для письма от руки, полей нет.
+ */
+
+/* ========== 1. Шрифты и токены ========== */
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-VF.ttf") format("truetype"); font-weight: 200 800; }
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat-VF.ttf") format("truetype"); font-weight: 400 700; }
+
+:root {
+  --ink: #29213D;          /* текст, обводки, тени */
+  --ink-2: #5C556B;        /* второстепенный текст */
+  --ink-3: #8A8499;        /* подписи, пунктиры */
+  --paper: #FFFDF8;        /* фон листа внутри рамки */
+  --white: #FFFFFF;
+  --purple: #6046E0;       /* главный акцент */
+  --purple-dark: #4F2BEA;
+  --lav: #ECE8FB;          /* лавандовая карточка */
+  --lav-2: #F5F2FD;
+  --lime: #D4E12F;         /* лаймовый акцент */
+  --lime-soft: #F3F6D2;    /* лаймовая карточка */
+  --beige: #F3EEE3;        /* плашка-пример внутри карточки */
+  --rule: #B9B6A2;         /* линейки для письма */
+  --line: #DCD6C8;         /* внутренние линии таблиц */
+  --field-bg: #FBFAF6;     /* фон области ответа в mode-fill */
+
+  --font: "Manrope", "Segoe UI", Arial, sans-serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+
+  --fs-body: 12.5px;
+  --fs-small: 11px;
+  --fs-task: 13px;
+  --fs-h2: 17px;
+  --fs-h1: 30px;
+  --fs-run: 10.7px;
+
+  --r-card: 14px;
+  --r-small: 8px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-s: 3px 3px 0 var(--ink);
+  --shadow-p: 6px 6px 0 var(--purple);
+
+  --line-h: 27px;          /* шаг линеек для письма */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font); font-weight: 500; font-size: var(--fs-body); line-height: 1.5; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #e9e6df; }
+@page { size: A4; margin: 0; }
+@media print { body { background: none; } }
+
+/* ========== 2. Лист, фирменная рамка, колонтитулы ========== */
+.page { position: relative; width: 794px; height: 1123px; overflow: hidden; background: var(--white);
+  page-break-after: always; break-after: page; margin: 0 auto; }
+@media screen { .page { margin: 24px auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); } }
+.page:last-child { page-break-after: auto; break-after: auto; }
+/* рамка: 2px обводка, скругление 26px, сплошная тень 9px вправо-вниз */
+.page > .frame { position: absolute; left: 23px; top: 23px; width: 735px; height: 1067px; background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 26px; box-shadow: 9px 9px 0 var(--ink); }
+.page > .body { position: absolute; left: 57px; right: 70px; top: 82px; bottom: 96px; display: flex; flex-direction: column; gap: 18px; }
+.page.first > .body { top: 50px; }
+
+.run-head { position: absolute; left: 57px; right: 70px; top: 52px; display: flex; justify-content: space-between; align-items: baseline;
+  font-weight: 800; font-size: var(--fs-run); letter-spacing: .06em; text-transform: uppercase; }
+.run-head .series { color: var(--purple); }
+.run-head .kind { color: var(--ink-2); }
+.run-foot { position: absolute; left: 57px; right: 70px; bottom: 52px; height: 32px; display: flex; align-items: center; gap: 22px; font-size: 11.5px; }
+.run-foot .author { color: var(--purple); font-weight: 600; flex: 1; }
+.run-foot .site { color: var(--ink-2); font-weight: 700; font-size: 12.5px; }
+.run-foot .num { width: 32px; height: 32px; border-radius: 7px; background: var(--purple); color: #fff; font-weight: 800; font-size: 16px;
+  display: flex; align-items: center; justify-content: center; }
+
+/* ========== 3. Типографика ========== */
+h1, h2, h3, h4, p { margin: 0; }
+.eyebrow { font-weight: 800; font-size: 12.7px; letter-spacing: .07em; text-transform: uppercase; color: var(--purple); }
+.title { font-weight: 800; font-size: var(--fs-h1); line-height: 1.1; text-transform: uppercase; letter-spacing: .005em; }
+.subtitle { font-weight: 700; font-size: 15px; color: var(--ink-2); }
+.accent { color: var(--purple); }
+.hand { font-family: var(--hand); font-weight: 700; color: var(--purple); font-size: 1.25em; }
+.muted { color: var(--ink-2); }
+.small { font-size: var(--fs-small); }
+b, strong { font-weight: 700; }
+p + p { margin-top: 6px; }
+
+/* Заголовок блока (часть): круглая лаймовая иконка + «БЛОК 3» + большой заголовок */
+.block-head { display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.block-head.no-rule { border-top: 0; padding-top: 0; }
+.block-head .disc { width: 62px; height: 62px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; flex: none; }
+.block-head .disc img { width: 40px; height: 40px; }
+.block-head .k { font-weight: 800; font-size: 12.7px; letter-spacing: .07em; color: var(--purple); text-transform: uppercase; }
+.block-head .t { font-weight: 800; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.block-head .meta { margin-left: auto; text-align: right; font-size: 11px; color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+.block-head .meta .min { display: inline-block; background: var(--ink); color: var(--lime); border-radius: 6px; padding: 2px 8px; font-weight: 800; font-size: 12px; }
+
+/* Заголовок задания: «2.1» в фиолетовом, название, справа плашка-рубрика */
+.task-head { display: flex; align-items: center; gap: 10px; }
+.task-head .no { font-weight: 800; font-size: 12.7px; color: var(--purple); }
+.task-head h3 { font-weight: 800; font-size: var(--fs-h2); text-transform: uppercase; line-height: 1.15; }
+.task-head .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.lead { font-size: var(--fs-body); }
+.q { font-weight: 700; font-size: var(--fs-task); }
+.qnum { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px;
+  background: var(--purple); color: #fff; font-weight: 800; font-size: 11px; margin-right: 8px; vertical-align: 1px; }
+.qrow { display: flex; gap: 0; align-items: baseline; }
+
+/* ========== 4. Рубрики-плашки (стикеры) ========== */
+.rubric { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 7px; border: 1.5px solid var(--ink); border-radius: 7px;
+  background: var(--white); box-shadow: var(--shadow-s); font-weight: 800; font-size: 9.6px; letter-spacing: .07em; text-transform: uppercase;
+  line-height: 1.2; transform: rotate(-2deg); white-space: nowrap; }
+.rubric img { width: 20px; height: 20px; }
+.rubric.flat { transform: none; }
+.rubric--lime { background: var(--lime); }
+.rubric--purple { background: var(--purple); color: #fff; }
+.rubric--dark { background: var(--ink); color: var(--lime); }
+.rubric--lav { background: var(--lav); color: var(--purple); border-color: var(--purple); box-shadow: 3px 3px 0 var(--purple); }
+.rubric--white { background: var(--white); }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
+  border-radius: 5px; padding: 2px 7px; border: 1.2px solid var(--ink); background: var(--white); white-space: nowrap; }
+.tag--res { background: var(--lav); color: var(--purple); border-color: var(--purple); }
+.tag--multi { background: var(--lime-soft); }
+
+/* Пиктограммы формата работы */
+.fmt { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.fmt svg { width: 22px; height: 16px; }
+.fmt-row { display: inline-flex; gap: 4px; align-items: center; }
+.fmt-row .arrow { color: var(--ink-3); font-weight: 700; }
+
+/* ========== 5. Карточки и рамки ========== */
+.card { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow); padding: 14px 16px; }
+.card--lav { background: var(--lav); border-color: var(--purple); box-shadow: var(--shadow-p); }
+.card--lime { background: var(--lime-soft); }
+.card--purple { background: var(--purple); color: #fff; }
+.card--dark { background: var(--ink); color: #fff; }
+.card--flat { box-shadow: none; }
+.card .label { font-weight: 800; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--purple); margin-bottom: 2px; }
+.card--purple .label, .card--dark .label { color: var(--lime); }
+.card h4 { font-weight: 800; font-size: 14.5px; line-height: 1.2; }
+.card--lav h4 { color: var(--purple); }
+.card .ico { width: 34px; height: 34px; }
+.card-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+.example { background: var(--beige); border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+
+/* Пунктирная рамка с плашкой на верхней кромке (как «Не перепутайте» в конспекте) */
+.note { position: relative; border: 1.5px dashed var(--ink-3); border-radius: var(--r-card); padding: 22px 16px 14px; background: transparent; }
+.note--purple { border-color: var(--purple); }
+.note > .rubric:first-child { position: absolute; top: -14px; left: 16px; }
+/* «Условность модели» */
+.model { position: relative; border: 1.5px dashed var(--purple); border-radius: var(--r-card); padding: 20px 16px 12px; background: var(--lav-2); font-size: 11.8px; line-height: 1.45; }
+.model > .rubric:first-child { position: absolute; top: -13px; left: 16px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.row { display: flex; gap: 16px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.spacer { flex: 1; }
+
+/* Нумерованные пункты в кружках (как «Как работать с конспектом») */
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; padding-left: 28px; font-size: 12px; line-height: 1.4; }
+.steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--purple); color: #fff;
+  font-weight: 800; font-size: 10.5px; display: flex; align-items: center; justify-content: center; }
+
+/* «Пилюли»-понятия (как список стадий в конспекте) */
+.pill { display: inline-block; border: 1.5px dashed var(--purple); border-radius: 20px; padding: 1px 10px; font-weight: 700; font-size: 11.5px; color: var(--purple); background: var(--white); }
+
+/* ========== 6. Таблицы ========== */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+  background: var(--white); box-shadow: 4px 4px 0 var(--ink); font-size: 12px; }
+.tbl th { background: var(--purple); color: #fff; font-weight: 800; font-size: 9.6px; letter-spacing: .07em; text-transform: uppercase;
+  text-align: left; padding: 8px 10px; vertical-align: middle; }
+.tbl td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: middle; line-height: 1.35; }
+.tbl td + td, .tbl th + th { border-left: 1px solid var(--line); }
+.tbl th + th { border-left-color: rgba(255,255,255,.25); }
+.tbl td.c, .tbl th.c { text-align: center; }
+.tbl td.in { padding: 3px 5px; }
+.tbl tr.sub td { background: var(--lav-2); font-weight: 700; }
+.tbl td .n { font-weight: 800; color: var(--purple); }
+.tbl--lime th { background: var(--ink); color: var(--lime); }
+
+/* ========== 7. Поля ответа ==========
+ * .ans      — область развёрнутого ответа (data-lines = число строк). mode-fill: рамка + многострочное поле;
+ *             mode-print: линейки. Высота одинакова в обоих режимах.
+ * .blank    — короткий ответ на линии (однострочное поле). Ширина — style/width.
+ * .cell     — клетка таблицы для ответа (однострочное поле на всю клетку).
+ * .box      — маленькая клетка для одной буквы/цифры (В/Н, А–М).
+ * .choice   — выбор одного из вариантов (переключатели).
+ * Атрибуты data-field / data-type проставляет workbook.js; сборщик PDF ставит поля по их координатам.
+ */
+.ans { position: relative; width: 100%; height: calc(var(--lines, 2) * var(--line-h) + 8px); }
+.mode-fill .ans { border: 1.2px solid #D9D4C6; border-radius: 9px; background: var(--field-bg); }
+.mode-print .ans { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line-h) - 1px), var(--rule) calc(var(--line-h) - 1px), var(--rule) var(--line-h));
+  background-position: 0 8px; background-repeat: no-repeat; background-size: 100% calc(var(--lines, 2) * var(--line-h)); }
+.ans-label { font-weight: 700; font-size: 11px; color: var(--ink-2); margin-bottom: 3px; }
+
+.blank { display: inline-block; vertical-align: -3px; height: 22px; border-bottom: 1.2px solid var(--rule); min-width: 60px; }
+.mode-fill .blank { background: var(--field-bg); border-radius: 4px 4px 0 0; }
+.cell { display: block; width: 100%; height: 24px; }
+.mode-fill .cell { background: var(--field-bg); border-radius: 4px; }
+.cell.tall { height: 44px; }
+.box { display: inline-block; flex: none; width: 30px; height: 24px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--white); vertical-align: middle; }
+.choice { display: inline-flex; gap: 14px; align-items: center; }
+.choice .opt { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; }
+.choice .dot { width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--white); display: inline-block; }
+
+/* ========== 8. Графики и схемы ========== */
+.figure { position: relative; }
+.figure svg { display: block; }
+.fig-caption { font-size: 10.5px; color: var(--ink-2); margin-top: 4px; }
+.svg-text { font-family: var(--font); }
+
+/* ========== 9. Служебное ========== */
+.res-banner { display: flex; align-items: center; gap: 12px; }
+.divider { border-top: 2px solid var(--ink); }
+.hide-fill .mode-fill, .mode-fill .only-print { display: none !important; }
+.mode-print .only-fill { display: none !important; }
+.teacher-only { display: none; }
+.mode-teacher .teacher-only { display: block; }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+.right { text-align: right; }
+.mt-auto { margin-top: auto; }
