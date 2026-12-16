@@ -1,49 +1,15 @@
 /*
  * Олимпиады: дополнения к css/styles.css.
- * Общие токены, шрифт, тёмная тема и компоненты берутся из styles.css;
- * здесь — бирюзовый акцент раздела и элементы, которых нет в тренажёре ЕГЭ.
- * styles.css подключается раньше и не изменяется.
+ * Порядок подключения: aa-tokens.css → styles.css → olymp.css.
+ * Токены и тёмная тема — из aa-tokens.css, компоненты — из styles.css;
+ * здесь — только элементы, которых нет в тренажёре ЕГЭ.
  */
 
-/* ===== Акцент раздела ===== */
-:root {
-  --primary: #0f766e;
-  --primary-hover: #115e59;
-  --primary-soft: #e3f4f1;
-  --focus: rgba(15, 118, 110, 0.35);
-  --on-primary: #ffffff;
-  --accent-gradient: linear-gradient(135deg, #14b8a6, #0f766e);
-}
+/* Общие токены (цвета, тёмная тема, шрифт) — только в css/aa-tokens.css.
+   Здесь переменные не объявляются: это проверяет tests/design-tokens.test.js.
+   Текст на акцентном фоне (var(--on-primary)) задан в styles.css. */
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --primary: #2dd4bf;
-    --primary-hover: #5eead4;
-    --primary-soft: #12302d;
-    --focus: rgba(45, 212, 191, 0.45);
-    --on-primary: #042f2c;
-    --accent-gradient: linear-gradient(135deg, #2dd4bf, #0d9488);
-  }
-}
-
-:root[data-theme="dark"] {
-  --primary: #2dd4bf;
-  --primary-hover: #5eead4;
-  --primary-soft: #12302d;
-  --focus: rgba(45, 212, 191, 0.45);
-  --on-primary: #042f2c;
-  --accent-gradient: linear-gradient(135deg, #2dd4bf, #0d9488);
-}
-
-/* Текст на акцентном фоне: в тёмной теме акцент светлый, поэтому текст тёмный. */
-.btn--primary,
-.statement.is-selected .statement__num,
-.task-nav__item.is-current.is-viewed { color: var(--on-primary); }
-.statement.is-selected .statement__check::after { border-color: var(--on-primary); }
-.match-choice.is-selected { color: var(--on-primary); }
-
-.brand__logo { background: var(--accent-gradient); color: var(--on-primary); }
-.progress__fill { background: var(--accent-gradient); }
+.brand__logo { background: var(--primary); color: var(--on-primary); }
 
 a.brand { color: inherit; text-decoration: none; }
 
@@ -94,7 +60,7 @@ a.brand { color: inherit; text-decoration: none; }
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: var(--accent-gradient);
+  background: var(--primary);
   color: var(--on-primary);
   font-size: 9px;
   font-weight: 800;

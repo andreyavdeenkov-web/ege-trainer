@@ -4,12 +4,13 @@
  * бумага, чернильный текст, фиолетовый акцент, лаймовые и чёрные стикеры,
  * объёмные иконки, двухцветные заголовки. Для длинного чтения — спокойная
  * колонка текста, яркие элементы появляются в ритме, а не на каждом экране.
- * styles.css подключается раньше и не изменяется.
+ * Порядок подключения: aa-tokens.css → styles.css → learn.css.
+ * Общие переменные (цвета, шрифты, радиусы, тени, светлая и тёмная темы) объявлены только
+ * в css/aa-tokens.css; здесь — локальные переменные настроек чтения и компоненты учебника.
  */
 
-/* ===== Шрифты (собственный хостинг, лицензия SIL OFL — assets/fonts/OFL-*.txt) ===== */
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* ===== Шрифты для чтения (собственный хостинг, лицензия SIL OFL — assets/fonts/OFL-*.txt).
+   Manrope и Caveat — общие, объявлены в aa-tokens.css. ===== */
 @font-face { font-family: "Golos Text"; src: url("../assets/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Golos Text"; src: url("../assets/fonts/golos-text-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+20BD, U+2212; }
 @font-face { font-family: "Literata"; src: url("../assets/fonts/literata-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -22,45 +23,13 @@
 @font-face { font-family: "PT Serif"; font-style: italic; src: url("../assets/fonts/pt-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+20BD, U+2212; }
 @font-face { font-family: "PT Serif"; src: url("../assets/fonts/pt-serif-cyrillic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "PT Serif"; src: url("../assets/fonts/pt-serif-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+20BD, U+2212; }
-@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193; }
 
-/* ===== Токены ===== */
+/* ===== Настройки чтения: локальные переменные учебника (общие токены — в aa-tokens.css) ===== */
 :root {
-  --bg: #F5F1E6;
-  --surface: #FFFDF8;
-  --surface-2: #FAF6EC;
-  --text: #29213D;
-  --text-muted: #5C556B;
-  --border: #DCD6C8;
-  --primary: #6046E0;
-  --primary-hover: #4F2BEA;
-  --primary-soft: #ECE8FB;
-  --focus: rgba(96, 70, 224, 0.45);
-  --on-primary: #FFFFFF;
-
-  --ink: #29213D;
-  --on-ink: #FFFDF8;
-  --lime: #D4E12F;
-  --lime-soft: #F2F5C9;
-  --lav: #E4DEF2;
-  --lav-2: #F1EDFA;
-  --right: #1E7A3C;
-  --right-bg: #E8F5EA;
-  --wrong: #B3261E;
-  --wrong-bg: #FBEAE8;
-  --warn-bg: #FFF4D6;
-
-  --font-ui: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --font-hand: "Caveat", "Segoe Print", cursive;
   --font-text: var(--font-ui);
   --text-size: 18.5px;
   --text-lh: 1.7;
   --measure: 64ch;
-  --radius: 18px;
-  --radius-sm: 12px;
-  --shadow: 0 1px 0 rgba(41, 33, 61, 0.06), 0 10px 28px -12px rgba(41, 33, 61, 0.18);
-  --shadow-hard: 4px 4px 0 var(--ink);
 }
 
 /* Варианты шрифта основного текста (выбор в «Настройках чтения»). */
@@ -72,27 +41,6 @@
 [data-lrn-size="m"] { --text-size: 18.5px; }
 [data-lrn-size="l"] { --text-size: 20.5px; }
 [data-lrn-font="literata"][data-lrn-size="m"], [data-lrn-font="ptserif"][data-lrn-size="m"] { --text-size: 19px; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #17131F; --surface: #211B2D; --surface-2: #1C1727; --text: #EFEAF8; --text-muted: #B5AEC6;
-    --border: #3A3250; --primary: #A898FF; --primary-hover: #C2B7FF; --primary-soft: #2C2550;
-    --focus: rgba(168, 152, 255, 0.5); --on-primary: #17131F;
-    --ink: #EFEAF8; --on-ink: #17131F; --lime: #D4E12F; --lime-soft: #34361A; --lav: #2C2550; --lav-2: #241E38;
-    --right: #6FD28F; --right-bg: #173222; --wrong: #FF8A80; --wrong-bg: #3A1D1D; --warn-bg: #3A3016;
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #17131F; --surface: #211B2D; --surface-2: #1C1727; --text: #EFEAF8; --text-muted: #B5AEC6;
-  --border: #3A3250; --primary: #A898FF; --primary-hover: #C2B7FF; --primary-soft: #2C2550;
-  --focus: rgba(168, 152, 255, 0.5); --on-primary: #17131F;
-  --ink: #EFEAF8; --on-ink: #17131F; --lime: #D4E12F; --lime-soft: #34361A; --lav: #2C2550; --lav-2: #241E38;
-  --right: #6FD28F; --right-bg: #173222; --wrong: #FF8A80; --wrong-bg: #3A1D1D; --warn-bg: #3A3016;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
-}
 
 /* ===== База ===== */
 .lrn { font-family: var(--font-ui); background: var(--bg); }
