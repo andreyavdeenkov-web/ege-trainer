@@ -1,5 +1,5 @@
 'use strict';
-// Подвал учебника: «© 2026», с 2027 — «© 2026–<год>»; год раньше 2026 не показывается.
+// Подвал учебника: «Школа философии и социальных наук»; «© 2026», с 2027 — «© 2026–<год>»; год раньше 2026 не показывается.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,6 +18,7 @@ test('подвал страниц учебника: копирайт без по
     'economics/introduction/book/economy/index.html', 'economics/introduction/labs/choice/index.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
     assert.doesNotMatch(html, /Прототип интерактивного учебника/, rel);
+    assert.match(html, /<footer class="footer lrn-footer">\s*<p>Школа философии и социальных наук<\/p>/, rel);
     assert.match(html, /<p class="lrn-footer__note">© <span data-lrn-years="2026">[0-9–]+<\/span> Андрей Авдеенков\. Все права защищены\.<\/p>/, rel);
   }
 });
