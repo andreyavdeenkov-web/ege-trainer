@@ -340,7 +340,7 @@ function layout(site, page, opts) {
   </header>
 ${opts.body}
   <footer class="footer lrn-footer">
-    <p>${esc(brand.name)} — ${esc(brand.tagline)}</p>
+    <p>${esc(site.school.title)}</p>
     <p class="lrn-footer__note">© <span data-lrn-years="${COPYRIGHT_START}">${copyrightYears(new Date().getFullYear())}</span> ${esc(brand.name)}. Все права защищены.</p>
     <script>document.querySelectorAll('[data-lrn-years]').forEach(function (el) { var s = +el.getAttribute('data-lrn-years'), y = Math.max(new Date().getFullYear(), s); el.textContent = y > s ? s + '\u2013' + y : String(s); });</script>
   </footer>
