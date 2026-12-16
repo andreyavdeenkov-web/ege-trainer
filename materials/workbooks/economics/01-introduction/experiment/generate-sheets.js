@@ -82,3 +82,7 @@ if (new Set(all).size !== all.length) throw new Error('повтор пары');
 for (const s of [result.sheetA.items, result.sheetB.items]) if (new Set(s.map((x) => x.a)).size !== s.length) throw new Error('повтор a');
 fs.writeFileSync(path.join(__dirname, 'sheets.json'), JSON.stringify(result, null, 1));
 console.log('попытка', result.attempt, 'трудность: пул', result.overallPoolDifficulty, 'А', result.sheetA.meanDifficulty, 'Б', result.sheetB.meanDifficulty);
+
+// копия данных для страниц, открытых локально (file:// не позволяет fetch JSON)
+fs.writeFileSync(path.join(__dirname, 'sheets-data.js'),
+  '// Сгенерировано generate-sheets.js — не редактировать вручную\nwindow.SHEETS = ' + JSON.stringify(result) + ';\n');

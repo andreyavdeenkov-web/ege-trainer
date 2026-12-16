@@ -25,7 +25,7 @@
  },
  {
   "name": "z1_1_s1_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -37,7 +37,7 @@
  },
  {
   "name": "z1_1_s2_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -49,7 +49,7 @@
  },
  {
   "name": "z1_1_s3_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -61,7 +61,7 @@
  },
  {
   "name": "z1_1_s4_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -73,7 +73,7 @@
  },
  {
   "name": "z1_1_s5_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -85,7 +85,7 @@
  },
  {
   "name": "z1_1_s6_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -97,7 +97,7 @@
  },
  {
   "name": "z1_1_s7_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -109,7 +109,7 @@
  },
  {
   "name": "z1_1_s8_why",
-  "type": "text",
+  "type": "multi",
   "page": 2,
   "tip": "Верно или неверно — и почему?"
  },
@@ -259,31 +259,31 @@
  },
  {
   "name": "z2_2_link1",
-  "type": "text",
+  "type": "multi",
   "page": 4,
   "tip": "Цепная реакция"
  },
  {
   "name": "z2_2_link2",
-  "type": "text",
+  "type": "multi",
   "page": 4,
   "tip": "Цепная реакция"
  },
  {
   "name": "z2_2_link3",
-  "type": "text",
+  "type": "multi",
   "page": 4,
   "tip": "Цепная реакция"
  },
  {
   "name": "z2_2_link4",
-  "type": "text",
+  "type": "multi",
   "page": 4,
   "tip": "Цепная реакция"
  },
  {
   "name": "z2_2_link5",
-  "type": "text",
+  "type": "multi",
   "page": 4,
   "tip": "Цепная реакция"
  },
@@ -1165,121 +1165,121 @@
  },
  {
   "name": "z6_1_land_what",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_land_owner",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_land_inc",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_land_who",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_lab_what",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_lab_owner",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_lab_inc",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_lab_who",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_cap_what",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_cap_owner",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_cap_inc",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_cap_who",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_ent_what",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_ent_owner",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_ent_inc",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_ent_who",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_inf_what",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_inf_owner",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_inf_inc",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
  {
   "name": "z6_1_inf_who",
-  "type": "text",
+  "type": "multi",
   "page": 15,
   "tip": "Факторы и доходы"
  },
@@ -1489,13 +1489,13 @@
  },
  {
   "name": "zr2_e1_err",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },
  {
   "name": "zr2_e1_fix",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },
@@ -1507,13 +1507,13 @@
  },
  {
   "name": "zr2_e2_err",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },
  {
   "name": "zr2_e2_fix",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },
@@ -1525,13 +1525,13 @@
  },
  {
   "name": "zr2_e3_err",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },
  {
   "name": "zr2_e3_fix",
-  "type": "text",
+  "type": "multi",
   "page": 18,
   "tip": "Путь футболки: найдите ошибки"
  },

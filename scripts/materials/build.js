@@ -114,11 +114,14 @@ async function addForm(pdfBytes, fields, doc) {
     if (multi) tf.enableMultiline(); else if (!f.cls.includes('blank')) tf.enableScrolling();
     tf.disableRichFormatting && tf.disableRichFormatting();
     tf.addToPage(pg, { x, y, width: w, height: h, font, textColor: INK, backgroundColor: undefined, borderColor: undefined, borderWidth: 0 });
-    tf.setFontSize(f.size || (multi ? 10.5 : f.cls.includes('box') ? 11 : 10.5));
+    tf.setFontSize(f.size || (multi && f.cls.includes('cell') ? 8.5 : multi ? 10.5 : f.cls.includes('box') ? 11 : 10.5));
     if (f.cls.includes('box') || f.align === 'center') tf.setAlignment(1);
     setTip(tf, f.tip);
   }
   form.updateFieldAppearances(font);
+  // Chromium помечает страницы /Tabs /S (порядок по структуре), но поля не входят в дерево структуры:
+  // убираем ключ, чтобы просмотрщики обходили поля в порядке их добавления — это порядок вёрстки.
+  for (const pg of pages) pg.node.delete(PDFName.of('Tabs'));
   pdfDoc.setTitle(doc.title || '');
   pdfDoc.setAuthor('Андрей Авдеенков · Философия и социальные науки');
   pdfDoc.setSubject(doc.subject || '');

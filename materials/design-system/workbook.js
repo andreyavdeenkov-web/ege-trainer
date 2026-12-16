@@ -79,7 +79,8 @@
     if (used.has(name)) throw new Error('Повтор имени поля: ' + name);
     used.set(name, el);
     el.dataset.field = name;
-    el.dataset.type = kinds[kind];
+    // высокая ячейка таблицы (.cell.tall) — многострочное поле: ответ переносится, а не уезжает вбок
+    el.dataset.type = kind === 'cell' && el.classList.contains('tall') ? 'multi' : kinds[kind];
     if (kind === 'choice') {
       el.innerHTML = (el.dataset.options || '').split('|').map((o, k) =>
         `<span class="opt"><span class="dot" data-option="${k}"></span>${o}</span>`).join('');

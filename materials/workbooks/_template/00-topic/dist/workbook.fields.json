@@ -1,0 +1,38 @@
+[
+ {
+  "name": "z0_name",
+  "type": "text",
+  "page": 1,
+  "tip": ""
+ },
+ {
+  "name": "z0_date",
+  "type": "text",
+  "page": 1,
+  "tip": ""
+ },
+ {
+  "name": "z1_1_s1_vn",
+  "type": "text",
+  "page": 2,
+  "tip": "Название задания"
+ },
+ {
+  "name": "z1_1_s1_why",
+  "type": "multi",
+  "page": 2,
+  "tip": "Название задания"
+ },
+ {
+  "name": "z1_1_a",
+  "type": "multi",
+  "page": 2,
+  "tip": "Название задания"
+ },
+ {
+  "name": "z1_1_b",
+  "type": "radio",
+  "page": 2,
+  "tip": "Название задания"
+ }
+]

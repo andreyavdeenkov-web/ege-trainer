@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Название темы — рабочая тетрадь</title>
+<!-- Шаблон рабочей тетради серии. Скопируйте папку в materials/workbooks/<предмет>/<NN-тема>/ — пути к дизайн-системе останутся верными. -->
+<link rel="stylesheet" href="../../../design-system/series.css">
+</head>
+<body data-series="Предмет / Тема NN · Название темы" data-kind="Рабочая тетрадь" data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+
+<!-- ============ ОБЛОЖКА: .page.first — без колонтитула ============ -->
+<section class="page first">
+  <div class="body" data-task="0">
+    <div class="row" style="align-items:center; gap:14px; margin-top:6px">
+      <div style="flex:1">
+        <div class="row" style="align-items:center; gap:14px">
+          <span class="eyebrow">Предмет / Тема NN · Занятие</span>
+          <span class="rubric rubric--purple" style="font-size:11.3px; padding:5px 14px">Рабочая тетрадь</span>
+        </div>
+        <h1 class="title" style="margin-top:10px">Название темы</h1>
+        <p class="subtitle" style="margin-top:6px">Подзаголовок: формат занятия</p>
+        <div class="row" style="gap:18px; margin-top:12px; font-weight:700; font-size:12px">
+          <div style="flex:2">Имя <span class="blank" data-name="name" style="width:calc(100% - 38px)"></span></div>
+          <div style="flex:1">Дата <span class="blank" data-name="date" style="width:calc(100% - 42px)"></span></div>
+        </div>
+      </div>
+      <img src="../../../design-system/icons/fluent-3d/books.png" alt="" style="width:90px">
+    </div>
+    <div class="card card--lav">
+      <div class="label">Как работать с тетрадью</div>
+      <ol class="steps">
+        <li>Шаг первый.</li>
+        <li>Шаг второй.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СТРАНИЦА БЛОКА: витрина основных компонентов ============ -->
+<section class="page">
+  <div class="body" data-task="1_1">
+    <div class="block-head no-rule">
+      <div class="disc"><img src="../../../design-system/icons/fluent-3d/brain.png" alt=""></div>
+      <div><div class="k">Блок 1</div><div class="t">Название блока</div></div>
+      <div class="meta"><span class="min">5 мин</span></div>
+    </div>
+
+    <div class="task-head"><span class="no">1.1</span><h3>Название <span class="accent">задания</span></h3>
+      <span class="right"><span class="fmt" data-f="pair"></span>
+        <span class="rubric rubric--lime"><img src="../../../design-system/icons/fluent-3d/bar-chart.png" alt="">Работайте с данными</span></span></div>
+    <p class="lead">Условие задания. Поля называются автоматически: z&lt;data-task&gt;_&lt;data-name&gt;.</p>
+
+    <table class="tbl">
+      <tr><th style="width:30px" class="c">№</th><th>Утверждение</th><th class="c" style="width:56px">В/Н</th><th style="width:220px">Почему</th></tr>
+      <tr><td class="c"><span class="n">1</span></td><td>Первое утверждение</td><td class="c"><span class="box" data-name="s1_vn"></span></td><td class="in"><span class="cell tall" data-name="s1_why"></span></td></tr>
+    </table>
+
+    <div class="grid2">
+      <div class="card"><p class="q"><span class="qnum">а</span>Вопрос с ответом в несколько строк</p><div class="ans" data-lines="3" data-name="a" style="margin-top:6px"></div></div>
+      <div class="card"><p class="q"><span class="qnum">б</span>Выбор одного варианта</p>
+        <div class="choice" data-name="b" data-options="да|нет|не знаю" style="margin-top:10px"></div></div>
+    </div>
+
+    <div class="row" style="gap:16px; align-items:flex-start">
+      <div class="card" style="padding:6px; flex:none">
+        <div data-fig="ppf" data-cfg='{"w":260,"h":220,"x":{"max":10,"step":1,"labelStep":2,"label":"Благо X"},"y":{"max":100,"step":10,"labelStep":20,"label":"Благо Y"},"curve":[[0,100],[4,85],[8,50],[10,0]],"points":[{"x":4,"y":50,"label":"A"}]}'></div>
+      </div>
+      <div class="card" style="padding:6px; flex:none">
+        <div data-fig="grid" data-cfg='{"cols":8,"rows":7,"cell":26,"x":{"label":"X"},"y":{"label":"Y"}}'></div>
+      </div>
+    </div>
+
+    <div class="model">
+      <span class="rubric rubric--lav flat"><img src="../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+      Здесь — оговорка о допущениях модели или условности классификации.
+    </div>
+  </div>
+</section>
+
+<script src="../../../design-system/figures.js"></script>
+<script src="../../../design-system/workbook.js"></script>
+</body>
+</html>

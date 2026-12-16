@@ -1,0 +1,8 @@
+{
+  "documents": [
+    { "html": "workbook.html", "mode": "fill", "form": true, "out": "dist/workbook.pdf",
+      "title": "Название темы — рабочая тетрадь", "subject": "Рабочая тетрадь для живого занятия" },
+    { "html": "workbook.html", "mode": "print", "form": false, "out": "dist/workbook-print.pdf",
+      "title": "Название темы — рабочая тетрадь (для печати)", "subject": "Версия для печати" }
+  ]
+}

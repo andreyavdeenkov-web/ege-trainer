@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория «КПВ нашей группы»</title>
+<!--
+  Автономная лаборатория для преподавателя. Работает локально, без интернета: шрифт, стили, скрипт и графика внутри файла.
+  Исходник — kpv-lab.src.html; готовый файл kpv-lab.html собирает build_lab.py (встраивает шрифт Manrope, OFL).
+  Данные сохраняются только в этом браузере (localStorage), никуда не отправляются.
+-->
+<style>
+  @font-face { font-family: "Manrope"; src: url(/*MANROPE_WOFF2*/) format("woff2"); font-weight: 200 800; }
+  :root { --ink:#29213D; --ink2:#5C556B; --purple:#6046E0; --lime:#D4E12F; --lav:#ECE8FB; --paper:#FFFDF8; --lime-soft:#F3F6D2; --grid:#E4DFD3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Manrope, system-ui, sans-serif; font-weight: 500; color: var(--ink); background: #EFEBE3; font-size: 15px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 22px; }
+  .frame { background: var(--paper); border: 2px solid var(--ink); border-radius: 26px; box-shadow: 9px 9px 0 var(--ink); padding: 24px 28px; }
+  header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .disc { width: 58px; height: 58px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+  .eyebrow { font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--purple); }
+  h1 { margin: 2px 0 0; font-size: 28px; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+  h1 span { color: var(--purple); }
+  h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+  h2 .no { color: var(--purple); margin-right: 6px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+  .card { background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 16px 18px; }
+  .card.lav { background: var(--lav); }
+  .card.dark { background: var(--ink); color: #fff; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 800; font-size: 13px; border: 2px solid var(--ink); border-radius: 10px; padding: 7px 13px; background: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+  button:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+  button.primary { background: var(--purple); color: #fff; }
+  button.lime { background: var(--lime); }
+  label.n { font-weight: 800; }
+  select, input { font: inherit; }
+  select { border: 2px solid var(--ink); border-radius: 8px; padding: 4px 8px; background: var(--lime); font-weight: 800; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+  th { background: var(--purple); color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 7px 6px; text-align: center; }
+  th:first-child { border-top-left-radius: 10px; } th:last-child { border-top-right-radius: 10px; }
+  td { padding: 4px 5px; border-bottom: 1px solid #E8E4F2; text-align: center; }
+  td input { width: 100%; border: 1.5px solid #CFC9DF; border-radius: 7px; padding: 4px 6px; text-align: center; background: var(--lime-soft); }
+  td input.name { text-align: left; background: #fff; }
+  td input:focus { outline: 2px solid var(--purple); border-color: var(--purple); }
+  tr.sum td { font-weight: 800; background: var(--lav); }
+  .tag { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11.5px; font-weight: 800; }
+  .t-in { background: var(--lav); color: var(--purple); } .t-on { background: var(--lime); } .t-out { background: var(--ink); color: var(--lime); }
+  .muted { color: var(--ink2); font-size: 12.5px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; }
+  .kv b { font-size: 16px; }
+  .verdict { margin-top: 10px; font-weight: 800; color: var(--purple); }
+  .note { margin-top: 10px; border: 2px dashed var(--purple); border-radius: 14px; background: var(--lav); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
+  .timer { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .timer.shift { color: var(--lime); }
+  .phase { font-weight: 800; font-size: 18px; min-height: 26px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin-top: 6px; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--purple); vertical-align: middle; margin-right: 5px; }
+  .legend i.al { border-top: 2px dashed #9F97B5; }
+  .legend i.pt { width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--lime); transform: rotate(45deg); border-radius: 2px; }
+  .legend i.half { width: 12px; height: 12px; border: 2px solid var(--ink); background: #fff; border-radius: 50%; }
+  .legend i.sl { width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--purple); border-radius: 50%; }
+  input[type=range] { width: 100%; accent-color: var(--purple); }
+  .big-shift { position: fixed; inset: 0; background: var(--lime); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 10; }
+  .big-shift.on { display: flex; }
+  .big-shift div { font-size: 18vw; font-weight: 800; color: var(--ink); line-height: 1; }
+  footer { display: flex; justify-content: space-between; margin-top: 18px; font-size: 12.5px; color: var(--purple); font-weight: 700; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="frame">
+  <header>
+    <div class="disc">🧪</div>
+    <div style="flex:1">
+      <div class="eyebrow">Экономика / Тема 01 · Графическая лаборатория · для преподавателя</div>
+      <h1>КПВ <span>нашей группы</span></h1>
+    </div>
+    <div class="row">
+      <label class="n">Участников <select id="n"></select></label>
+      <button class="lime" id="demo" title="Условные данные из пособия преподавателя">Демо-данные</button>
+      <button id="reset">Сбросить</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div style="display:flex; flex-direction:column; gap:22px">
+      <section class="card">
+        <h2><span class="no">01</span>Результаты участников</h2>
+        <table>
+          <thead><tr><th>№</th><th style="width:26%">Имя</th><th>X<br>слова 60 с</th><th>Y<br>расчёты 60 с</th><th>x<br>слова 30 с</th><th>y<br>расчёты 30 с</th><th>Y/X</th><th>Очередь</th><th>Индекс</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="muted" style="margin:8px 0 0">Индекс = x/X + y/Y: «внутри» &lt; 0,9 · «на границе» 0,9–1,1 · «за» &gt; 1,1 (допуск ±0,1 — погрешность измерения). Данные хранятся только в этом браузере.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">02</span>Граница группы: по очереди цены слова</h2>
+        <table>
+          <thead><tr><th>Шаг</th><th>Кто переходит на слова</th><th>X группы</th><th>Y группы</th><th>Цена слова, расчётов</th><th>План по списку</th></tr></thead>
+          <tbody id="front"></tbody>
+        </table>
+      </section>
+
+      <section class="card dark">
+        <h2 style="color:var(--lime)"><span class="no" style="color:#fff">03</span>Таймер раундов</h2>
+        <div class="row" style="align-items:flex-end; gap:22px">
+          <div><div class="timer" id="clock">60</div><div class="phase" id="phase">Готово к старту</div></div>
+          <div class="row" style="flex:1; justify-content:flex-end">
+            <button class="lime" id="t60">Раунд 60 с</button>
+            <button class="lime" id="tmix">Смешанный 30 + 30 с</button>
+            <button id="tstop">Стоп</button>
+          </div>
+        </div>
+        <p class="muted" style="color:#CFC9DF; margin:8px 0 0">В смешанном раунде на 30-й секунде экран станет лаймовым с надписью «СМЕНА!» на 2 секунды — удобно при демонстрации экрана.</p>
+      </section>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:22px">
+      <section class="card">
+        <h2><span class="no">04</span>График: модель и наблюдение</h2>
+        <svg id="chart" viewBox="0 0 560 420" style="width:100%; height:auto"></svg>
+        <div class="legend">
+          <span><i></i>граница группы (модель)</span>
+          <span id="lg-al"><i class="al"></i>план по списку (модель)</span>
+          <span><i class="pt"></i>смешанная точка (наблюдение)</span>
+          <span><i class="half"></i>все поровну, без потерь (модель)</span>
+          <span><i class="sl"></i>выбранный план</span>
+        </div>
+        <div class="row" style="margin-top:6px"><label class="muted"><input type="checkbox" id="showAl" checked> показать план по списку</label></div>
+      </section>
+
+      <section class="card lav">
+        <h2><span class="no">05</span>Специализация и альтернативная стоимость</h2>
+        <label class="muted" for="slider">Сколько слов производит группа? Передвигайте ползунок.</label>
+        <input type="range" id="slider" min="0" max="100" step="1" value="0">
+        <div class="kv" id="slInfo"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">06</span>Сравнение</h2>
+        <div class="kv" id="cmp"></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="note"><b>Наблюдение ≠ граница.</b> Граница рассчитана по одному замеру при допущениях: постоянный темп, время делится в любой пропорции, нет потерь на переключение. Точка за пределами рассчитанной КПВ — не нарушение экономического закона, а сигнал, что допущения модели или измерения неточны.</div>
+      </section>
+    </div>
+  </div>
+
+  <footer><span>Андрей Авдеенков · Философия и социальные науки</span><span>learn.avdeenkov.com</span></footer>
+</div></div>
+<div class="big-shift" id="shift"><div>СМЕНА!</div><p style="font-size:28px; font-weight:800">Переходите к листу расчётов Б</p></div>
+
+<script>
+'use strict';
+const MAXN = 8;
+const DEMO = [['Аня',18,6,8,3],['Борис',10,12,4,5],['Вера',14,10,6,4],['Глеб',8,14,3,6],['Дина',16,12,7,5],['Егор',12,8,5,3]];
+const KEY = 'kpv-lab-v1';
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 2) => (v === null || v === undefined || !isFinite(v)) ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('ru-RU');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let state = load() || { n: 6, rows: blankRows() };
+function blankRows() { return Array.from({ length: MAXN }, (_, i) => ({ name: '', X: '', Y: '', x: '', y: '' })); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.rows) && s.rows.length === MAXN) return s; } catch (e) {} return null; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+// ---------- расчёт ----------
+function compute() {
+  const num = (v) => { const t = Number(String(v).replace(',', '.')); return String(v).trim() === '' || !isFinite(t) || t < 0 ? null : t; };
+  const P = state.rows.slice(0, state.n).map((r, i) => ({ i, name: r.name.trim() || `Участник ${i + 1}`, X: num(r.X), Y: num(r.Y), x: num(r.x), y: num(r.y) }));
+  const ready = P.filter((p) => p.X !== null && p.Y !== null);
+  P.forEach((p) => {
+    p.ok = p.X !== null && p.Y !== null;
+    p.c = p.ok && p.X > 0 ? p.Y / p.X : null;
+    p.key = !p.ok ? Infinity : p.X > 0 ? p.Y / p.X : 1e5 + p.i;            // X = 0 — в конец очереди
+    p.I = p.ok && p.X > 0 && p.Y > 0 && p.x !== null && p.y !== null ? p.x / p.X + p.y / p.Y : null;
+  });
+  const order = ready.slice().sort((a, b) => a.key - b.key || a.i - b.i); // равные цены — по порядку списка
+  order.forEach((p, k) => (p.rank = k + 1));
+  const SY = ready.reduce((s, p) => s + p.Y, 0), SX = ready.reduce((s, p) => s + p.X, 0);
+  const front = [{ X: 0, Y: SY, who: 'никто: все считают', c: null }];
+  order.forEach((p) => { const l = front[front.length - 1]; front.push({ X: l.X + p.X, Y: l.Y - p.Y, who: p.name, c: p.c }); });
+  const plan = [{ X: 0, Y: SY }];
+  ready.forEach((p) => { const l = plan[plan.length - 1]; plan.push({ X: l.X + p.X, Y: l.Y - p.Y }); });
+  const mixedOk = ready.length && ready.every((p) => p.x !== null && p.y !== null);
+  const sx = mixedOk ? ready.reduce((s, p) => s + p.x, 0) : null, sy = mixedOk ? ready.reduce((s, p) => s + p.y, 0) : null;
+  return { P, ready, order, front, plan, SX, SY, sx, sy };
+}
+function at(path, X) { // Y на ломаной при данном X (максимум, если вертикальный участок)
+  for (let k = 1; k < path.length; k++) { const a = path[k - 1], b = path[k]; if (a.X <= X && X <= b.X && b.X > a.X) return a.Y - (X - a.X) * (a.Y - b.Y) / (b.X - a.X); }
+  return X === 0 && path.length ? path[0].Y : null;
+}
+
+// ---------- отрисовка ----------
+function buildInputs() {
+  const sel = $('n'); sel.innerHTML = '';
+  for (let k = 2; k <= MAXN; k++) sel.insertAdjacentHTML('beforeend', `<option${k === state.n ? ' selected' : ''}>${k}</option>`);
+  const tb = $('rows'); tb.innerHTML = '';
+  for (let i = 0; i < state.n; i++) {
+    const r = state.rows[i];
+    tb.insertAdjacentHTML('beforeend', `<tr><td>${i + 1}</td><td><input class="name" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="Имя"></td>` +
+      ['X', 'Y', 'x', 'y'].map((k) => `<td><input inputmode="numeric" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`).join('') +
+      `<td id="c${i}"></td><td id="r${i}"></td><td id="ix${i}"></td></tr>`);
+  }
+  tb.insertAdjacentHTML('beforeend', `<tr class="sum"><td></td><td style="text-align:left">Сумма</td><td id="sX"></td><td id="sY"></td><td id="sx"></td><td id="sy"></td><td colspan="3"></td></tr>`);
+}
+
+function render() {
+  const m = compute();
+  m.P.forEach((p) => {
+    $('c' + p.i).textContent = p.ok ? (p.X > 0 ? fmt(p.c) : '—') : '';
+    $('r' + p.i).textContent = p.rank || '';
+    const t = p.I === null ? '' : p.I < 0.9 ? 't-in">внутри' : p.I <= 1.1 ? 't-on">на границе' : 't-out">за';
+    $('ix' + p.i).innerHTML = p.I === null ? '' : `${fmt(p.I)} <span class="tag ${t}</span>`;
+  });
+  $('sX').textContent = m.SX; $('sY').textContent = m.SY; $('sx').textContent = m.sx ?? '—'; $('sy').textContent = m.sy ?? '—';
+
+  $('front').innerHTML = m.front.map((f, k) => `<tr><td>${k}</td><td style="text-align:left">${esc(f.who)}</td><td>${f.X}</td><td>${f.Y}</td><td>${k ? (f.c === null ? '—' : fmt(f.c)) : '—'}</td><td>${m.plan[k] ? m.plan[k].X + '; ' + m.plan[k].Y : ''}</td></tr>`).join('');
+
+  const sl = $('slider'); sl.max = Math.max(1, m.SX); if (+sl.value > m.SX) sl.value = m.SX;
+  drawChart(m, +sl.value);
+  sliderInfo(m, +sl.value);
+  compare(m);
+}
+
+function compare(m) {
+  const box = $('cmp'), v = $('verdict');
+  if (m.ready.length < 2) { box.innerHTML = ''; v.textContent = 'Введите X и Y хотя бы двух участников.'; return; }
+  const fy = m.sx !== null ? at(m.front, m.sx) : null, half = at(m.front, m.SX / 2), py = m.sx !== null ? at(m.plan, m.sx) : null;
+  box.innerHTML = `<span>Смешанная точка группы (наблюдение)</span><b>${m.sx ?? '—'}; ${m.sy ?? '—'}</b>` +
+    `<span>Граница при том же числе слов (модель)</span><b>${m.sx ?? '—'}; ${fmt(fy, 1)}</b>` +
+    `<span>План по списку при том же числе слов</span><b>${fmt(py, 1)}</b>` +
+    `<span>Выигрыш специализации, расчётов</span><b>${fy === null ? '—' : fmt(fy - m.sy, 1)}</b>` +
+    `<span>«Все поровну, без потерь» (модель)</span><b>${fmt(m.SX / 2, 1)}; ${fmt(m.SY / 2, 1)}</b>` +
+    `<span>Граница при ΣX/2</span><b>${fmt(half, 1)}</b>`;
+  if (m.sx === null) v.textContent = 'Введите результаты смешанного раунда (x и y) у всех участников.';
+  else { const d = fy - m.sy; v.textContent = d > 0.5 ? 'Смешанная точка внутри границы: специализация дала бы больше при том же числе слов.' : d < -0.5 ? 'Смешанная точка за рассчитанной границей: обсудите, какое допущение модели или измерения не выполнилось.' : 'Смешанная точка практически на границе (в пределах погрешности).'; }
+}
+
+function sliderInfo(m, X) {
+  const box = $('slInfo');
+  if (m.ready.length < 2) { box.innerHTML = '<span class="muted">Нужны данные хотя бы двух участников.</span><span></span>'; return; }
+  let k = 1; while (k < m.front.length - 1 && X > m.front[k].X) k++;
+  const seg = m.front[k], Y = at(m.front, X), py = at(m.plan, X);
+  const who = X === 0 ? 'никто — все считают' : X >= m.SX ? 'все пишут слова' : seg.who + (X === seg.X ? ' (перешёл полностью)' : ' (делит время)');
+  box.innerHTML = `<span>Слов (X группы)</span><b>${X}</b><span>Расчётов по границе</span><b>${fmt(Y, 1)}</b>` +
+    `<span>Расчётов по плану «по списку»</span><b>${fmt(py, 1)}</b>` +
+    `<span>Кто сейчас переходит на слова</span><b>${esc(who)}</b>` +
+    `<span>Цена следующего слова (альтернативная стоимость)</span><b>${X >= m.SX ? '—' : (seg.c === null ? '—' : fmt(seg.c) + ' расч.')}</b>`;
+}
+
+function drawChart(m, X) {
+  const W = 560, H = 420, L = 52, R = 20, T = 24, B = 46, pw = W - L - R, ph = H - T - B;
+  const xmax = niceMax(Math.max(m.SX, m.sx || 0, 10)), ymax = niceMax(Math.max(m.SY, m.sy || 0, 10));
+  const sx = (v) => L + v / xmax * pw, sy = (v) => T + ph - v / ymax * ph;
+  const xs = step(xmax), ys = step(ymax);
+  let s = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#29213D"/></marker></defs>`;
+  for (let v = 0; v <= xmax; v += xs / 2) s += `<line x1="${sx(v)}" y1="${T}" x2="${sx(v)}" y2="${T + ph}" stroke="#E4DFD3"/>`;
+  for (let v = 0; v <= ymax; v += ys / 2) s += `<line x1="${L}" y1="${sy(v)}" x2="${L + pw}" y2="${sy(v)}" stroke="#E4DFD3"/>`;
+  for (let v = xs; v <= xmax; v += xs) s += `<text x="${sx(v)}" y="${T + ph + 17}" font-size="12" text-anchor="middle" fill="#5C556B">${v}</text>`;
+  for (let v = ys; v <= ymax; v += ys) s += `<text x="${L - 7}" y="${sy(v) + 4}" font-size="12" text-anchor="end" fill="#5C556B">${v}</text>`;
+  s += `<text x="${L - 7}" y="${T + ph + 17}" font-size="12" text-anchor="end" fill="#5C556B">0</text>`;
+  s += `<line x1="${L}" y1="${T + ph}" x2="${L + pw + 8}" y2="${T + ph}" stroke="#29213D" stroke-width="2" marker-end="url(#ar)"/><line x1="${L}" y1="${T + ph}" x2="${L}" y2="${T - 8}" stroke="#29213D" stroke-width="2" marker-end="url(#ar)"/>`;
+  s += `<text x="${L + pw}" y="${H - 6}" font-size="12.5" font-weight="800" text-anchor="end">X группы, слова</text><text x="${L + 8}" y="${T - 8}" font-size="12.5" font-weight="800">Y группы, расчёты</text>`;
+  if (m.ready.length) {
+    const path = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p.X).toFixed(1) + ',' + sy(p.Y).toFixed(1)).join(' ');
+    if ($('showAl').checked) { s += `<path d="${path(m.plan)}" fill="none" stroke="#9F97B5" stroke-width="2" stroke-dasharray="6 5"/>`; m.plan.forEach((p) => (s += `<circle cx="${sx(p.X)}" cy="${sy(p.Y)}" r="3" fill="#9F97B5"/>`)); }
+    s += `<path d="${path(m.front)}" fill="none" stroke="#6046E0" stroke-width="3.5" stroke-linejoin="round"/>`;
+    m.front.forEach((p) => (s += `<circle cx="${sx(p.X)}" cy="${sy(p.Y)}" r="4" fill="#6046E0"/>`));
+    s += `<circle cx="${sx(m.SX / 2)}" cy="${sy(m.SY / 2)}" r="6" fill="#fff" stroke="#29213D" stroke-width="2"/>`;
+    const y = at(m.front, X); if (y !== null) s += `<line x1="${sx(X)}" y1="${sy(0)}" x2="${sx(X)}" y2="${sy(y)}" stroke="#6046E0" stroke-dasharray="3 4"/><circle cx="${sx(X)}" cy="${sy(y)}" r="7" fill="#6046E0" stroke="#29213D" stroke-width="2"/>`;
+    if (m.sx !== null) { const cx = sx(m.sx), cy = sy(m.sy); s += `<rect x="${cx - 7}" y="${cy - 7}" width="14" height="14" transform="rotate(45 ${cx} ${cy})" fill="#D4E12F" stroke="#29213D" stroke-width="2"/><text x="${cx + 11}" y="${cy + 18}" font-size="12.5" font-weight="800">(${m.sx}; ${m.sy})</text>`; }
+  }
+  $('chart').innerHTML = s;
+}
+function niceMax(v) { const s = step(v); return Math.ceil(v / s) * s; }
+function step(v) { for (const s of [2, 5, 10, 20, 25, 50, 100, 200, 500]) if (v / s <= 7) return s; return 1000; }
+
+// ---------- события ----------
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset && t.dataset.k) { state.rows[+t.dataset.i][t.dataset.k] = t.value; save(); render(); }
+  if (t.id === 'slider') render();
+  if (t.id === 'showAl') render();
+});
+$('showAl').addEventListener('change', render);
+$('n').addEventListener('change', (e) => { state.n = +e.target.value; save(); buildInputs(); render(); });
+$('demo').addEventListener('click', () => { if (!confirmIf('Заменить введённые данные демо-данными?')) return; state = { n: DEMO.length, rows: blankRows() }; DEMO.forEach((d, i) => (state.rows[i] = { name: d[0], X: String(d[1]), Y: String(d[2]), x: String(d[3]), y: String(d[4]) })); save(); buildInputs(); render(); });
+$('reset').addEventListener('click', () => { if (!confirmIf('Стереть все данные?')) return; state = { n: state.n, rows: blankRows() }; save(); buildInputs(); $('slider').value = 0; render(); });
+function confirmIf(msg) { return !state.rows.some((r) => Object.values(r).some((v) => String(v).trim() !== '')) || confirm(msg); }
+
+// таймер
+let timer = null;
+function run(total, mixed) {
+  stop(); const t0 = performance.now(); let shifted = false;
+  $('phase').textContent = mixed ? 'Слова на «Р»' : 'Идёт раунд';
+  timer = setInterval(() => {
+    const left = Math.max(0, total - (performance.now() - t0) / 1000);
+    $('clock').textContent = Math.ceil(left);
+    if (mixed && !shifted && left <= 30) { shifted = true; $('phase').textContent = 'Лист расчётов Б'; $('clock').classList.add('shift'); $('shift').classList.add('on'); beep(); setTimeout(() => $('shift').classList.remove('on'), 2000); }
+    if (left <= 0) { stop(); $('phase').textContent = 'Стоп! Ручки вверх'; beep(); }
+  }, 100);
+}
+function stop() { clearInterval(timer); timer = null; $('clock').classList.remove('shift'); }
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 0.35); } catch (e) {} }
+$('t60').addEventListener('click', () => { $('clock').textContent = 60; run(60, false); });
+$('tmix').addEventListener('click', () => { $('clock').textContent = 60; run(60, true); });
+$('tstop').addEventListener('click', () => { stop(); $('phase').textContent = 'Остановлено'; });
+$('shift').addEventListener('click', () => $('shift').classList.remove('on'));
+
+buildInputs(); render();
+window.__lab = { compute, at, get state() { return state; } };
+</script>
+</body>
+</html>

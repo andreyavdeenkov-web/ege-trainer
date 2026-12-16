@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лист расчётов B — эксперимент «КПВ нашей группы»</title>
+<link rel="stylesheet" href="../../../../design-system/series.css">
+<style>
+  .sheet-top { display: flex; gap: 18px; align-items: center; }
+  .big { width: 92px; height: 92px; border: 2px solid var(--ink); border-radius: 18px; background: var(--lime); box-shadow: 5px 5px 0 var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+  .big b { font-size: 46px; line-height: 1; font-weight: 800; }
+  .big span { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  #items { display: grid; gap: 0 26px; }
+  .col-items { display: flex; flex-direction: column; }
+  .item { display: flex; align-items: baseline; gap: 10px; padding: 0 6px; height: 36px; align-items: center; border-bottom: 1px solid #DCD7EA; font-variant-numeric: tabular-nums; }
+  .item.tenth { border-bottom: 2px solid var(--purple); }
+  .item .n { width: 24px; text-align: right; font-size: 11px; font-weight: 700; color: var(--purple); }
+  .item .ex { font-size: 20px; font-weight: 700; letter-spacing: .02em; }
+  .item .eq { font-size: 18px; color: var(--ink-2); }
+</style>
+</head>
+<body data-sheet="B" data-series="Эксперимент «КПВ нашей группы»" data-kind="Лист расчётов B" data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+<section class="page">
+  <div class="body" style="gap:14px">
+    <div class="sheet-top">
+      <div class="big"><span>лист</span><b>B</b></div>
+      <div style="flex:1">
+        <div class="eyebrow">Смешанный раунд · вторая половина · 30 секунд</div>
+        <div class="title" style="font-size:24px">Умножайте <span class="accent">по порядку</span></div>
+        <div class="small" style="margin-top:4px; line-height:1.45">Пишите на своём листе <b>только ответы столбиком</b>: «1) 92». Решайте в уме, без калькулятора.
+          Пропускать примеры нельзя: засчитываются верные ответы <b>до первого пропуска</b>. Исправлять можно, неразборчивое не засчитывается.</div>
+      </div>
+    </div>
+    <div id="items"></div>
+    <div class="small muted" style="margin-top:auto">Каждый десятый пример отмечен фиолетовой чертой — так удобнее считать. 40 примеров; дорешивать после сигнала «Стоп!» нельзя.</div>
+  </div>
+</section>
+<script src="sheets-data.js"></script>
+<script src="sheet.js"></script>
+<script src="../../../../design-system/workbook.js"></script>
+</body>
+</html>

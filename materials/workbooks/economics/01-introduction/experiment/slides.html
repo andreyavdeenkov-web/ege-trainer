@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Слайды для Zoom — эксперимент «КПВ нашей группы»</title>
+<link rel="stylesheet" href="../../../../design-system/series.css">
+<style>
+  /* Слайды 16:9 — переопределяем формат листа серии */
+  @page { size: 297mm 167.0625mm; margin: 0; }
+  .slide { position: relative; width: 1123px; height: 631px; overflow: hidden; background: var(--white); page-break-after: always; break-after: page; margin: 0 auto; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .slide { margin: 24px auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); } }
+  .slide .fr { position: absolute; left: 20px; top: 20px; right: 29px; bottom: 29px; background: var(--paper); border: 2px solid var(--ink); border-radius: 26px; box-shadow: 9px 9px 0 var(--ink); }
+  .slide .in { position: absolute; left: 60px; right: 70px; top: 52px; bottom: 60px; display: flex; flex-direction: column; gap: 20px; }
+  .slide .top { display: flex; justify-content: space-between; font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--purple); }
+  .slide .top span:last-child { color: var(--ink-2); }
+  .slide h1 { font-size: 40px; font-weight: 800; text-transform: uppercase; line-height: 1.08; }
+  .slide h2 { font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+  .slide .big { font-size: 21px; line-height: 1.45; }
+  .slide .card { padding: 18px 22px; }
+  .slide .card h4 { font-size: 20px; }
+  .slide ul { margin: 0; padding-left: 24px; font-size: 22px; line-height: 1.55; }
+  .slide .tbl td, .slide .tbl th { font-size: 17px; padding: 9px 14px; }
+  .slide .tbl th { font-size: 13px; }
+  .huge { font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .chip { display: inline-block; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 14px; box-shadow: 4px 4px 0 var(--ink); font-weight: 800; }
+  .mono { font-family: var(--font); font-variant-numeric: tabular-nums; font-weight: 800; }
+  .ico-l { width: 70px; height: 70px; }
+</style>
+</head>
+<body data-mode="print">
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>Экономика / Тема 01 · Графическая лаборатория</span><span>Андрей Авдеенков · Философия и социальные науки</span></div>
+  <div style="display:flex; gap:28px; align-items:center; margin-top:30px">
+    <div style="width:130px;height:130px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none"><img src="../../../../design-system/icons/fluent-3d/test-tube.png" alt="" style="width:86px"></div>
+    <div><div class="eyebrow" style="font-size:16px">Эксперимент</div><h1>КПВ <span class="accent">нашей группы</span></h1></div>
+  </div>
+  <div class="card card--lav" style="margin-top:10px"><div class="label" style="font-size:13px">Вопрос исследования</div>
+    <p class="big"><b>Сколько «продукции» двух видов может произвести наша группа за одну минуту — и зависит ли результат от того, кто чем занимается?</b></p></div>
+  <p class="big muted" style="margin-top:auto">Нужны: чистый лист, ручка, таймер у преподавателя. Камера включена, микрофон выключен.</p>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · два «товара»</span><span>Правила</span></div>
+  <h2>Что мы <span class="accent">производим</span></h2>
+  <div class="grid2" style="gap:26px; flex:1">
+    <div class="card"><div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/memo.png" alt=""><h4>X — слова</h4></div>
+      <ul><li>существительные в начальной форме на заданную букву</li><li>не короче 3 букв</li><li>без имён, названий, повторов и однокоренных</li><li>столбиком, от руки</li></ul></div>
+    <div class="card"><div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/abacus.png" alt=""><h4>Y — расчёты</h4></div>
+      <ul><li>примеры с листа строго по порядку</li><li>в уме, только ответы столбиком</li><li>засчитываются верные ответы <b>до первого пропуска</b></li><li>после «Стоп!» — ручку на стол</li></ul></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · план</span><span>3 раунда · 4 минуты работы</span></div>
+  <h2>Три <span class="accent">раунда</span></h2>
+  <table class="tbl">
+    <tr><th style="width:110px">Раунд</th><th>Группа А</th><th>Группа Б</th><th style="width:150px">Время</th></tr>
+    <tr><td><b>1</b></td><td>Слова на <b>«Б»</b></td><td>Лист расчётов <b>А</b></td><td>60 секунд</td></tr>
+    <tr><td><b>2</b></td><td>Лист расчётов <b>А</b></td><td>Слова на <b>«Б»</b></td><td>60 секунд</td></tr>
+    <tr><td><b>3</b></td><td colspan="2">Все: слова на <b>«Р»</b> → сигнал <b>«Смена!»</b> → лист расчётов <b>Б</b></td><td>30 + 30 секунд</td></tr>
+  </table>
+  <p class="big">Порядок раундов у групп разный, чтобы тренировка и усталость влияли на оба «товара» одинаково.</p>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · раунд 1</span><span>60 секунд</span></div>
+  <div class="grid2" style="gap:26px; flex:1; align-items:stretch">
+    <div class="card card--lime" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="label" style="font-size:16px">Группа А · слова</div><div class="huge">Б</div><p class="big">существительные на «Б»</p></div>
+    <div class="card card--purple" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="label" style="font-size:16px">Группа Б · расчёты</div><div class="huge" style="font-size:110px">Лист А</div><p class="big">по порядку, только ответы</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · раунд 2</span><span>60 секунд</span></div>
+  <div class="grid2" style="gap:26px; flex:1; align-items:stretch">
+    <div class="card card--purple" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="label" style="font-size:16px">Группа А · расчёты</div><div class="huge" style="font-size:110px">Лист А</div><p class="big">по порядку, только ответы</p></div>
+    <div class="card card--lime" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="label" style="font-size:16px">Группа Б · слова</div><div class="huge">Б</div><p class="big">существительные на «Б»</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · раунд 3 · смешанный</span><span>30 + 30 секунд</span></div>
+  <h2>Все делают <span class="accent">и то, и другое</span></h2>
+  <div style="display:flex; gap:22px; align-items:center; flex:1">
+    <div class="card card--lime" style="flex:1; text-align:center"><div class="label" style="font-size:15px">0–30 с</div><div class="huge" style="font-size:110px">Р</div><p class="big">слова на «Р»</p></div>
+    <div style="text-align:center"><span class="chip" style="font-size:24px; background:var(--ink); color:var(--lime)">Смена!</span><div style="font-size:40px; font-weight:800">→</div></div>
+    <div class="card card--purple" style="flex:1; text-align:center"><div class="label" style="font-size:15px">30–60 с</div><div class="huge" style="font-size:90px">Лист Б</div><p class="big">расчёты с начала листа</p></div>
+  </div>
+  <p class="big">По сигналу «Смена!» сразу переходите к листу Б. Слова после сигнала не дописывайте.</p>
+</div></section>
+
+<section class="slide" style="background:var(--ink)"><div class="fr" style="background:var(--lime)"></div><div class="in" style="justify-content:center; align-items:center">
+  <div class="huge" style="font-size:180px">СМЕНА!</div>
+  <p class="big" style="font-size:28px; font-weight:800">Переходите к листу расчётов Б</p>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · подсчёт</span><span>Пишем в чат одной строкой</span></div>
+  <h2>Ваши <span class="accent">результаты</span></h2>
+  <div class="card card--dark" style="padding:24px 30px"><div class="label" style="font-size:14px">Формат сообщения в чате</div>
+    <div class="mono" style="font-size:38px; color:#fff">Аня: X=18, Y=6, x=8, y=3</div></div>
+  <div class="grid4" style="gap:16px">
+    <div class="card"><h4 style="font-size:24px">X</h4><p class="big">слов на «Б» за 60 с</p></div>
+    <div class="card"><h4 style="font-size:24px">Y</h4><p class="big">расчётов с листа А за 60 с</p></div>
+    <div class="card card--lime"><h4 style="font-size:24px">x</h4><p class="big">слов на «Р» за 30 с</p></div>
+    <div class="card card--lime"><h4 style="font-size:24px">y</h4><p class="big">расчётов с листа Б за 30 с</p></div>
+  </div>
+  <p class="big muted">Проверьте себя по ключу. Сомневаетесь в слове — напишите его в чат.</p>
+</div></section>
+
+<section class="slide"><div class="fr"></div><div class="in">
+  <div class="top"><span>КПВ нашей группы · что дальше</span><span>Рабочая тетрадь, стр. 9–12</span></div>
+  <h2>Что мы <span class="accent">построим</span></h2>
+  <div class="grid3" style="gap:22px; flex:1">
+    <div class="card"><div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/bust-in-silhouette.png" alt=""><h4>Своя граница</h4></div><p class="big">Отрезок от (X; 0) до (0; Y) и своя точка (x; y) после смешанного раунда.</p></div>
+    <div class="card"><div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/busts-in-silhouette.png" alt=""><h4>Граница группы</h4></div><p class="big">Первыми на слова переходят те, кому это «дешевле» всего: Y/X меньше всех.</p></div>
+    <div class="card"><div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/magnifying-glass-tilted-left.png" alt=""><h4>Сравнение</h4></div><p class="big">Где точка группы? Если вне модели — ищем, какое допущение не выполнилось.</p></div>
+  </div>
+  <div class="model" style="font-size:16px"><span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/triangular-ruler.png" alt="">Условность модели</span>
+    Наблюдение — это не граница. Точка за пределами рассчитанной КПВ не нарушает экономический закон: она показывает, что допущения модели или измерения неточны.</div>
+</div></section>
+
+<script>
+  document.fonts.ready.then(() => { window.__fieldCount = 0; window.__ready = true; });
+</script>
+</body>
+</html>

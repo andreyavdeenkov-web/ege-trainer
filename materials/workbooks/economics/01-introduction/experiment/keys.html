@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ключи и правила подсчёта — эксперимент «КПВ нашей группы»</title>
+<link rel="stylesheet" href="../../../../design-system/series.css">
+<style>
+  .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 10px; font-variant-numeric: tabular-nums; }
+  .keys.b { grid-template-columns: repeat(6, 1fr); }
+  .k { display: flex; justify-content: space-between; gap: 6px; padding: 2.5px 6px; border-bottom: 1px solid #DCD7EA; font-size: 11.5px; }
+  .k.tenth { border-bottom: 2px solid var(--purple); }
+  .k .n { color: var(--purple); font-weight: 700; width: 20px; }
+  .k .e { color: var(--ink-2); flex: 1; }
+  .k .r { font-weight: 800; }
+  .rules li { margin-bottom: 4px; }
+  .rules { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.45; }
+</style>
+</head>
+<body data-series="Эксперимент «КПВ нашей группы»" data-kind="Для преподавателя" data-author="Андрей Авдеенков · Философия и социальные науки" data-site="learn.avdeenkov.com">
+
+<section class="page">
+  <div class="body" style="gap:14px">
+    <div>
+      <div class="eyebrow">Эксперимент «КПВ нашей группы» · материалы преподавателя</div>
+      <div class="title" style="font-size:26px">Ключи и правила <span class="accent">подсчёта</span></div>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card">
+        <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/abacus.png" alt=""><h4>Расчёты (Y)</h4></div>
+        <ul class="rules">
+          <li>Решать строго по порядку; засчитываются <b>верные ответы до первого пропуска</b>. Всё после пропуска не считается.</li>
+          <li>Неверный ответ не обрывает счёт, но и не засчитывается.</li>
+          <li>Исправление разрешено, если итоговое число читается однозначно. Неразборчиво — неверно.</li>
+          <li>Только ответы, столбиком, без записи решения и без калькулятора.</li>
+          <li>Ответ, начатый до сигнала «Стоп!» и дописанный после, не засчитывается.</li>
+          <li>Каждый проверяет себя по ключу на экране; преподаватель выборочно проверяет 1–2 листа (фото в чат).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><img class="ico" src="../../../../design-system/icons/fluent-3d/memo.png" alt=""><h4>Слова (X)</h4></div>
+        <ul class="rules">
+          <li>Имена существительные в начальной форме (им. п., ед. ч.; для слов только во мн. ч. — мн. ч.: «брюки»).</li>
+          <li>Не короче 3 букв. Без имён собственных, географических названий и аббревиатур.</li>
+          <li>Однокоренные и повторы считаются один раз: «рыба» и «рыбак» — 1 слово.</li>
+          <li>Слово на другую букву или не существительное — не засчитывается, но счёт не обрывает.</li>
+          <li>Только от руки, без подсказок и словарей. Спорные случаи решает преподаватель — одинаково для всех.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2" style="gap:16px">
+      <div class="card">
+        <div class="label">Почему буквы «Б» и «Р»</div>
+        <p class="small" style="line-height:1.45">Доля существительных на букву среди частотных слов русского языка (частотный список по корпусу субтитров, морфология — pymorphy3; оценка автора материалов):</p>
+        <table class="tbl" style="margin-top:6px">
+          <tr><th>Буква</th><th class="c">5 тыс.</th><th class="c">15 тыс.</th><th class="c">50 тыс.</th></tr>
+          <tr><td>П</td><td class="c">14,1%</td><td class="c">15,5%</td><td class="c">14,9%</td></tr>
+          <tr><td>С</td><td class="c">12,3%</td><td class="c">10,9%</td><td class="c">10,6%</td></tr>
+          <tr><td>К</td><td class="c">7,1%</td><td class="c">7,8%</td><td class="c">8,3%</td></tr>
+          <tr style="background:var(--lime-soft)"><td><b>Б</b></td><td class="c"><b>4,0%</b></td><td class="c"><b>4,8%</b></td><td class="c"><b>4,9%</b></td></tr>
+          <tr style="background:var(--lime-soft)"><td><b>Р</b></td><td class="c"><b>4,5%</b></td><td class="c"><b>5,2%</b></td><td class="c"><b>5,0%</b></td></tr>
+        </table>
+        <p class="small muted" style="margin-top:6px">Пара К/С из прототипа несопоставима (разница почти вдвое). Б и Р близки, но равенство «трудности» букв всё равно приблизительно: в отчёте это ограничение.</p>
+      </div>
+      <div class="card">
+        <div class="label">Как сбалансированы листы</div>
+        <ul class="rules">
+          <li>Примеры «двузначное × однозначное»: цифры числа 2–9, множитель 3–9.</li>
+          <li>Ни один пример не повторяется ни на листе, ни между листами.</li>
+          <li>В каждой десятке каждый множитель встречается 1–2 раза.</li>
+          <li>Средняя условная трудность*: все возможные примеры — 2,60; лист А — 2,58; лист Б — 2,56. Каждая десятка — в пределах ±0,15.</li>
+          <li>Средний ответ десятки — в пределах ±30 от 363 (длина записи влияет на время).</li>
+        </ul>
+        <p class="small muted" style="margin-top:6px">* Условная модель для балансировки: +1 за перенос, +1 за трёхзначный ответ, +1 за множитель 7–9, +0,5 за единицы 6–9. Это не измерение реальной трудности. Генератор: <i>generate-sheets.js</i>, зерно 20261216.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="body" style="gap:12px">
+    <div class="task-head"><span class="no">К1</span><h3>Ключ к листу <span class="accent">А</span> · 60 примеров</h3><span class="right"><span class="pill">раунды 1–2</span></span></div>
+    <div class="keys a" id="keysA"></div>
+    <div class="task-head" style="margin-top:8px"><span class="no">К2</span><h3>Ключ к листу <span class="accent">Б</span> · 40 примеров</h3><span class="right"><span class="pill">смешанный раунд</span></span></div>
+    <div class="keys b" id="keysB"></div>
+    <div class="card card--lime" style="padding:12px 16px">
+      <div class="label">Последовательность раундов</div>
+      <table class="tbl" style="margin-top:6px">
+        <tr><th>Раунд</th><th>Группа А</th><th>Группа Б</th><th class="c" style="width:80px">Время</th><th style="width:150px">Что записать</th></tr>
+        <tr><td><b>1</b></td><td>Слова на «Б»</td><td>Лист А (расчёты)</td><td class="c">60 с</td><td>X или Y</td></tr>
+        <tr><td><b>2</b></td><td>Лист А (расчёты)</td><td>Слова на «Б»</td><td class="c">60 с</td><td>Y или X</td></tr>
+        <tr><td><b>3</b></td><td colspan="2">Смешанный: слова на «Р» 30 с → сигнал «Смена!» → Лист Б 30 с (общий для всех)</td><td class="c">30 + 30 с</td><td>x и y</td></tr>
+      </table>
+      <p class="small" style="margin-top:6px">Между раундами — пауза 60–90 с на подсчёт. Группы назначаются заранее по списку: первая половина — А (участники 1–3), вторая — Б (4–6); при нечётном числе лишний участник идёт в А.</p>
+    </div>
+
+    <div class="note" style="margin-top:6px">
+      <span class="rubric rubric--lav flat"><img src="../../../../design-system/icons/fluent-3d/warning.png" alt="">Если что-то пошло не так</span>
+      <p class="small" style="line-height:1.45">Участник не успел открыть лист, отключился или перепутал лист — его результат раунда <b>не исправляют задним числом</b>, а помечают и не включают в расчёт. Варианты действий — в пособии преподавателя, раздел «Технические сбои».
+      Результат вне рассчитанной КПВ — не «нарушение закона», а сигнал о неточных допущениях модели или измерения.</p>
+    </div>
+  </div>
+</section>
+
+<script src="sheets-data.js"></script>
+<script>
+  (function () {
+    function fill(id, items, perCol) {
+      const host = document.getElementById(id);
+      const cols = Math.ceil(items.length / perCol);
+      for (let c = 0; c < cols; c++) {
+        const col = document.createElement('div');
+        items.slice(c * perCol, (c + 1) * perCol).forEach((it, k) => {
+          const n = c * perCol + k + 1;
+          const d = document.createElement('div');
+          d.className = 'k' + (n % 10 === 0 ? ' tenth' : '');
+          d.innerHTML = `<span class="n">${n}</span><span class="e">${it.a}×${it.b}</span><span class="r">${it.answer}</span>`;
+          col.appendChild(d);
+        });
+        host.appendChild(col);
+      }
+    }
+    fill('keysA', SHEETS.sheetA.items, 10);
+    fill('keysB', SHEETS.sheetB.items, 10);
+  })();
+</script>
+<script src="../../../../design-system/workbook.js"></script>
+</body>
+</html>
