@@ -1,0 +1,45 @@
+light 390 index.html: контраст<норма 0; фокус не виден: 0
+light 390 index.html?practicum=ECO-INT-P01: контраст<норма 0; фокус не виден: 0
+light 390 olympiad.html: контраст<норма 0; фокус не виден: 3 a.topic-option.topic-option--practicum «Олимпиадный практикум44 з»; a.topic-option «Высшая проба25 заданийЗад»
+light 390 courses/index.html: контраст<норма 0; фокус не виден: 0
+light 390 economics/introduction/index.html: контраст<норма 0; фокус не виден: 0
+light 390 economics/introduction/book/economy/index.html: контраст<норма 0; фокус не виден: 0
+light 390 economics/introduction/labs/choice/index.html: контраст<норма 0; фокус не виден: 0
+light 390 economics/glossary/index.html: контраст<норма 0; фокус не виден: 0
+light 390 preview-poznanie.html: контраст<норма 0; фокус не виден: 0
+light 1440 index.html: контраст<норма 0; фокус не виден: 0
+light 1440 index.html?practicum=ECO-INT-P01: контраст<норма 0; фокус не виден: 0
+light 1440 olympiad.html: контраст<норма 0; фокус не виден: 3 a.topic-option.topic-option--practicum «Олимпиадный практикум44 з»; a.topic-option «Высшая проба25 заданийЗад»
+light 1440 courses/index.html: контраст<норма 0; фокус не виден: 0
+light 1440 economics/introduction/index.html: контраст<норма 0; фокус не виден: 0
+light 1440 economics/introduction/book/economy/index.html: контраст<норма 0; фокус не виден: 0
+light 1440 economics/introduction/labs/choice/index.html: контраст<норма 0; фокус не виден: 0
+light 1440 economics/glossary/index.html: контраст<норма 0; фокус не виден: 0
+light 1440 preview-poznanie.html: контраст<норма 0; фокус не виден: 0
+dark 390 index.html: контраст<норма 0; фокус не виден: 0
+dark 390 index.html?practicum=ECO-INT-P01: контраст<норма 0; фокус не виден: 0
+dark 390 olympiad.html: контраст<норма 0; фокус не виден: 3 a.topic-option.topic-option--practicum «Олимпиадный практикум44 з»; a.topic-option «Высшая проба25 заданийЗад»
+dark 390 courses/index.html: контраст<норма 0; фокус не виден: 0
+dark 390 economics/introduction/index.html: контраст<норма 1
+   1.22 (<4.5) «YouTube» button.lrn-vswitch__btn; фокус не виден: 0
+dark 390 economics/introduction/book/economy/index.html: контраст<норма 0; фокус не виден: 0
+dark 390 economics/introduction/labs/choice/index.html: контраст<норма 0; фокус не виден: 0
+dark 390 economics/glossary/index.html: контраст<норма 0; фокус не виден: 0
+dark 390 preview-poznanie.html: контраст<норма 0; фокус не виден: 0
+dark 1440 index.html: контраст<норма 0; фокус не виден: 0
+dark 1440 index.html?practicum=ECO-INT-P01: контраст<норма 0; фокус не виден: 0
+dark 1440 olympiad.html: контраст<норма 0; фокус не виден: 3 a.topic-option.topic-option--practicum «Олимпиадный практикум44 з»; a.topic-option «Высшая проба25 заданийЗад»
+dark 1440 courses/index.html: контраст<норма 0; фокус не виден: 0
+dark 1440 economics/introduction/index.html: контраст<норма 1
+   1.22 (<4.5) «YouTube» button.lrn-vswitch__btn; фокус не виден: 0
+dark 1440 economics/introduction/book/economy/index.html: контраст<норма 7
+   1.22 (<4.5) «Стадия» th.
+   1.22 (<4.5) «Ключевой вопрос» th.
+   1.22 (<4.5) «Кофейный пример» th.
+   1.22 (<4.5) «С чем её часто путают» th.
+   1.22 (<4.5) «Сфера» th.
+   1.22 (<4.5) «Как влияет на экономику» th.
+   1.22 (<4.5) «Как экономика влияет на неё» th.; фокус не виден: 0
+dark 1440 economics/introduction/labs/choice/index.html: контраст<норма 0; фокус не виден: 0
+dark 1440 economics/glossary/index.html: контраст<норма 0; фокус не виден: 0
+dark 1440 preview-poznanie.html: контраст<норма 0; фокус не виден: 0
