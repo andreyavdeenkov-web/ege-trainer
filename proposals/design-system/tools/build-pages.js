@@ -34,7 +34,7 @@ function nav(active, cls) {
   return SECTIONS.map(([id, title, href]) => `<a class="${cls}" href="${R}${href}"${id === active ? ' aria-current="page"' : ''}>${title}</a>`).join('\n        ');
 }
 
-function page({ file, title, active, body, scripts = true, work = false }) {
+function page({ file, title, active, body, scripts = true, work = false, tone = 'showcase' }) {
   const html = `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -50,7 +50,7 @@ function page({ file, title, active, body, scripts = true, work = false }) {
   <link rel="stylesheet" href="css/components.css">
   <script src="js/shell.js"></script>
 </head>
-<body>
+<body data-aa-tone="${tone}">
   <a class="aa-skip" href="#main">Перейти к содержанию</a>
   <!-- Единая шапка: одна разметка для всех направлений; меняется только aria-current -->
   <header class="aa-header">
@@ -100,25 +100,27 @@ page({
   file: 'prototype-a.html', title: 'A · Каталог практикумов ЕГЭ', active: 'ege', body: `    <div id="proto-a">
       <section class="aa-cover" aria-labelledby="a-title">
         <nav aria-label="Вы здесь"><ol class="aa-crumbs aa-cover__crumbs"><li><a href="${R}courses/index.html">Школа</a></li><li><span aria-current="page">ЕГЭ</span></li></ol></nav>
-        <p class="aa-kicker aa-cover__kicker"><span class="aa-sticker aa-sticker--violet">ЕГЭ</span> Обществознание · часть 1</p>
-        <h1 class="aa-cover__title" id="a-title">Практикумы <span class="aa-accent">ЕГЭ</span> по обществознанию</h1>
-        <p class="aa-cover__lead">Выбери раздел, тему и практикум. Отвечай на вопросы, получай баллы и изучай подробный разбор каждого ответа.</p>
+        <p class="aa-kicker aa-cover__kicker"><span class="aa-sticker aa-sticker--violet">ЕГЭ · Обществознание</span> Экзаменационные практикумы</p>
+        <h1 class="aa-cover__title" id="a-title">От знаний — к <span class="aa-accent">практике</span></h1>
+        <p class="aa-cover__lead">Практикумы по обществознанию в формате ЕГЭ: автоматическая проверка, баллы по правилам экзамена и подробный разбор каждого ответа.</p>
         <div class="aa-cover__stickers"><span class="aa-sticker">Баллы по правилам ЕГЭ</span><span class="aa-sticker aa-sticker--paper">Разбор каждого ответа</span></div>
         <img class="aa-cover__art" src="${R}assets/learn/icons/practicum.svg" alt="" width="150" height="150">
       </section>
 
+      <section class="aa-band" aria-labelledby="a-step1">
+        <h2 class="aa-step aa-step--band" id="a-step1"><span class="aa-num">1</span><span>Выберите <span class="aa-accent">раздел</span></span></h2>
+        <div class="aa-choices" id="a-sections" role="radiogroup" aria-labelledby="a-step1"></div>
+      </section>
+
       <div class="aa-catalog aa-band">
         <div>
-          <section aria-labelledby="a-step1">
-            <h2 class="aa-step" id="a-step1"><span class="aa-num">1</span>Раздел</h2>
-            <div class="aa-choices" id="a-sections" role="radiogroup" aria-labelledby="a-step1"></div>
-          </section>
-          <section class="aa-band" aria-labelledby="a-step2">
-            <h2 class="aa-step" id="a-step2"><span class="aa-num">2</span>Тема</h2>
+          <section aria-labelledby="a-step2">
+            <h2 class="aa-step aa-step--band" id="a-step2"><span class="aa-num">2</span><span>Выберите <span class="aa-accent">тему</span></span></h2>
             <div class="aa-topics" id="a-topics" role="radiogroup" aria-labelledby="a-step2"></div>
           </section>
           <section class="aa-band" aria-labelledby="a-practicum-title">
-            <h2 class="aa-step"><span class="aa-num">3</span><span id="a-practicum-title">Практикумы</span></h2>
+            <h2 class="aa-step aa-step--band"><span class="aa-num">3</span><span>Практи<span class="aa-accent">кумы</span></span></h2>
+            <p class="aa-band__lead" id="a-practicum-title" style="margin:-8px 0 18px">Практикумы</p>
             <div class="aa-pcards" id="a-cards"></div>
           </section>
         </div>
@@ -148,9 +150,10 @@ page({
         </aside>
       </div>
 
-      <section class="aa-band" aria-labelledby="a-states-title">
-        <h2 class="aa-band__title" id="a-states-title">Состояния <span class="aa-accent">карточки практикума</span></h2>
-        <p class="aa-band__lead">Для согласования: новый, начатый и завершённый практикум. Цифры — сценарий автотеста «Введение в экономику» (7 заданий из 15; итог 19 из 27).</p>
+      <section class="aa-demo" aria-labelledby="a-states-title">
+        <p class="aa-kicker"><span class="aa-sticker aa-sticker--paper aa-sticker--flat">Только для согласования</span></p>
+        <h2 class="aa-band__title" id="a-states-title" style="margin-top:14px">Состояния <span class="aa-accent">карточки практикума</span></h2>
+        <p class="aa-demo__note">На сайте этого блока нет: в шаге 3 показывается одна карточка — с фактическим состоянием практикума у ученика (новый, начат или завершён). Цифры — сценарий автотеста «Введение в экономику»: 7 заданий из 15; итог 19 из 27.</p>
         <div class="aa-pcards" id="a-states" style="margin-top:26px"></div>
       </section>
     </div>`
@@ -158,7 +161,7 @@ page({
 
 // ---------------- B. Экран выполнения задания ----------------
 page({
-  file: 'prototype-b.html', title: 'B · Выполнение задания', active: 'ege', work: true, body: `    <div id="proto-b">
+  file: 'prototype-b.html', title: 'B · Выполнение задания', active: 'ege', work: true, tone: 'focus', body: `    <div id="proto-b">
       <div class="aa-runhead">
         <div class="aa-runhead__titles">
           <ol class="aa-crumbs" aria-label="Вы здесь"><li><a href="prototype-a.html">ЕГЭ</a></li><li>Экономика</li><li><span aria-current="page">Практикум № 1</span></li></ol>

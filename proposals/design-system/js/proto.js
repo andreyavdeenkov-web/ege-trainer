@@ -207,10 +207,12 @@
       var b = el('button', 'aa-choice' + (ready ? '' : ' is-soon')); b.type = 'button';
       b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', s.id === section.id ? 'true' : 'false');
       if (!ready) b.setAttribute('aria-disabled', 'true');
-      b.appendChild(img(SECTION_ICONS[s.id] || 'book', 'aa-choice__icon', 48));
+      var art = el('span', 'aa-choice__art'); art.appendChild(img(SECTION_ICONS[s.id] || 'book', 'aa-choice__icon', 62));
+      b.appendChild(art);
+      b.appendChild(el('span', 'aa-choice__mark', 'Выбран'));
       b.appendChild(el('span', 'aa-choice__title', s.title));
       var n = EGE.getAvailableTopics(s.id).length;
-      b.appendChild(el('span', 'aa-choice__meta', ready ? n + ' ' + (n === 1 ? 'тема' : n < 5 ? 'темы' : 'тем') : 'Практикумы готовятся'));
+      b.appendChild(el('span', 'aa-choice__meta', ready ? n + ' ' + (n === 1 ? 'тема' : n < 5 ? 'темы' : 'тем') : 'В разработке'));
       sections.appendChild(b);
     });
     // Темы раздела

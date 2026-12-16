@@ -104,6 +104,45 @@
   --work-max: 860px;      /* экран выполнения задания */
   --header-max: 1400px;
   --tap: 44px;            /* минимальная высота интерактивного элемента */
+
+  /* ----- Псевдонимы прежних имён (styles.css, learn.css): старые компоненты читают их,
+     но объявлять их где-либо, кроме этого файла, запрещено (tools/check-tokens.js) ----- */
+  --font: var(--font-ui);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: var(--shadow-soft);
+  --right-border: var(--right-line);
+  --warn-border: var(--warn-line);
+  --wrong-border: var(--wrong-line);
+
+  /* ----- Уровень выразительности по умолчанию: «витрина» ----- */
+  --tone-border: var(--ink);
+  --tone-shadow: var(--shadow-hard);
+  --tone-shadow-sm: var(--shadow-hard-sm);
+  --tone-heading-transform: uppercase;
+}
+
+/*
+ * ===== Три уровня визуальной выразительности =====
+ * Задаётся один раз на странице: <body data-aa-tone="showcase | study | focus">.
+ *   showcase — каталоги, обложки, итоги: жёсткие тени, контрастные рамки, лайм, ПРОПИСНЫЕ заголовки;
+ *   study    — учебники и лаборатории: содержательно и разнообразно; яркость — ритмом (схемы, примеры,
+ *              стикеры между абзацами), а не на каждом блоке; колонка текста спокойная;
+ *   focus    — решение заданий и аналитическое чтение: тонкие рамки, мягкие тени, без лайма в зоне
+ *              решения, заголовки в обычном регистре. Яркой остаётся только главная кнопка действия.
+ * Педагогические цвета и размеры текста от уровня не зависят.
+ */
+[data-aa-tone="study"] {
+  --tone-border: var(--ink);
+  --tone-shadow: var(--shadow-hard-sm);
+  --tone-shadow-sm: 2px 2px 0 var(--ink);
+  --tone-heading-transform: none;
+}
+[data-aa-tone="focus"] {
+  --tone-border: var(--border);
+  --tone-shadow: var(--shadow-soft);
+  --tone-shadow-sm: var(--shadow-soft);
+  --tone-heading-transform: none;
 }
 
 /* ----- Тёмная тема: по системе, если пользователь не выбрал явно ----- */
