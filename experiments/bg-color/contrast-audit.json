@@ -1,0 +1,617 @@
+[
+  {
+    "screen": "topic",
+    "variant": "orig",
+    "textCount": 86,
+    "textMin": 4.24,
+    "textMedian": 12.69,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 13,
+    "uiBelow3": 8,
+    "uiMin": 1.21,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "label.lrn-path__check 1.21",
+      "li.lrn-path__step 1.43",
+      "label.lrn-path__check 1.43",
+      "li.lrn-path__sub-item 1.28"
+    ]
+  },
+  {
+    "screen": "topic",
+    "variant": "neutral",
+    "textCount": 86,
+    "textMin": 4.24,
+    "textMedian": 12.39,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 13,
+    "uiBelow3": 8,
+    "uiMin": 1.17,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "label.lrn-path__check 1.17",
+      "li.lrn-path__step 1.4",
+      "label.lrn-path__check 1.4",
+      "li.lrn-path__sub-item 1.28"
+    ]
+  },
+  {
+    "screen": "topic",
+    "variant": "lavender",
+    "textCount": 86,
+    "textMin": 4.24,
+    "textMedian": 12.39,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 13,
+    "uiBelow3": 8,
+    "uiMin": 1.18,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "label.lrn-path__check 1.18",
+      "li.lrn-path__step 1.42",
+      "label.lrn-path__check 1.42",
+      "li.lrn-path__sub-item 1.28"
+    ]
+  },
+  {
+    "screen": "topic",
+    "variant": "neutral-alt",
+    "textCount": 86,
+    "textMin": 4.24,
+    "textMedian": 12.39,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 13,
+    "uiBelow3": 8,
+    "uiMin": 1.17,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "label.lrn-path__check 1.17",
+      "li.lrn-path__step 1.4",
+      "label.lrn-path__check 1.4",
+      "li.lrn-path__sub-item 1.28"
+    ]
+  },
+  {
+    "screen": "topic",
+    "variant": "lavender-alt",
+    "textCount": 86,
+    "textMin": 4.24,
+    "textMedian": 12.39,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 13,
+    "uiBelow3": 8,
+    "uiMin": 1.18,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "label.lrn-path__check 1.18",
+      "li.lrn-path__step 1.42",
+      "label.lrn-path__check 1.42",
+      "li.lrn-path__sub-item 1.28"
+    ]
+  },
+  {
+    "screen": "book-why-choose",
+    "variant": "orig",
+    "textCount": 279,
+    "textMin": 4.24,
+    "textMedian": 13.49,
+    "textFails": 2,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5",
+      "span.lrn-pager__kicker 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-why-choose",
+    "variant": "neutral",
+    "textCount": 279,
+    "textMin": 4.24,
+    "textMedian": 13.97,
+    "textFails": 2,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5",
+      "span.lrn-pager__kicker 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-why-choose",
+    "variant": "lavender",
+    "textCount": 279,
+    "textMin": 4.24,
+    "textMedian": 13.79,
+    "textFails": 2,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5",
+      "span.lrn-pager__kicker 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-why-choose",
+    "variant": "neutral-alt",
+    "textCount": 279,
+    "textMin": 4.24,
+    "textMedian": 13.97,
+    "textFails": 2,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5",
+      "span.lrn-pager__kicker 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-why-choose",
+    "variant": "lavender-alt",
+    "textCount": 279,
+    "textMin": 4.24,
+    "textMedian": 13.79,
+    "textFails": 2,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5",
+      "span.lrn-pager__kicker 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-economy",
+    "variant": "orig",
+    "textCount": 367,
+    "textMin": 4.24,
+    "textMedian": 13.49,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-economy",
+    "variant": "neutral",
+    "textCount": 367,
+    "textMin": 4.24,
+    "textMedian": 13.97,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-economy",
+    "variant": "lavender",
+    "textCount": 367,
+    "textMin": 4.24,
+    "textMedian": 13.79,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-economy",
+    "variant": "neutral-alt",
+    "textCount": 367,
+    "textMin": 4.24,
+    "textMedian": 13.97,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "book-economy",
+    "variant": "lavender-alt",
+    "textCount": 367,
+    "textMin": 4.24,
+    "textMedian": 13.79,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 1,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "lab",
+    "variant": "orig",
+    "textCount": 38,
+    "textMin": 4.24,
+    "textMedian": 6.96,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 8,
+    "uiBelow3": 8,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "button.lrn-chip 1.43",
+      "li.lab-steps__item 1.43",
+      "button.lab-card 1.43"
+    ]
+  },
+  {
+    "screen": "lab",
+    "variant": "neutral",
+    "textCount": 38,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 8,
+    "uiBelow3": 8,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "button.lrn-chip 1.4",
+      "li.lab-steps__item 1.4",
+      "button.lab-card 1.4"
+    ]
+  },
+  {
+    "screen": "lab",
+    "variant": "lavender",
+    "textCount": 38,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 8,
+    "uiBelow3": 8,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "button.lrn-chip 1.42",
+      "li.lab-steps__item 1.42",
+      "button.lab-card 1.42"
+    ]
+  },
+  {
+    "screen": "lab",
+    "variant": "neutral-alt",
+    "textCount": 38,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 8,
+    "uiBelow3": 8,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "button.lrn-chip 1.4",
+      "li.lab-steps__item 1.4",
+      "button.lab-card 1.4"
+    ]
+  },
+  {
+    "screen": "lab",
+    "variant": "lavender-alt",
+    "textCount": 38,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 8,
+    "uiBelow3": 8,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28",
+      "button.lrn-chip 1.42",
+      "li.lab-steps__item 1.42",
+      "button.lab-card 1.42"
+    ]
+  },
+  {
+    "screen": "video",
+    "variant": "orig",
+    "textCount": 28,
+    "textMin": 4.24,
+    "textMedian": 6.96,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 3,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "video",
+    "variant": "neutral",
+    "textCount": 28,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 3,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "video",
+    "variant": "lavender",
+    "textCount": 28,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 3,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "video",
+    "variant": "neutral-alt",
+    "textCount": 28,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 3,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "video",
+    "variant": "lavender-alt",
+    "textCount": 28,
+    "textMin": 4.24,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.brand__logo 4.24/4.5"
+    ],
+    "uiCount": 3,
+    "uiBelow3": 1,
+    "uiMin": 1.28,
+    "uiSamples": [
+      "button.lrn-iconbtn 1.28"
+    ]
+  },
+  {
+    "screen": "trainer-start",
+    "variant": "orig",
+    "textCount": 42,
+    "textMin": 5.07,
+    "textMedian": 6.96,
+    "textFails": 0,
+    "failSamples": [],
+    "uiCount": 6,
+    "uiBelow3": 4,
+    "uiMin": 1.43,
+    "uiSamples": [
+      "span.topic-option__body 1.43"
+    ]
+  },
+  {
+    "screen": "trainer-start",
+    "variant": "neutral",
+    "textCount": 42,
+    "textMin": 5.07,
+    "textMedian": 7.08,
+    "textFails": 0,
+    "failSamples": [],
+    "uiCount": 6,
+    "uiBelow3": 4,
+    "uiMin": 1.4,
+    "uiSamples": [
+      "span.topic-option__body 1.4"
+    ]
+  },
+  {
+    "screen": "trainer-start",
+    "variant": "lavender",
+    "textCount": 42,
+    "textMin": 5.07,
+    "textMedian": 7.08,
+    "textFails": 0,
+    "failSamples": [],
+    "uiCount": 6,
+    "uiBelow3": 4,
+    "uiMin": 1.42,
+    "uiSamples": [
+      "span.topic-option__body 1.42"
+    ]
+  },
+  {
+    "screen": "trainer-start",
+    "variant": "neutral-alt",
+    "textCount": 42,
+    "textMin": 5.07,
+    "textMedian": 7.08,
+    "textFails": 0,
+    "failSamples": [],
+    "uiCount": 6,
+    "uiBelow3": 4,
+    "uiMin": 1.4,
+    "uiSamples": [
+      "span.topic-option__body 1.4"
+    ]
+  },
+  {
+    "screen": "trainer-start",
+    "variant": "lavender-alt",
+    "textCount": 42,
+    "textMin": 5.07,
+    "textMedian": 7.08,
+    "textFails": 0,
+    "failSamples": [],
+    "uiCount": 6,
+    "uiBelow3": 4,
+    "uiMin": 1.42,
+    "uiSamples": [
+      "span.topic-option__body 1.42"
+    ]
+  },
+  {
+    "screen": "trainer-task",
+    "variant": "orig",
+    "textCount": 22,
+    "textMin": 2.73,
+    "textMedian": 6.96,
+    "textFails": 1,
+    "failSamples": [
+      "span.chip 2.73/4.5"
+    ],
+    "uiCount": 14,
+    "uiBelow3": 0,
+    "uiMin": 1.28,
+    "uiSamples": []
+  },
+  {
+    "screen": "trainer-task",
+    "variant": "neutral",
+    "textCount": 22,
+    "textMin": 2.77,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.chip 2.77/4.5"
+    ],
+    "uiCount": 14,
+    "uiBelow3": 0,
+    "uiMin": 1.28,
+    "uiSamples": []
+  },
+  {
+    "screen": "trainer-task",
+    "variant": "lavender",
+    "textCount": 22,
+    "textMin": 2.77,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.chip 2.77/4.5"
+    ],
+    "uiCount": 14,
+    "uiBelow3": 0,
+    "uiMin": 1.28,
+    "uiSamples": []
+  },
+  {
+    "screen": "trainer-task",
+    "variant": "neutral-alt",
+    "textCount": 22,
+    "textMin": 2.77,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.chip 2.77/4.5"
+    ],
+    "uiCount": 14,
+    "uiBelow3": 0,
+    "uiMin": 1.28,
+    "uiSamples": []
+  },
+  {
+    "screen": "trainer-task",
+    "variant": "lavender-alt",
+    "textCount": 22,
+    "textMin": 2.77,
+    "textMedian": 7.08,
+    "textFails": 1,
+    "failSamples": [
+      "span.chip 2.77/4.5"
+    ],
+    "uiCount": 14,
+    "uiBelow3": 0,
+    "uiMin": 1.28,
+    "uiSamples": []
+  }
+]
