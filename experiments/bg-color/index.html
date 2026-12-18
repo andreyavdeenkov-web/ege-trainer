@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Эксперимент: фон страницы — Введение в экономику</title>
+  <!--
+    Дизайнерский эксперимент. Не часть платформы и не публикуется.
+    Оригинальная страница economics/introduction/ загружается во фрейм без изменений;
+    переключатель меняет ТОЛЬКО background-color у <body>. Переменная --bg, карточки,
+    внутренние блоки (в т. ч. шаги маршрута), иллюстрации и всё прочее не трогаются.
+    Документ не перезагружается, поэтому позиция прокрутки сохраняется.
+    Нужен локальный сервер (npm start → http://localhost:8080/experiments/bg-color/):
+    с file:// браузер не даёт доступа к содержимому фрейма.
+  -->
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex; flex-direction: column;
+      font: 500 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #1b1b1f; color: #f2f2f2;
+    }
+    .bar {
+      flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+      padding: 8px 14px; background: #1b1b1f; border-bottom: 1px solid #333;
+    }
+    .bar__title { font-weight: 700; margin-right: 4px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+    .opt {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 6px 12px 6px 8px; border-radius: 8px; border: 1px solid #444;
+      background: #26262b; color: inherit; font: inherit;
+    }
+    .opt:hover { border-color: #777; }
+    .opt[aria-pressed="true"] { border-color: #fff; background: #3a3a42; }
+    .opt:focus-visible { outline: 2px solid #9f8cff; outline-offset: 2px; }
+    .sw { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(255,255,255,.35); }
+    .opt kbd { font: 600 11px/1 ui-monospace, monospace; color: #aaa; }
+    .opt code { font: 12px/1 ui-monospace, monospace; color: #bbb; }
+    .hint { color: #9a9aa3; font-size: 12px; }
+    .warn { display: none; padding: 10px 14px; background: #5a1d1d; }
+    .warn.is-on { display: block; }
+    iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bar" role="toolbar" aria-label="Вариант фона">
+    <span class="bar__title">Фон страницы</span>
+    <div class="opts" id="opts"></div>
+    <span class="hint">Клавиши 1–4 · прокрутка сохраняется · меняется только фон &lt;body&gt;</span>
+  </div>
+  <div class="warn" id="warn">
+    Не удаётся управлять фреймом. Откройте страницу через локальный сервер:
+    <code>npm start</code>, затем <code>http://localhost:8080/experiments/bg-color/</code>.
+  </div>
+  <iframe id="page" src="../../economics/introduction/index.html" title="Введение в экономику (экспериментальный просмотр)"></iframe>
+
+  <script>
+    (function () {
+      var VARIANTS = [
+        { id: 'orig', label: 'Оригинал (молочный)', hex: null, swatch: '#F5F1E6' },
+        { id: 'a', label: 'A', hex: '#EDEDED' },
+        { id: 'b', label: 'B', hex: '#F5F5F5' },
+        { id: 'c', label: 'C', hex: '#F4F3F8' }
+      ];
+      var frame = document.getElementById('page');
+      var box = document.getElementById('opts');
+      var current = (location.hash.slice(1) || 'orig');
+      if (!VARIANTS.some(function (v) { return v.id === current; })) current = 'orig';
+
+      VARIANTS.forEach(function (v, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt'; b.dataset.id = v.id;
+        b.innerHTML = '<kbd>' + (i + 1) + '</kbd><span class="sw" style="background:' + (v.hex || v.swatch) + '"></span>' +
+          '<span>' + v.label + '</span>' + (v.hex ? '<code>' + v.hex + '</code>' : '<code>#F5F1E6</code>');
+        b.addEventListener('click', function () { set(v.id); });
+        box.appendChild(b);
+      });
+
+      function apply() {
+        var doc;
+        try { doc = frame.contentDocument; } catch (e) { doc = null; }
+        if (!doc || !doc.documentElement) { document.getElementById('warn').classList.add('is-on'); return; }
+        // Светлая тема фиксируется только в этом просмотре (без записи в настройки),
+        // чтобы системная тёмная тема не подменила сравнение.
+        doc.documentElement.setAttribute('data-theme', 'light');
+        var st = doc.getElementById('bg-experiment');
+        if (!st) {
+          st = doc.createElement('style'); st.id = 'bg-experiment';
+          (doc.head || doc.documentElement).appendChild(st);
+        }
+        var v = VARIANTS.filter(function (x) { return x.id === current; })[0];
+        st.textContent = v.hex ? 'html body { background-color: ' + v.hex + ' !important; }' : '';
+        try { doc.addEventListener('keydown', onKey); } catch (e) {}
+      }
+      function set(id) {
+        current = id;
+        history.replaceState(null, '', '#' + id);
+        Array.prototype.forEach.call(box.children, function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.id === id));
+        });
+        apply();
+      }
+      function onKey(e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        var n = Number(e.key);
+        if (n >= 1 && n <= VARIANTS.length) set(VARIANTS[n - 1].id);
+      }
+      document.addEventListener('keydown', onKey);
+      // Переход по ссылкам внутри фрейма тоже получает текущий фон.
+      frame.addEventListener('load', apply);
+      set(current);
+    })();
+  </script>
+</body>
+</html>
